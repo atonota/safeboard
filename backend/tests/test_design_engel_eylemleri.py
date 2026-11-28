@@ -1,0 +1,336 @@
+"""Checks the screen design of the blocker action buttons (design sections 4.2 and 4.4).
+
+The design is a Markdown file. These tests keep its acceptance criteria true:
+nine buttons in the order of the source design, four drawn states for each
+button, a reason text next to a disabled button, the note under the customer
+question box, a screen text for each of the four outcomes, 320 CSS px first,
+no hard-coded colour or spacing value, and every named token either exists in
+the page or is listed as a new token.
+"""
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+DESIGN = ROOT / "docs" / "design" / "engel-eylemleri.md"
+PAGE = ROOT / "frontend" / "index.html"
+
+# The topics of the task, in the order the file must tell them.
+SECTIONS = [
+    "## 1. Telefon görünümü",
+    "## 2. Dokuz düğme",
+    "## 3. Düğmenin dört durumu",
+    "## 4. Her düğmenin dört durumu",
+    "## 5. Dört sonucun ekran metni",
+    "## 6. “Müşteriye sor” soru kutusu",
+    "## 7. “Kök nedeni kaydet” kod seçme kutusu",
+    "## 8. “Başka ajana ver” ajan seçme kutusu",
+    "## 9. Tablet ve masaüstü görünümü",
+    "## 10. Klavye odağı",
+    "## 11. Tasarım tokenları",
+    "## 12. Hareket",
+]
+PHONE, BUTTONS, STATES, PER_BUTTON, OUTCOMES, QUESTION, CODE, AGENT, WIDE, KEYBOARD, TOKENS, MOTION = SECTIONS
+NEW_TOKENS_HEADING = "### 11.2 Yeni tokenlar"
+TOKEN = re.compile(r"--[a-z][a-z0-9-]*")
+
+# The nine buttons and their action types, in the order of design section 4.2.
+BUTTON_ROWS = [
+    ("Eskalasyonu başlat", "`escalate_next`"),
+    ("Sahibine ver", "`assign_owner`"),
+    ("Başka ajana ver", "`assign_agent`"),
+    ("Ajanı uyandır", "`wake_agent`"),
+    ("Müşteriye sor", "`customer_question`"),
+    ("Kaizen adayı yap", "`kaizen_candidate`"),
+    ("Kök nedeni kaydet", "`root_cause_record`"),
+    ("Paperclip'te aç", "Bağlantı"),
+    ("GitHub'da aç", "Bağlantı"),
+]
+NAMES = [name for name, _ in BUTTON_ROWS]
+ACTIONS = NAMES[:7]
+LINKS = NAMES[7:]
+STATE_NAMES = ["Etkin", "Pasif", "İstek gönderildi", "Sonuç geldi"]
+OUTCOME_CODES = ["`done`", "`skipped_state_changed`", "`denied`", "`failed`"]
+NO_PERMISSION = "Bu eylem için yetkiniz yok."
+QUESTION_NOTE = "Soru müşteriye gitmez. Orkestratöre soru kartı açılır."
+# A screen text example is written between Turkish double quotes.
+QUOTED = re.compile(r"“[^”]+”")
+
+
+def read_design():
+    return DESIGN.read_text(encoding="utf-8")
+
+
+def section(text, heading):
+    """Returns the text from a heading up to the next heading of the same or a higher level."""
+    start = text.index(heading)
+    level = len(heading) - len(heading.lstrip("#"))
+    rest = text[start + len(heading):]
+    nxt = re.search(r"^#{1,%d} " % level, rest, flags=re.M)
+    return rest[: nxt.start()] if nxt else rest
+
+
+def table_rows(text):
+    """Returns the cells of every Markdown table row, without the header separator."""
+    rows = []
+    for line in text.splitlines():
+        if line.startswith("|") and not re.match(r"^\|[\s:|-]+\|$", line):
+            rows.append([cell.strip() for cell in line.strip("|").split("|")])
+    return rows
+
+
+def drawings(text):
+    """Returns the body of every text drawing (a fenced ```text block)."""
+    return re.findall(r"```text\n(.*?)```", text, flags=re.S)
+
+
+def page_tokens():
+    return set(re.findall(r"(--[a-z][a-z0-9-]*)\s*:", PAGE.read_text(encoding="utf-8")))
+
+
+def button_section(text, number, name):
+    return section(section(text, PER_BUTTON), "### 4.%d %s" % (number, name))
+
+
+class DesignFileTest(unittest.TestCase):
+    def test_file_exists(self):
+        self.assertTrue(DESIGN.is_file(), "docs/design/engel-eylemleri.md is missing")
+
+    def test_topics_in_order(self):
+        text = read_design()
+        positions = []
+        for heading in SECTIONS:
+            self.assertIn(heading, text)
+            positions.append(text.index(heading))
+        self.assertEqual(positions, sorted(positions))
+
+    def test_phone_view_comes_first(self):
+        text = read_design()
+        first_numbered = re.search(r"^## \d+\. .*$", text, flags=re.M).group(0)
+        self.assertTrue(first_numbered.startswith(PHONE))
+        phone = section(text, PHONE)
+        for width in ("320", "360", "375", "390"):
+            self.assertIn(width + " CSS px", phone)
+        # 320 is told before the other widths.
+        self.assertLess(phone.index("320 CSS px"), phone.index("360 CSS px"))
+        # The wide view is told after the phone view.
+        self.assertLess(text.index(PHONE), text.index(WIDE))
+
+    def test_phone_view_does_not_overflow(self):
+        phone = section(read_design(), PHONE)
+        self.assertIn("Sayfa yatay taşmaz.", phone)
+        self.assertIn("alt alta", phone)
+        self.assertTrue(drawings(phone), "the 320 CSS px view has no drawing")
+
+    def test_wide_view(self):
+        wide = section(read_design(), WIDE)
+        self.assertIn("768 CSS px", wide)
+        self.assertIn("1280 CSS px", wide)
+        self.assertIn("Sayfa yatay taşmaz.", wide)
+        self.assertTrue(drawings(wide), "the wide view has no drawing")
+
+    def test_type_rules_are_stated(self):
+        text = read_design()
+        self.assertIn("Outfit", text)
+        self.assertIn("14 CSS px", text)
+
+    def test_no_curved_accent_edge(self):
+        self.assertIn("renkli vurgu çizgisi konmaz", read_design())
+
+
+class NineButtonsTest(unittest.TestCase):
+    def test_nine_buttons_in_the_order_of_the_source_design(self):
+        rows = table_rows(section(read_design(), BUTTONS))
+        found = [(row[0].strip("“”"), row[1]) for row in rows if row[0].strip("“”") in NAMES]
+        self.assertEqual(found[: len(BUTTON_ROWS)], BUTTON_ROWS)
+
+    def test_a_button_that_does_not_apply_is_not_shown(self):
+        buttons = section(read_design(), BUTTONS)
+        self.assertIn("hiç görünmez", buttons)
+        self.assertRegex(buttons, r"GitHub'da olmayan engelde “GitHub'da aç” (düğmesi )?görünmez")
+
+    def test_links_do_not_send_a_request(self):
+        buttons = section(read_design(), BUTTONS)
+        self.assertIn("uca istek atmaz", buttons)
+        self.assertIn("aynı sekmede", buttons)
+
+
+class FourStatesTest(unittest.TestCase):
+    def test_four_states_are_described_in_order(self):
+        states = section(read_design(), STATES)
+        positions = []
+        for number, name in enumerate(STATE_NAMES, start=1):
+            heading = "### 3.%d %s" % (number, name)
+            self.assertIn(heading, states)
+            positions.append(states.index(heading))
+            self.assertTrue(drawings(section(states, heading)), name + " has no drawing")
+        self.assertEqual(positions, sorted(positions))
+
+    def test_disabled_button_has_a_reason_next_to_it(self):
+        disabled = section(section(read_design(), STATES), "### 3.2 Pasif")
+        self.assertIn("“" + NO_PERMISSION + "”", disabled)
+        self.assertIn('aria-disabled="true"', disabled)
+        self.assertIn("aria-describedby", disabled)
+        self.assertIn(NO_PERMISSION, "".join(drawings(disabled)))
+
+    def test_every_button_has_its_own_part_in_order(self):
+        text = read_design()
+        per_button = section(text, PER_BUTTON)
+        positions = []
+        for number, name in enumerate(NAMES, start=1):
+            heading = "### 4.%d %s" % (number, name)
+            self.assertIn(heading, per_button)
+            positions.append(per_button.index(heading))
+        self.assertEqual(positions, sorted(positions))
+
+    def test_every_button_has_four_drawn_states(self):
+        text = read_design()
+        for number, name in enumerate(NAMES, start=1):
+            part = button_section(text, number, name)
+            drawn = "".join(drawings(part))
+            self.assertTrue(drawn, name + " has no drawing")
+            positions = []
+            for state in STATE_NAMES:
+                label = state + ":"
+                self.assertIn(label, drawn, "%s has no drawing of the state %s" % (name, state))
+                positions.append(drawn.index(label))
+            self.assertEqual(positions, sorted(positions), name)
+            self.assertIn(name, drawn)
+
+    def test_every_action_button_draws_the_reason_and_the_waiting_text(self):
+        text = read_design()
+        for number, name in enumerate(ACTIONS, start=1):
+            drawn = "".join(drawings(button_section(text, number, name)))
+            self.assertIn(NO_PERMISSION, drawn, name)
+            self.assertRegex(drawn, r"İstek gönderildi\. Sonuç bekleniyor\.|Kaydediliyor\.", name)
+
+    def test_links_say_which_states_they_do_not_have(self):
+        text = read_design()
+        for number, name in enumerate(NAMES, start=1):
+            if name not in LINKS:
+                continue
+            drawn = "".join(drawings(button_section(text, number, name)))
+            self.assertGreaterEqual(drawn.count("Bu durum yoktur."), 3, name)
+
+
+class OutcomeTextTest(unittest.TestCase):
+    def outcome_rows(self):
+        rows = table_rows(section(read_design(), OUTCOMES))
+        return {row[0]: row for row in rows if row and row[0] in OUTCOME_CODES}
+
+    def test_four_outcomes_have_a_screen_text(self):
+        rows = self.outcome_rows()
+        self.assertEqual(sorted(rows), sorted(OUTCOME_CODES))
+        for code in OUTCOME_CODES:
+            self.assertTrue(QUOTED.search(rows[code][1]), code + " has no screen text")
+
+    def test_four_outcomes_in_the_order_of_the_source_design(self):
+        rows = table_rows(section(read_design(), OUTCOMES))
+        found = [row[0] for row in rows if row and row[0] in OUTCOME_CODES]
+        self.assertEqual(found[:4], OUTCOME_CODES)
+
+    def test_every_action_has_a_done_text(self):
+        outcomes = section(read_design(), OUTCOMES)
+        rows = {row[0].strip("“”"): row for row in table_rows(outcomes) if row}
+        for name in ACTIONS:
+            self.assertIn(name, rows)
+            self.assertTrue(QUOTED.search(rows[name][1]), name + " has no done text")
+
+    def test_outcome_is_not_told_by_colour_only(self):
+        self.assertIn("yalnız renkle anlatılmaz", section(read_design(), OUTCOMES))
+
+
+class BoxesTest(unittest.TestCase):
+    def test_question_box_says_the_question_does_not_go_to_the_customer(self):
+        question = section(read_design(), QUESTION)
+        self.assertIn("“" + QUESTION_NOTE + "”", question)
+        drawn = "".join(drawings(question))
+        self.assertIn("Soru müşteriye gitmez.", drawn)
+        self.assertIn("Orkestratöre soru kartı", drawn)
+        self.assertIn("textarea", question)
+        self.assertIn("aria-describedby", question)
+
+    def test_code_is_picked_from_the_dictionary_only(self):
+        code = section(read_design(), CODE)
+        self.assertIn("Kod yalnız sözlükten seçilir.", code)
+        self.assertIn('role="listbox"', code)
+        self.assertIn("İşletim sisteminin açılır menüsü kullanılmaz.", code)
+        self.assertIn("Serbest metin", code)
+        self.assertTrue(drawings(code), "the code box has no drawing")
+
+    def test_agent_box_is_drawn(self):
+        agent = section(read_design(), AGENT)
+        self.assertIn('role="listbox"', agent)
+        self.assertTrue(drawings(agent), "the agent box has no drawing")
+
+    def test_boxes_close_with_escape_and_return_focus(self):
+        text = read_design()
+        for heading in (QUESTION, CODE, AGENT):
+            self.assertIn("Escape", section(text, heading), heading)
+        self.assertIn("Odak kutuyu açan düğmeye döner.", text)
+
+
+class KeyboardAndMotionTest(unittest.TestCase):
+    def test_keyboard_rules(self):
+        keyboard = section(read_design(), KEYBOARD)
+        self.assertIn("Çevreleyen odak halkası kullanılmaz.", keyboard)
+        self.assertIn("--focus-w", keyboard)
+        self.assertIn("Tab", keyboard)
+        self.assertIn("Enter", keyboard)
+
+    def test_motion_uses_the_page_tokens(self):
+        motion = section(read_design(), MOTION)
+        self.assertIn("`--dur`", motion)
+        self.assertIn("`--ease`", motion)
+        self.assertIn("az hareket", motion)
+
+
+class NoHardCodedValueTest(unittest.TestCase):
+    """Colours, spacing, radius and durations are written with token names only."""
+
+    def test_no_colour_literal(self):
+        text = read_design()
+        self.assertEqual(re.findall(r"#[0-9a-fA-F]{3,8}\b", text), [])
+        self.assertEqual(re.findall(r"\b(?:rgba?|hsla?|oklch)\(", text), [])
+
+    def test_no_length_or_time_literal(self):
+        text = read_design()
+        # Screen widths are written as "320 CSS px". Every other length must be a token.
+        allowed = re.sub(r"\d+ CSS px", "", text)
+        self.assertEqual(re.findall(r"\d+(?:\.\d+)?\s?(?:px|rem|em|ms)\b", allowed), [])
+        self.assertEqual(re.findall(r"cubic-bezier", text), [])
+
+    def test_widths_in_css_px_stay_in_their_places(self):
+        """A width number is a screen width or the starting value of a new token."""
+        text = read_design()
+        screen = {"320", "360", "375", "390", "480", "767", "768", "769", "1280"}
+        outside = text.replace(section(text, NEW_TOKENS_HEADING), "")
+        found = set(re.findall(r"(\d+) CSS px", outside))
+        self.assertEqual(sorted(found - screen - {"14"}), [])
+
+
+class TokenTest(unittest.TestCase):
+    def test_every_named_token_is_known(self):
+        text = read_design()
+        new_tokens = set(TOKEN.findall(section(text, NEW_TOKENS_HEADING)))
+        known = page_tokens() | new_tokens
+        unknown = sorted(set(TOKEN.findall(text)) - known)
+        self.assertEqual(unknown, [], "tokens that are neither in the page nor listed as new")
+
+    def test_new_tokens_are_really_new(self):
+        new_tokens = set(TOKEN.findall(section(read_design(), NEW_TOKENS_HEADING)))
+        self.assertTrue(new_tokens)
+        self.assertEqual(sorted(new_tokens & page_tokens()), [])
+
+    def test_shared_new_tokens_keep_the_names_of_the_report_design(self):
+        new_tokens = set(TOKEN.findall(section(read_design(), NEW_TOKENS_HEADING)))
+        for token in ("--focus-w", "--fw-medium", "--fw-strong", "--line-w"):
+            self.assertIn(token, new_tokens)
+
+    def test_tokens_section_names_tokens(self):
+        tokens = set(TOKEN.findall(section(read_design(), TOKENS)))
+        self.assertGreaterEqual(len(tokens), 20)
+
+
+if __name__ == "__main__":
+    unittest.main()
