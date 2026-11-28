@@ -2,6 +2,8 @@
 
 Bu belgeyi Team B UX Designer 29 Kasım 2026 Pazar günü yazdı.
 
+Team B Architect aynı gün sekiz arayüz sorusunu cevapladı. Belge o kararlara göre güncellendi. Kararlar AJA-2793 işinin karar belgesindedir.
+
 Belge AJA-2311 işinin çıktısıdır. Belge AJA-2145 tasarım belgesinin 4.2 ve 4.4 bölümünü ekrana çevirir.
 
 Bu belgeyi Team B UX Developer okur. UX Developer düğmeleri bu belgeye göre kodlar.
@@ -29,7 +31,7 @@ Düğmeye basınca ekran `POST /api/blockers/{blocker_id}/actions` ucuna istek a
 
 Eylemi Team SAFe RTE ajanı yapar. Bu yüzden sonuç hemen gelmez.
 
-Bu belge Türkçe ekran yazılarını verir. Yazı tipi Outfit'tir. Okunan her metin en az 14 CSS px olur.
+Ekran yalnız Türkçe kodlanır. Sayfa `lang="tr"` taşır. Yazı tipi Outfit'tir. Okunan her metin en az 14 CSS px olur.
 
 ## 1. Telefon görünümü
 
@@ -216,14 +218,15 @@ Bu eylem için yetkiniz yok.
 
 Neden yazıları şunlardır:
 
-| Neden | Ekran yazısı |
-| --- | --- |
-| Kullanıcının bu eylem için yetkisi yok. | “Bu eylem için yetkiniz yok.” |
-| Bu engel için açık bir soru kartı var. | “Bu engel için açık bir soru kartı var.” |
-| Uç ekranın tanımadığı bir neden verdi. | “Bu eylem şu an kullanılamıyor.” |
+| `disabled_reason` değeri | Ekran yazısı | Anlamı |
+| --- | --- | --- |
+| `not_authorized` | “Bu eylem için yetkiniz yok.” | Kullanıcının bu eylem için yetkisi yok. |
+| `open_question_card` | “Bu engel için açık bir soru kartı var.” | Bu engel için açık bir soru kartı var. |
+| Ekranın tanımadığı bir değer | “Bu eylem şu an kullanılamıyor.” | Uç yeni bir neden vermiştir. |
 
 - İkinci neden yalnız “Müşteriye sor” düğmesinde görünür.
-- Nedeni uç verir. Ekran yetkiyi kendisi hesaplamaz.
+- Nedeni uç `disabled_reason` alanıyla verir. Ekran yetkiyi kendisi hesaplamaz.
+- İki neden birden varsa uç `not_authorized` değerini verir. Ekran yalnız o yazıyı yazar.
 - Tailscale ile bağlanan kullanıcı başta yalnız okur. Bu kullanıcı yedi eylem düğmesini pasif görür.
 - Her pasif düğmenin altında kendi neden yazısı durur. Neden yazısı tek yerde toplanmaz.
 
@@ -271,19 +274,32 @@ Ajan uyandırıldı.
 ### 3.5 Ekran durumu nereden öğrenir?
 
 - Düğmelerin listesini `GET /api/blockers/{blocker_id}` ucu verir.
-- Ekran her eylem düğmesi için uçtan dört bilgi bekler.
+- Düğmeler yanıtta `actions` listesinde gelir. Liste yalnız geçerli düğmeleri taşır.
+- Ekran her eylem düğmesi için dört alan okur.
 
-| Bilgi | Ekran bu bilgiyle ne yapar? |
+| Alan | Ekran bu alanla ne yapar? |
 | --- | --- |
-| Eylem türü | Düğmenin adını seçer. |
-| Düğme etkin mi? | Düğmeyi etkin ya da pasif çizer. |
-| Pasifse nedeni | Neden yazısını seçer. |
-| Son isteğin durumu ve sonucu | Durum yazısını ya da sonuç kutusunu çizer. |
+| `action_type` | Düğmenin adını seçer. Örneğin `wake_agent` değeri “Ajanı uyandır” düğmesidir. |
+| `enabled` | Değer `true` ise düğmeyi etkin çizer. Değer `false` ise düğmeyi pasif çizer. |
+| `disabled_reason` | Neden yazısını seçer. Yazılar 3.2 bölümündedir. |
+| `last_request` | Durum yazısını ya da sonuç kutusunu çizer. |
 
-- Bu belge alan adlarını vermez. Alan adları AJA-2313 ve AJA-2298 işlerinde belli olur.
+`last_request` alanı düğmenin son isteğidir. Hiç istek yoksa değer `null` olur. O zaman düğmenin altında yazı durmaz.
+
+Ekran `last_request` içinde şu alanları okur:
+
+| Alan | Ekran bu alanla ne yapar? |
+| --- | --- |
+| `state` | Değer `pending` ise “İstek gönderildi. Sonuç bekleniyor.” yazar. Değer `completed` ise sonuç kutusunu çizer. |
+| `outcome` | Dört sonuçtan birini seçer. Yazılar 5. bölümdedir. |
+| `completed_at` | Sonucun saatini yazar. |
+| `reason_code` | `denied` sonucunun cümlesini seçer. Cümleler 5.3 bölümündedir. |
+| `reason` | `failed` sonucunun neden satırını yazar. Kural 5.4 bölümündedir. |
+
 - Sonuç, ayrıntı verisi yenilenince gelir.
 - Ekran yeni bir zamanlayıcı kurmaz. Ekran sayfanın var olan yenilemesini kullanır.
-- Uç son isteği vermezse sonuç kutusu sayfa yenilenince görünmez.
+- Kullanıcı sayfayı yenileyince de son istek görünür. Çünkü son isteği uç verir.
+- Yetkisiz kullanıcının kendi basışı `last_request` alanına girmez. Ekran o reddi basış anında yazar.
 
 ## 4. Her düğmenin dört durumu
 
@@ -421,7 +437,10 @@ kartı var.
 - Etkin düğmeye basınca soru kutusu açılır. Kutu 6. bölümdedir.
 - İstek, kullanıcı kutuda “Soruyu gönder” düğmesine basınca gider.
 - Soru kartı açıkken düğme pasif kalır. Çünkü aynı engel için ikinci kart açılmaz.
-- Soru kartı kapanınca düğme yeniden etkin olur.
+- Kartın açık olduğunu uç bildirir. Ayrıntı yanıtındaki `open_question_card` alanı o zaman doludur.
+- Alan doluyken düğmenin `enabled` değeri `false` olur. `disabled_reason` değeri `open_question_card` olur.
+- Ekran kartın açık olup olmadığını kendisi hesaplamaz.
+- Soru kartı kapanınca alan `null` olur. Düğme yeniden etkin olur.
 - Sonuç `done` değilse düğme hemen etkin olur.
 
 ### 4.6 Kaizen adayı yap
@@ -531,7 +550,7 @@ Sonuç, Team SAFe RTE ajanının isteğe verdiği yanıttır. Dört sonuç vard�
 | --- | --- | --- |
 | `done` | Eyleme göre değişir. Örneğin “Ajan uyandırıldı.” Yazılar 5.2 bölümündedir. | Zemin `--good-bg`, yazı `--good`. |
 | `skipped_state_changed` | “Eylem yapılmadı. Durum siz bastıktan sonra değişti. Bu eylem artık gerekli değil.” | Zemin `--surface-3`, yazı `--ink-2`. |
-| `denied` | “İstek reddedildi. Paperclip ya da bir kural bu eylemi yasakladı.” | Zemin `--warn-bg`, yazı `--warn`. |
+| `denied` | “İstek reddedildi. Paperclip ya da bir kural bu eylemi yasakladı.” Altında ret kodunun cümlesi yazar. Cümleler 5.3 bölümündedir. | Zemin `--warn-bg`, yazı `--warn`. |
 | `failed` | “Eylem hata verdi.” Altında nedeni yazar. | Zemin `--bad-bg`, yazı `--bad`. |
 
 - Sonuç yalnız renkle anlatılmaz. Her sonucun ilk cümlesi farklıdır.
@@ -550,24 +569,71 @@ Sonuç, Team SAFe RTE ajanının isteğe verdiği yanıttır. Dört sonuç vard�
 | “Kaizen adayı yap” | “Engel Kaizen adayına eklendi.” |
 | “Kök nedeni kaydet” | “Kök neden kaydedildi.” |
 
-### 5.3 `denied` sonucunun iki türü
+“Başka ajana ver” düğmesinde iş başka takımın PO ajanına gitmiş olabilir. O zaman yazı değişir.
 
-Ret iki ayrı yerden gelebilir. Ekran iki ret için ayrı yazı yazar.
+- Ekran bunu son istekteki `redirect_reason` alanından anlar.
+- `redirect_reason` değeri `cross_team_po` ise iş PO ajanına gitmiştir.
+- İşi alan ajanın adı `effective_target_agent_name` alanındadır.
+- O zaman ekran iki cümle yazar. Örneğin “Kök iş Team A PO ajanına verildi.”
+- İkinci cümle “Çünkü seçtiğiniz ajan başka takımda.” cümlesidir.
+- Ajan adı gelmezse genel yazı kalır. Genel yazı “Kök iş verildi.” yazısıdır.
+- `redirect_reason` değeri `null` ise de genel yazı kalır.
+- Ekran ajan adını olduğu gibi yazar. Ekran ada ek getirmez.
 
-| Reddeden | Ekran yazısı |
-| --- | --- |
-| Backend. Kullanıcının yetkisi yok. | “İstek reddedildi. Bu eylem için yetkiniz yok.” |
-| Team SAFe RTE ajanı. Eylem yasak. | “İstek reddedildi. Paperclip ya da bir kural bu eylemi yasakladı.” |
+320 CSS px genişlikte bu sonuç şöyle görünür:
 
-- İkinci yazının altında “Yasak kalkınca yeni bir istek açabilirsiniz.” yazar.
+```text
+[ Başka ajana ver          ]
+Kök iş Team A PO ajanına
+verildi.
+Çünkü seçtiğiniz ajan başka
+takımda.
+29 Kasım 2026 Pazar, 14:05
+```
+
+### 5.3 `denied` sonucunun beş ret kodu
+
+Ret kodu, isteğin neden reddedildiğini anlatan kısa addır. Kod son istekteki `reason_code` alanında gelir.
+
+Ekran yazıyı koda göre seçer. Beş kod vardır.
+
+| `reason_code` | Ekran cümlesi | Reddeden |
+| --- | --- | --- |
+| `not_authorized` | “İstek reddedildi. Bu eylem için yetkiniz yok.” | Backend |
+| `target_paused` | “Ajan durdurulmuş.” | Team SAFe RTE ajanı |
+| `target_not_found` | “Ajan bu şirkette bulunamadı.” | Team SAFe RTE ajanı |
+| `paperclip_rejected` | “Paperclip bu isteği kabul etmedi.” | Team SAFe RTE ajanı |
+| `rule_forbidden` | “Bir takım kuralı bu eyleme izin vermiyor.” | Team SAFe RTE ajanı |
+
+- `not_authorized` kodunda kutuda yalnız tablodaki yazı yazar.
+- Öbür dört kodda ilk satır genel ret yazısıdır.
+- Genel ret yazısı “İstek reddedildi. Paperclip ya da bir kural bu eylemi yasakladı.” yazısıdır.
+- İkinci satırda kodun cümlesi yazar. Cümlenin başında “Neden:” yazar.
+- Üçüncü satırda “Yasak kalkınca yeni bir istek açabilirsiniz.” yazar.
+- Ekran tanımadığı kodda yalnız genel ret yazısını yazar. Kod hiç gelmezse de böyle yapar.
+- Ekran kodun kendisini göstermez. Örneğin ekranda `target_paused` yazmaz.
 - Reddedilen istek kendiliğinden yeniden denenmez.
 - Örneğin durdurulmuş ajanı uyandırma isteği reddedilir. Ajanı yeniden başlatmayı bir insan yapar.
+
+320 CSS px genişlikte `target_paused` kodu şöyle görünür:
+
+```text
+[ Ajanı uyandır            ]
+İstek reddedildi. Paperclip
+ya da bir kural bu eylemi
+yasakladı.
+Neden: Ajan durdurulmuş.
+Yasak kalkınca yeni bir
+istek açabilirsiniz.
+29 Kasım 2026 Pazar, 14:05
+```
 
 ### 5.4 `failed` sonucunun nedeni
 
 - İlk satırda “Eylem hata verdi.” yazar.
 - İkinci satırda neden yazar. Örneğin “Neden: Paperclip yanıt vermedi.”
-- Nedeni Team SAFe RTE ajanı yazar. Ekran nedeni olduğu gibi gösterir.
+- Nedeni Team SAFe RTE ajanı yazar. Neden son istekteki `reason` alanında gelir.
+- Ekran nedeni olduğu gibi gösterir. Neden en çok 500 karakter olur.
 - Neden gelmediyse ikinci satırda “Neden yazılmadı.” yazar.
 - Üçüncü satırda “Yeni bir istek açabilirsiniz.” yazar.
 - Uzun neden kelimeler arasından alt satıra iner.
@@ -617,13 +683,14 @@ Bu düğme müşteriye doğrudan mesaj atmaz. Düğme orkestratöre bir soru kar
 
 ### 6.2 Kutunun parçaları
 
-Kutu yukarıdan aşağıya beş parçadan oluşur:
+Kutu yukarıdan aşağıya altı parçadan oluşur:
 
 1. Yazı alanının adı. Ad “Sorunuz” olur.
 2. Yazı alanı.
 3. Yazı alanının altındaki not. Notun metni 6.4 bölümündedir.
-4. “Soruyu gönder” düğmesi.
-5. “Vazgeç” düğmesi.
+4. Sayaç. Sayaç kalan karakteri yazar. Kuralı 6.5 bölümündedir.
+5. “Soruyu gönder” düğmesi.
+6. “Vazgeç” düğmesi.
 
 320 CSS px genişlikte kutu şöyle görünür:
 
@@ -640,6 +707,7 @@ Kutu yukarıdan aşağıya beş parçadan oluşur:
   Soru müşteriye gitmez.
   Orkestratöre soru kartı
   açılır.
+  1000 karakter kaldı.
 
   [ Soruyu gönder        ]
   [ Vazgeç               ]
@@ -668,7 +736,41 @@ Kutu yukarıdan aşağıya beş parçadan oluşur:
 - Yazı alanı `aria-describedby` ile nota bağlanır. Ekran okuyucu notu okur.
 - Not ile yazı alanı arasındaki boşluk `--sp-2` olur.
 
-### 6.5 Kutunun düğmeleri
+### 6.5 Sayaç
+
+Sayaç, kullanıcının daha kaç karakter yazabileceğini gösteren yazıdır.
+
+- Soru en çok 1000 karakter olabilir. Sınırı backend koyar.
+- Sınır ayrıntı yanıtında gelir. “Müşteriye sor” düğmesi `question_max_chars` alanını taşır.
+- Ekran sayacı bu alandan kurar. Ekran 1000 sayısını kendi koduna yazmaz.
+- Sayaç notun hemen altında durur. Aradaki boşluk `--sp-1` olur.
+- Sayaç kalan karakteri yazar. Örneğin “880 karakter kaldı.”
+- Kutu boşken sayaç “1000 karakter kaldı.” yazar.
+- Sayacın yazı boyutu `--fs-sm`, rengi `--ink-2` olur.
+- Sayaç 320 CSS px genişlikte taşmaz. Sayaç tek kısa cümledir ve gerekirse alt satıra iner.
+- Sayaç kutunun bütün genişliğini kullanır. Sayaç yazı alanının içine binmez.
+- Ekran baştaki ve sondaki boşluğu saymaz. Backend de böyle sayar.
+- Yazı alanı `aria-describedby` ile sayaca da bağlanır. Ekran okuyucu alana gelince sayacı okur.
+- Ekran okuyucu her harfte sayacı okumaz. Böylece yazarken ses kesilmez.
+- Kalan karakter 0 olunca sayaç “Yer kalmadı.” yazar.
+- Sınır aşılınca sayaç fazla karakteri yazar. Örneğin “Sorunuz 12 karakter uzun.”
+- O zaman sayacın rengi `--bad` olur. Sayaç yalnız renkle anlatılmaz, yazısı da değişir.
+- Ekran fazla yazıyı kendiliğinden kesmez. Çünkü kullanıcı yazısının silindiğini fark etmeyebilir.
+- Uç `question_max_chars` alanını vermezse sayaç görünmez. O zaman sınırı yalnız backend denetler.
+
+Sınır aşılınca kutu şöyle görünür:
+
+```text
+  Soru müşteriye gitmez.
+  Orkestratöre soru kartı
+  açılır.
+  Sorunuz 12 karakter uzun.
+
+  [ Soruyu gönder        ]
+  [ Vazgeç               ]
+```
+
+### 6.6 Kutunun düğmeleri
 
 - “Soruyu gönder” asıl düğmedir. Zemini `--ink`, yazısı `--page` olur.
 - “Vazgeç” ikinci düğmedir. Zemini yoktur, yazısı `--link` olur.
@@ -677,7 +779,7 @@ Kutu yukarıdan aşağıya beş parçadan oluşur:
 - Geniş kutuda iki düğme yan yana durur. Sığmazsa alt alta iner.
 - İki düğme arasındaki boşluk `--sp-2` olur.
 
-### 6.6 Boş soru
+### 6.7 Boş soru
 
 - Kullanıcı boş soruyla “Soruyu gönder” düğmesine basabilir.
 - O zaman ekran uca istek atmaz. Yazı alanının altında “Soruyu yazın.” yazar.
@@ -687,10 +789,25 @@ Kutu yukarıdan aşağıya beş parçadan oluşur:
 - Kullanıcı yazmaya başlayınca hata yazısı kalkar.
 - “Soruyu gönder” düğmesi boş soruda pasif yapılmaz. Çünkü nedensiz pasif düğme anlaşılmaz.
 
-### 6.7 Gönderince ne olur?
+### 6.8 Uzun soru
+
+- Kullanıcı sınırı aşan soruyla “Soruyu gönder” düğmesine basabilir.
+- O zaman ekran uca istek atmaz.
+- Yazı alanının altında “Soru en çok 1000 karakter olabilir. Soruyu kısaltın.” yazar.
+- Cümledeki sayı `question_max_chars` alanından gelir.
+- Bu yazının rengi `--bad`, yazı boyutu `--fs-sm` olur.
+- Yazı alanı `aria-invalid="true"` taşır. Alanın çizgisinin rengi `--bad` olur.
+- Klavye odağı yazı alanına döner. Yazılan soru silinmez.
+- Soru sınırın altına inince hata yazısı kalkar.
+- Son kararı backend verir. Ekranın sayımı ile backend'in sayımı farklı çıkabilir.
+- Backend uzun soruyu reddederse yanıtta `question_too_long` değeri gelir. Ekran yine aynı hata cümlesini yazar.
+- Backend boş soruyu reddederse yanıtta `question_empty` değeri gelir. Ekran “Soruyu yazın.” yazar.
+- Bu iki rette kutu açık kalır. İstek açılmamıştır ve sonuç kutusu görünmez.
+
+### 6.9 Gönderince ne olur?
 
 1. Kullanıcı “Soruyu gönder” düğmesine basar.
-2. Ekran uca tek istek atar.
+2. Ekran uca tek istek atar. Soru isteğin `question_text` alanında gider.
 3. Kutu kapanır.
 4. Odak kutuyu açan düğmeye döner.
 5. Düğmenin altında “İstek gönderildi. Sonuç bekleniyor.” yazar.
@@ -701,7 +818,7 @@ Kutu yukarıdan aşağıya beş parçadan oluşur:
 - Uç yeni kart açmayıp ilk isteği dönebilir. O zaman ekran ilk isteğin durumunu gösterir.
 - Sorunun metni deftere yazılmaz. Ekran metni tarayıcıda da saklamaz.
 
-### 6.8 Kutu nasıl kapanır?
+### 6.10 Kutu nasıl kapanır?
 
 - “Vazgeç” düğmesi kutuyu kapatır.
 - Escape tuşu kutuyu kapatır.
@@ -709,7 +826,7 @@ Kutu yukarıdan aşağıya beş parçadan oluşur:
 - Odak kutuyu açan düğmeye döner.
 - Kutu kapanınca uca istek gitmez.
 
-### 6.9 Kutunun yüzeyi
+### 6.11 Kutunun yüzeyi
 
 - Kutunun zemini `--surface` olur. İç boşluğu `--sp-3` olur.
 - Kutunun köşe yuvarlaklığı `--r-inner` olur.
@@ -729,7 +846,8 @@ Kod yalnız sözlükten seçilir. Sözlük, izin verilen kodların listesidir.
 - Kullanıcı “Kök nedeni kaydet” düğmesine basar. Kutu düğmenin hemen altında açılır.
 - Kutu açıkken düğme `aria-expanded="true"` taşır.
 - Kutu açılınca klavye odağı kod listesine geçer.
-- Sözlüğü `GET /api/root-causes` ucu verir. Ekran kod listesini kendisi tutmaz.
+- Sözlüğü `GET /api/root-causes` ucu verir. Bu ucu AJA-2710 işi yazar.
+- Engel özelliği ikinci bir sözlük ucu yazmaz. Ekran kod listesini kendisi tutmaz.
 - Sözlük gelene kadar kutuda “Kodlar yükleniyor.” yazar.
 - Sözlük okunamazsa kutuda “Kodlar okunamadı.” yazar. Altında “Yeniden dene” düğmesi durur.
 
@@ -806,12 +924,16 @@ Kutu yukarıdan aşağıya beş parçadan oluşur:
 
 ### 7.5 Kod grupları
 
-- Kodlar sınıfa göre gruplanır. Sınıf, kodun noktadan önceki parçasıdır.
+- Kodlar gruba göre gruplanır. Grup, kodun noktadan önceki parçasıdır.
+- Her kod grubunu `family` alanında taşır. Örneğin `gate.propr_access` kodunun grubu `gate` olur.
 - Her grubun bir başlığı vardır. Grup `role="group"` taşır ve başlığıyla adlanır.
 - Grup başlığının yazı boyutu `--fs-sm`, kalınlığı `--fw-strong`, rengi `--ink-2` olur.
 - Grup başlığı seçilemez.
-- Grupların sırasını ve Türkçe adını sözlük verir.
-- Sözlük Türkçe ad vermezse başlıkta kodun ilk parçası yazar. Örneğin `gate` yazar.
+- Grupları sözlük yanıtındaki `groups` listesi verir.
+- Grubun Türkçe adı `label` alanından gelir. Örneğin `gate` grubunun adı “Kapı” olur.
+- `groups` listesi ekrandaki sırayla gelir. Ekran grupları yeniden sıralamaz.
+- Kodlar da ekrandaki sırayla gelir. Ekran kodları da yeniden sıralamaz.
+- `label` alanı boş gelirse başlıkta `family` değeri yazar. Örneğin `gate` yazar.
 - İki grup arasındaki boşluk `--sp-3` olur.
 
 ### 7.6 Kaydetme
@@ -833,7 +955,7 @@ Kutu yukarıdan aşağıya beş parçadan oluşur:
 - Bu yazının rengi `--bad`, yazı boyutu `--fs-sm` olur.
 - Kullanıcı aynı kodu yeniden kaydedebilir. Bu yeni bir kayıt açar.
 - Kaydedince ayrıntıdaki “Kök neden kaydı” parçası yeni kodu gösterir.
-- “Kaydet” ve “Vazgeç” düğmelerinin görünümü 6.5 bölümündeki görünümdür.
+- “Kaydet” ve “Vazgeç” düğmelerinin görünümü 6.6 bölümündeki görünümdür.
 
 ### 7.7 Kutu nasıl kapanır?
 
@@ -847,6 +969,8 @@ Kutu yukarıdan aşağıya beş parçadan oluşur:
 Bu düğme kök işi seçilen ajana verir. Bu yüzden kullanıcı önce bir ajan seçer.
 
 Kaynak tasarım bu kutuyu çizmedi. Bu belge kutuyu kod seçme kutusuyla aynı kalıpta çizer.
+
+Ajan listesini `GET /api/blockers/{blocker_id}/assignable-agents` ucu verir. Ekran ajan listesini kendisi tutmaz.
 
 ### 8.1 Kutunun parçaları
 
@@ -894,6 +1018,12 @@ Kutu yukarıdan aşağıya beş parçadan oluşur:
 - Seçeneğin görünümü 7.4 bölümündeki görünümdür. Burada seçenek yalnız ajanın adını yazar.
 - Ajanlar takıma göre gruplanır. Grup başlığı takımın adıdır.
 - Kök işin takımı en üstte durur.
+- Sırayı uç verir. Ekran takımları ve ajanları yeniden sıralamaz.
+- Durdurulmuş ajan listede görünmez. Çünkü durdurulmuş ajana iş verilmez.
+- Kök işin şimdiki sahibi de listede görünmez. Çünkü iş zaten o ajandadır.
+- Bu iki ajanı uç listeye koymaz. Ekran ajan elemez.
+- Liste gelene kadar kutuda “Ajanlar yükleniyor.” yazar.
+- Liste boş gelirse kutuda “İşi verecek başka ajan yok.” yazar. O zaman “İşi ver” düğmesi görünmez.
 - Başta hiçbir ajan seçili değildir.
 - Uzun ajan adı kelimeler arasından alt satıra iner.
 
@@ -901,7 +1031,7 @@ Kutu yukarıdan aşağıya beş parçadan oluşur:
 
 1. Kullanıcı listeden bir ajan seçer.
 2. Kullanıcı “İşi ver” düğmesine basar.
-3. Ekran uca tek istek atar.
+3. Ekran uca tek istek atar. Seçilen ajan isteğin `target_agent_id` alanında gider.
 4. Kutu kapanır. Odak kutuyu açan düğmeye döner.
 5. Düğmenin altında “İstek gönderildi. Sonuç bekleniyor.” yazar.
 
@@ -910,6 +1040,8 @@ Kutu yukarıdan aşağıya beş parçadan oluşur:
 - Notun yazı boyutu `--fs-sm`, rengi `--ink-2` olur.
 - “Vazgeç” düğmesi ve Escape tuşu kutuyu kapatır.
 - Ajan listesi okunamazsa kutuda “Ajanlar okunamadı.” yazar. Altında “Yeniden dene” düğmesi durur.
+- Ajan liste açıldıktan sonra durdurulabilir. O zaman sonuç `denied` olur ve 5.3 bölümündeki yazı görünür.
+- İş PO ajanına giderse sonuç yazısı değişir. Yazı 5.2 bölümündedir.
 
 ## 9. Tablet ve masaüstü görünümü
 
@@ -1140,7 +1272,7 @@ Team B QA bu ekranları sahte veriyle dener. Canlı veri kullanılmaz.
 
 Yan çevrilmiş telefon da denenir. Yükseklik 480 CSS px altındaysa rapor liste olur.
 
-Her genişlikte şu dokuz durum denenir:
+Her genişlikte şu on üç durum denenir:
 
 1. Dokuz düğmenin hepsi etkin.
 2. Yedi eylem düğmesi pasif. Her birinin altında neden yazıyor.
@@ -1151,6 +1283,10 @@ Her genişlikte şu dokuz durum denenir:
 7. Kod seçme kutusu açık ve bir kod seçili.
 8. Ajan seçme kutusu açık.
 9. İstek gönderilemedi yazısı görünüyor.
+10. Beş ret kodunun her biri bir düğmenin altında. Tanınmayan bir kod da deneniyor.
+11. “Başka ajana ver” sonucunda iş PO ajanına gitmiş.
+12. Soru kutusunda sayaç görünüyor ve soru sınırdan uzun.
+13. Ajan seçme kutusunda liste boş.
 
 Denemede şu içerikler de kullanılır:
 
@@ -1158,6 +1294,8 @@ Denemede şu içerikler de kullanılır:
 - uzun bir ajan adı,
 - uzun bir `failed` nedeni,
 - çok satırlı bir soru,
+- 1000 karakterden uzun bir soru,
+- uzun bir PO ajanı adı,
 - ekran klavyesi açıkken soru kutusu.
 
 Her durumda şu üç şey ölçülür:
@@ -1177,7 +1315,7 @@ Kaynak tasarım şu konuları açık bırakmıştı. Bu belge bu konularda karar
 5. Eylem düğmeleri onay sorusu sormaz.
 6. İki bağlantının pasif, bekleme ve sonuç durumu yoktur.
 7. Soru kartı açıkken “Müşteriye sor” düğmesi pasiftir. Nedeni düğmenin altında yazar.
-8. `denied` sonucu için iki ayrı yazı vardır. Biri yetki içindir, biri yasak içindir.
+8. `denied` sonucunda beş ret kodunun her birinin kendi cümlesi vardır. Ekran tanımadığı kodda genel ret yazısını yazar.
 9. Sonuç kutusunda sonucun saati yazar.
 10. Kod seçmek kaydetmez. Kaydı “Kaydet” düğmesi yapar.
 11. Asıl düğmenin zemini `--ink` olur. `--accent` zemini kullanılmaz.
@@ -1185,20 +1323,32 @@ Kaynak tasarım şu konuları açık bırakmıştı. Bu belge bu konularda karar
 13. Hiçbir düğme geçerli değilse “Bu engel için yapılacak eylem yok.” yazar.
 14. Tanınmayan pasif nedeni için “Bu eylem şu an kullanılamıyor.” yazar.
 
+Mimar kararlarından sonra şu altı karar eklendi:
+
+15. Sayaç notun altında durur ve kalan karakteri cümleyle yazar.
+16. Ekran sınırı aşan yazıyı kesmez. Ekran fazla karakteri sayaçta yazar.
+17. `denied` kutusunda kodun cümlesi “Neden:” sözüyle ikinci satırda yazar. Ekran kodun kendisini göstermez.
+18. İş PO ajanına gittiyse ekran ikinci cümlede nedenini de yazar.
+19. Ajan listesi boş gelirse “İşi verecek başka ajan yok.” yazar.
+20. Ajan listesi gelene kadar “Ajanlar yükleniyor.” yazar.
+
 Team B PO bu kararları değiştirebilir.
 
-## 15. Kaynakta yazmayan konular
+## 15. Arayüz sözleşmesinin kaynağı
 
-Bu konular kaynak tasarımda yazmıyor. Bu belge bu konularda bilgi uydurmadı.
+Arayüz sözleşmesi, ekran ile backend arasındaki anlaşmadır. Sözleşme uç adını ve alan adını yazar.
 
-1. Ajan listesini hangi ucun vereceği belli değil. Durdurulmuş ajanın listede görünüp görünmeyeceği de belli değil.
-2. Sorunun en çok kaç harf olabileceği yazmıyor. Sınır belli olursa alanın altında sayaç gösterilir.
-3. Ayrıntı ucunun son isteği verip vermeyeceği belli değil. Bu konu 3.5 bölümünü etkiler.
-4. Ayrıntı ucunun açık soru kartını bildirip bildirmeyeceği belli değil. Bu konu 4.5 bölümünü etkiler.
-5. `denied` sonucunun bir neden taşıyıp taşımadığı yazmıyor. Taşırsa neden yazının altında gösterilir.
-6. “Başka ajana ver” sonucunda iş PO ajanına gitmiş olabilir. Sonucun bunu bildirip bildirmediği yazmıyor.
-7. Kök neden sözlüğünün grup adlarını Türkçe verip vermediği belli değil.
+- Bu belgedeki uç adları ve alan adları AJA-2793 işinin karar belgesinden gelir.
+- Kararları Team B Architect 29 Kasım 2026 Pazar günü verdi.
+- Bu belgede cevabı bekleyen sözleşme sorusu kalmadı.
+- Karar belgesi ile bu belge çelişirse UX Developer işi durdurur. UX Developer çelişkiyi Team B PO'ya yazar.
 
-Bu yedi konuyu Team B PO ilgili backend işine sorabilir. İlgili işler AJA-2313 ve AJA-2298 işleridir.
-
-Arayüzün varsayılan dili en-GB dilidir. Bu belge yalnız Türkçe yazıları verir. en-GB yazılarını kimin yazacağı bu işte belli değildir.
+| Konu | Bu belgedeki yeri |
+| --- | --- |
+| Düğmelerin alan adları ve son istek | 3.5 bölümü |
+| Açık soru kartı | 4.5 bölümü |
+| İş PO ajanına giderse yazılan cümle | 5.2 bölümü |
+| Beş ret kodunun cümlesi | 5.3 bölümü |
+| Soru sayacı ve uzun soru | 6.5 ve 6.8 bölümü |
+| Sözlük ucu ve grup adları | 7.1 ve 7.5 bölümü |
+| Ajan listesi ucu | 8. bölüm |

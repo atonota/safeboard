@@ -332,5 +332,97 @@ class TokenTest(unittest.TestCase):
         self.assertGreaterEqual(len(tokens), 20)
 
 
+class ContractTest(unittest.TestCase):
+    """The interface contract decided by the architect (AJA-2793) is written in the design."""
+
+    DENIED_CODES = [
+        "`not_authorized`",
+        "`target_paused`",
+        "`target_not_found`",
+        "`paperclip_rejected`",
+        "`rule_forbidden`",
+    ]
+
+    def test_detail_endpoint_field_names(self):
+        source = section(section(read_design(), STATES), "### 3.5 Ekran durumu nereden öğrenir?")
+        for name in ("actions", "action_type", "enabled", "disabled_reason", "last_request", "completed_at"):
+            self.assertIn("`%s`" % name, source)
+        self.assertNotIn("alan adlarını vermez", source)
+
+    def test_disabled_reason_codes_pick_the_reason_text(self):
+        disabled = section(section(read_design(), STATES), "### 3.2 Pasif")
+        rows = {row[0]: row for row in table_rows(disabled)}
+        for code in ("`not_authorized`", "`open_question_card`"):
+            self.assertIn(code, rows)
+            self.assertTrue(QUOTED.search(rows[code][1]), code)
+
+    def test_open_question_card_field_disables_the_question_button(self):
+        self.assertIn("`open_question_card`", button_section(read_design(), 5, "Müşteriye sor"))
+
+    def test_every_denied_code_has_a_screen_sentence(self):
+        denied = section(section(read_design(), OUTCOMES), "### 5.3")
+        rows = {row[0]: row for row in table_rows(denied)}
+        sentences = []
+        for code in self.DENIED_CODES:
+            self.assertIn(code, rows)
+            found = QUOTED.search(rows[code][1])
+            self.assertTrue(found, code + " has no screen sentence")
+            sentences.append(found.group(0))
+        self.assertEqual(len(set(sentences)), len(sentences), "two codes share a sentence")
+        self.assertIn("`reason_code`", denied)
+        self.assertIn("tanımadığı kod", denied)
+
+    def test_done_text_when_the_work_went_to_a_po_agent(self):
+        done = section(section(read_design(), OUTCOMES), "### 5.2")
+        self.assertIn("“Kök iş Team A PO ajanına verildi.”", done)
+        for name in ("redirect_reason", "cross_team_po", "effective_target_agent_name"):
+            self.assertIn("`%s`" % name, done)
+        self.assertIn("“Kök iş verildi.”", done)
+
+    def test_question_counter(self):
+        question = section(read_design(), QUESTION)
+        self.assertIn("`question_max_chars`", question)
+        self.assertIn("karakter kaldı.", "".join(drawings(question)))
+        self.assertIn("“Soru en çok 1000 karakter olabilir. Soruyu kısaltın.”", question)
+        self.assertIn("`question_too_long`", question)
+        self.assertIn("Sayaç 320 CSS px genişlikte taşmaz.", question)
+        self.assertIn("`--fs-sm`", section(question, "### 6.5 Sayaç"))
+
+    def test_drawings_fit_the_phone(self):
+        """A drawing line is never wider than the 320 CSS px drawing of the phone view."""
+        text = read_design()
+        for heading in (QUESTION, CODE, AGENT, OUTCOMES):
+            for drawing in drawings(section(text, heading)):
+                for line in drawing.splitlines():
+                    self.assertLessEqual(len(line), 36, line)
+
+    def test_dictionary_endpoint_and_groups(self):
+        code = section(read_design(), CODE)
+        self.assertIn("`GET /api/root-causes`", code)
+        self.assertIn("AJA-2710", code)
+        groups = section(code, "### 7.5 Kod grupları")
+        for name in ("groups", "label", "family"):
+            self.assertIn("`%s`" % name, groups)
+        self.assertIn("Ekran grupları yeniden sıralamaz.", groups)
+
+    def test_agent_list_endpoint(self):
+        agent = section(read_design(), AGENT)
+        self.assertIn("`GET /api/blockers/{blocker_id}/assignable-agents`", agent)
+        self.assertIn("Durdurulmuş ajan listede görünmez.", agent)
+        self.assertIn("şimdiki sahibi", agent)
+        self.assertIn("`target_agent_id`", agent)
+
+    def test_screen_is_turkish_only(self):
+        text = read_design()
+        self.assertNotIn("en-GB", text)
+        self.assertIn('lang="tr"', text)
+
+    def test_no_open_contract_question_is_left(self):
+        text = read_design()
+        self.assertNotIn("belli değil", text)
+        self.assertNotIn("Kaynakta yazmayan konular", text)
+        self.assertIn("AJA-2793", text)
+
+
 if __name__ == "__main__":
     unittest.main()
