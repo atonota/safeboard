@@ -1,8 +1,9 @@
-"""Fast checks for the fake blocker action data (AJA-2312, design sections 4.1, 4.3 and 4.5)."""
+"""Fast checks for the fake blocker action data (AJA-2312, design sections 4.1, 4.3, 4.5 and 4.6)."""
 import json
 import re
 import unittest
 from pathlib import Path
+from uuid import UUID
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures" / "blocker_actions"
 FILES = ("cases.json", "fake_paperclip.json", "expected_events.json")
@@ -13,11 +14,11 @@ BUTTONS = {
     "Ajanı uyandır": "wake_agent", "Müşteriye sor": "customer_question", "Kaizen adayı yap": "kaizen_candidate",
     "Kök nedeni kaydet": "root_cause_record",
 }
-LINKS = {"Paperclip'te aç", "GitHub'da aç"}
+LINKS = {"Paperclip'te aç": "paperclip", "GitHub'da aç": "github"}
 OUTCOMES = {"done", "skipped_state_changed", "denied", "failed"}
 # Design section 4.5: event name -> short name used as the last part of event_uid.
 EVENTS = {"action.requested": "requested", "action.denied": "denied", "action.completed": "completed",
-          "blocker.root_cause_recorded": "root_cause_recorded"}
+          "blocker.root_cause_recorded": "root_cause_recorded", "link.opened": "opened"}
 ENVELOPE = {"event_uid", "schema_version", "occurred_at", "time_basis", "observed_after", "recorded_at", "source",
             "source_ref", "action", "actor_kind", "actor_id", "issue_id", "run_id", "pr_ref", "causation_id",
             "outcome", "source_code", "payload", "objects"}
@@ -27,7 +28,8 @@ OPEN_ISSUE = {"todo", "in_progress", "in_review", "blocked"}
 TITLES = {
     1: "yedi eylem", 2: "Tailscale", 3: "Origin", 4: "iki kez", 5: "Durdurulmuş ajan", 6: "Çalışan koşu",
     7: "açık iş", 8: "Durdurulmuş sahip", 9: "Başka takım", 10: "metni", 11: "Karar sorusu", 12: "İkinci",
-    13: "Kaizen", 14: "sözlük", 15: "bağlantı",
+    13: "Kaizen", 14: "sözlük", 15: "Paperclip", 16: "GitHub", 17: "ayrı basış",
+    18: "yeniden", 19: "Tailscale", 20: "Origin",
 }
 
 
@@ -54,9 +56,9 @@ class BlockerActionFixtures(unittest.TestCase):
     def writes(self, number):
         return [write for run in self.expected[number]["rte"] for write in run["paperclip_writes"] or []]
 
-    def test_fifteen_cases_each_with_an_expected_result(self):
+    def test_twenty_cases_each_with_an_expected_result(self):
         for group in (self.cases, self.expected, self.paperclip):
-            self.assertEqual(sorted(group), list(range(1, 16)))
+            self.assertEqual(sorted(group), list(range(1, 21)))
         for number, case in self.cases.items():
             expected = self.expected[number]
             with self.subTest(case=number):
@@ -64,7 +66,7 @@ class BlockerActionFixtures(unittest.TestCase):
                 self.assertTrue(case["design_sections"] and case["blocker"]["blocker_id"])
                 self.assertEqual(sorted(expected), ["action_requests", "id", "kaizen_events", "ledger_events",
                                                     "responses", "rte"])
-                self.assertEqual(len(expected["responses"]), len(self.presses(number)))
+                self.assertEqual(len(expected["responses"]), len(case["presses"]))
                 for step in case["presses"]:
                     if step.get("link"):
                         self.assertIn(step["button"], LINKS)
@@ -82,6 +84,9 @@ class BlockerActionFixtures(unittest.TestCase):
                 self.assertEqual([row["id"] for row in rows], list(range(first, first + len(rows))))
                 self.assertEqual(created, [row["id"] for row in rows])
                 for row in rows:
+                    if row["action_type"] == "open_link":
+                        self.assertEqual(set(row), ROW | {"client_request_id"})
+                        continue
                     self.assertEqual(set(row), ROW)
                     self.assertIn(row["action_type"], BUTTONS.values())
                     self.assertIn(row["outcome"], OUTCOMES)
@@ -120,13 +125,16 @@ class BlockerActionFixtures(unittest.TestCase):
                     self.assertEqual(event["objects"], [{"object_kind": "blocker", "object_id": row["blocker_id"],
                                                          "link_basis": "explicit"}])
                     requested = f"safeboard:action_request:{row['id']}:requested"
-                    first = event["action"] in ("action.requested", "action.denied")
+                    first = event["action"] in ("action.requested", "action.denied", "link.opened")
                     self.assertEqual(event["causation_id"], None if first else requested)
-                    self.assertEqual(event["outcome"], row["outcome"] if event["action"] == "action.completed" else None)
+                    self.assertEqual(event["outcome"], row["outcome"] if event["action"] in ("action.completed", "link.opened") else None)
                     by_row[row["id"]].append(event["action"])
             for row_id, row in rows.items():
                 with self.subTest(case=number, request=row_id):
-                    if row["dedupe"] is None:  # the user had no permission; the row is born closed
+                    if row["action_type"] == "open_link":
+                        self.assertEqual(by_row[row_id], ["link.opened"])
+                        self.assertEqual((row["outcome"], row["listed_in_due"], row["dedupe"]), ("done", False, None))
+                    elif row["dedupe"] is None:  # the user had no permission; the row is born closed
                         self.assertEqual(by_row[row_id], ["action.denied"])
                         self.assertEqual((row["outcome"], row["listed_in_due"]), ("denied", False))
                     elif row["action_type"] == "root_cause_record":
@@ -239,12 +247,67 @@ class BlockerActionFixtures(unittest.TestCase):
         self.assertNotIn(code, self.data["root_cause_codes"])
         self.assertIn(self.presses(1)[-1]["body"]["root_cause_code"], self.data["root_cause_codes"])
         self.assertEqual((status[14], rows[14], actions[14]), ([400], [], []))
-        # 15: the two link buttons send nothing and write nothing.
-        self.assertEqual({s["button"] for s in self.presses(15, links=True)}, LINKS)
-        self.assertEqual((self.presses(15), status[15], rows[15], actions[15]), ([], [], [], []))
+    def test_link_opens_follow_section_4_6(self):
+        scenarios = {
+            15: ("paperclip", "local", (201,), (True,)),
+            16: ("github", "local", (201,), (True,)),
+            17: ("github", "local", (201, 201), (True, True)),
+            18: ("paperclip", "local", (201, 201), (True, False)),
+            19: ("github", "tailscale", (201,), (True,)),
+            20: ("paperclip", "local", (403,), (False,)),
+        }
+        for number, (kind, user_kind, statuses, created) in scenarios.items():
+            with self.subTest(case=number):
+                case = self.cases[number]
+                blocker = case["blocker"]
+                expected = self.expected[number]
+                steps = self.presses(number, links=True)
+                self.assertEqual(steps, case["presses"])
+                self.assertEqual(len(steps), len(statuses))
+                self.assertEqual([r["status"] for r in expected["responses"]], list(statuses))
+                self.assertEqual([r["created"] for r in expected["responses"]], list(created))
+                self.assertEqual(len(expected["action_requests"]), sum(created))
+                self.assertEqual(len(expected["ledger_events"]), sum(created))
+                self.assertEqual((expected["rte"], expected["kaizen_events"], self.paperclip[number]),
+                                 ([], [], {}))
+                rows = {row["client_request_id"]: row for row in expected["action_requests"]}
+                events = {int(event["source_ref"]): event for event in expected["ledger_events"]}
+                for step, response in zip(steps, expected["responses"]):
+                    self.assertEqual(step["user"]["kind"], user_kind)
+                    self.assertEqual(LINKS[step["button"]], kind)
+                    self.assertEqual(step["blocker_id"], blocker["blocker_id"])
+                    self.assertEqual(set(step["body"]), {"link_kind", "client_request_id"})
+                    self.assertEqual(step["body"]["link_kind"], kind)
+                    client_id = step["body"]["client_request_id"]
+                    self.assertEqual(UUID(client_id).version, 4)
+                    self.assertEqual(response["step"], step["step"])
+                    self.assertEqual(step["origin"] == self.data["board_origin"], response["status"] != 403)
+                    if response["status"] == 403:
+                        self.assertIsNone(response["request_id"])
+                        continue
+                    row = rows[client_id]
+                    self.assertEqual(response["request_id"], row["id"])
+                    self.assertEqual(response["body"], {"id": row["id"], "outcome": "done"})
+                    if response["created"]:
+                        self.assertEqual(row["requested_at"], step["at"])
+                    target = blocker["link_targets"][kind]
+                    self.assertEqual((row["target"], row["blocker_id"], row["requested_by"]),
+                                     (target, blocker["blocker_id"], step["user"]["login"]))
+                    event = events[row["id"]]
+                    self.assertEqual((event["actor_kind"], event["actor_id"]), ("board_user", step["user"]["login"]))
+                    self.assertEqual(event["occurred_at"], row["requested_at"])
+                    self.assertEqual(event["payload"], {
+                        "action_type": "open_link",
+                        "blocker_id": blocker["blocker_id"],
+                        "blocker_key": blocker["blocker_key"],
+                        "link_kind": kind,
+                        "target": target,
+                    })
+                self.assertEqual(len(rows), sum(created))
 
     def test_fake_data_holds_no_real_record(self):
         text = "".join((FIXTURES / name).read_text(encoding="utf-8") for name in FILES)
+        text = re.sub(r'("client_request_id": ")(00000000-0000-4000-8000-00000000[0-9]{4})"', r'\1fixture"', text)
         for pattern in (r"AJA-\d+", r"metafrappe", r"(?i)token|secret|password|bearer|api[_-]?key", r"gh[pousr]_\w+",
                         r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-", r"claude-0[1-5]\b", r"Team (A|B|SAFe)\b",
                         r"\.ts\.net", r":3100\b", r"@(?!example\.test\b)[\w-]+\.\w+",
