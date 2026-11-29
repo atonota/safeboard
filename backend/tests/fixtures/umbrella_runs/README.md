@@ -119,6 +119,8 @@ Her koşunun sonucunda şu alanlar vardır.
 - `group` alanı koşunun grubudur.
 - `traces` alanı koşuyu "Yeni sonuç üretti" yapan izlerin kimlikleridir.
 
+"Koşu bitmedi" grubundaki koşuda `traces` alanı boştur. Koşu iz bırakmış olsa bile alan boş kalır. Örneğin `run-u3-failed-child` koşusu alt iş açmıştır ama `traces` alanı boştur.
+
 ## Test nasıl koşulur?
 
 Komutu deponun kök klasöründe çalıştırın.
