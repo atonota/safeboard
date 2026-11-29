@@ -161,10 +161,10 @@ class UmbrellaRunsApiTest(unittest.TestCase):
                      "runId": run_id},
                 ]
 
-        def add_run(number):
+        def add_run(number, issue_id="parent"):
             run_id = f"run-{number}"
             runs.append({"id": run_id, "status": "succeeded", "createdAt": "2026-11-28T17:00:00Z",
-                         "contextSnapshot": {"issueId": "parent"}})
+                         "contextSnapshot": {"issueId": issue_id}})
             return run_id
 
         add_issue("parent")
@@ -198,7 +198,7 @@ class UmbrellaRunsApiTest(unittest.TestCase):
             reads.clear()
             status, body = self.request()
             self.assertEqual(status, 200)
-            item, = body["items"]
+            item = next(item for item in body["items"] if item["issueId"] == "parent")
             self.assertEqual(item["total"], total)
             self.assertEqual(item["groups"]["newResult"], new_results)
             self.assertEqual(item["ratePercent"], 18)
@@ -219,6 +219,22 @@ class UmbrellaRunsApiTest(unittest.TestCase):
         refresh(275, 666, 118, ())
         refresh(25, 666, 119, ("late-child",))
         refresh(301, 666, 119, ())
+
+        nested_run = add_run(666)
+        add_issue("nested-child", "parent", nested_run)
+        nested_creation, = activity["nested-child"]
+        own_run = add_run(667, "nested-child")
+        add_issue("grandchild", "nested-child", own_run)
+        activity["nested-child"] = [
+            {"entityType": "issue", "entityId": "nested-child", "action": "issue.document_updated",
+             "runId": own_run},
+        ]
+        refresh(30, 667, 119, ("parent", "nested-child", "grandchild"))
+
+        activity["nested-child"].append(nested_creation)
+        refresh(275, 667, 119, ())
+        refresh(25, 667, 120, ("nested-child",))
+        refresh(301, 667, 120, ())
 
     @patch("safeboard.collect.paperclip.urllib.request.urlopen")
     def test_issue_pages_and_partial_read(self, urlopen):

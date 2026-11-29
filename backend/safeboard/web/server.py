@@ -48,7 +48,9 @@ def _umbrella_activity(issue_id, actions):
 
 
 def _child_creation_ttl(events):
-    return _ACTIVITY_TTL if events else _MISSING_CREATION_TTL_SECONDS
+    if any(event["action"] == "issue.created" for event in events):
+        return _ACTIVITY_TTL
+    return _MISSING_CREATION_TTL_SECONDS
 
 
 def umbrella_runs():
@@ -67,14 +69,16 @@ def umbrella_runs():
     for issue in issues:
         issue_id = issue["id"]
         own_runs = successful_runs.get(issue_id)
+        parent_has_runs = issue.get("parentId") in successful_runs
         if own_runs:
             # Only an umbrella's own successful runs can change its calculation history.
             events = cached(
-                f"{_ACTIVITY_PREFIX}{issue_id}", _ACTIVITY_TTL,
+                f"{_ACTIVITY_PREFIX}{issue_id}",
+                _child_creation_ttl if parent_has_runs else _ACTIVITY_TTL,
                 lambda: _umbrella_activity(issue_id, ACTIVITY_ACTIONS),
                 allow_stale=False, version=frozenset(own_runs),
             )
-        elif issue.get("parentId") in successful_runs:
+        elif parent_has_runs:
             # A creation event is immutable once it becomes visible.
             events = cached(
                 f"{_ACTIVITY_PREFIX}{issue_id}", _child_creation_ttl,
