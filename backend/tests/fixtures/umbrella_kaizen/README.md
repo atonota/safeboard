@@ -19,7 +19,7 @@ Sahte ayar dosyalarındaki sayılar yalnız test içindir. Bu sayılar müşteri
 | Dosya | İçinde ne var? |
 | --- | --- |
 | `issues.json` | 12 sahte şemsiye iş ve 12 sahte alt iş. |
-| `runs.json` | 416 sahte koşu. |
+| `runs.json` | 439 sahte koşu. 437 koşu bitmiştir. 2 koşu bitmemiştir. |
 | `activity.json` | Koşuların bıraktığı izler. |
 | `cases.json` | On bir durumun hangi işi ve hangi günü kullandığını gösterir. |
 | `expected.json` | Beklenen sonuçlar. |
@@ -29,6 +29,10 @@ Sahte ayar dosyalarındaki sayılar yalnız test içindir. Bu sayılar müşteri
 | `thresholds_4_other_numbers.json` | Dördüncü sahte ayar dosyası. İki eşik de doludur ama sayılar farklıdır. |
 
 Kayıt alanları `backend/tests/fixtures/umbrella_runs/` klasöründeki alanlarla aynıdır. Veri `calculate_umbrella_runs` işlevine olduğu gibi verilir.
+
+`calculate_umbrella_runs` işlevi bugün günün koşu sayısını verir. İşlev günün yeni sonuç sayısını vermez. Günün yeni sonuç sayısını sonraki iş ekler.
+
+Test bugün şu yolu kullanır: test işleve yalnız bir işin bir gününün koşularını verir. O zaman işlevin toplamı o günün sayısı olur.
 
 Testi `backend/tests/test_umbrella_kaizen_fixtures.py` dosyası koşar.
 
@@ -78,7 +82,14 @@ Kural her şemsiye işe ve her UTC gününe ayrı bakar. Kural şu dört koşulu
 
 Bu veride yeni sonuç üreten her koşu şemsiye işe bir belge yazar. İzin türü `issue.document_created` olur. Hata veren koşunun durumu `failed` olur. Öteki koşular yalnız yorum yazar ya da iz bırakmaz.
 
-Bu veride yuvarlama hiçbir günün sonucunu değiştirmez. Yuvarlanan tek oran 1 bölü 126 oranıdır. Bu oran yuvarlamadan önce de iki oran eşiğinin altındadır.
+Koşunun günü, koşunun başlama anının UTC günüdür. Bitiş anı günü değiştirmez. Örneğin 23:59:59 anında başlayan koşu ertesi gün biter ama başladığı güne sayılır.
+
+Bitmemiş koşu sayılmaz. Bitmemiş koşunun durumu `running` ya da `queued` olur.
+
+Kural yuvarlanmış oranı karşılaştırır. Bu veride yuvarlama iki günde vardır.
+
+- 1 bölü 126 oranı yüzde 0,79 eder. Yuvarlanınca yüzde 1 olur. Yuvarlama bu günün sonucunu değiştirmez.
+- 2 bölü 21 oranı yüzde 9,52 eder. Yuvarlanınca yüzde 10 olur. Yuvarlama bu günün sonucunu değiştirir. Bu gün 5. durumdadır.
 
 ## Günlerin hesabı
 
@@ -91,8 +102,9 @@ Her satır bir şemsiye işin bir günüdür. "Hata" sütunu "Koşu bitmedi" gru
 | 3 | `ORN-1030` | 2026-03-03 | 0 | 8 | 2 | 10 | 0 bölü 10, yüzde 0 eder | yüzde 0 |
 | 4 | `ORN-1040` | 2026-03-04 | 1 | 15 | 4 | 20 | 1 bölü 20, yüzde 5 eder | yüzde 5 |
 | 5 | `ORN-1050` | 2026-03-04 | 4 | 30 | 6 | 40 | 4 bölü 40, yüzde 10 eder | yüzde 10 |
-| 6 | `ORN-1060` | 2026-03-04 | 1 | 14 | 10 | 25 | 1 bölü 25, yüzde 4 eder | yüzde 4 |
-| 6 | `ORN-1060` | 2026-03-06 | 0 | 12 | 10 | 22 | 0 bölü 22, yüzde 0 eder | yüzde 0 |
+| 5 | `ORN-1050` | 2026-03-05 | 2 | 15 | 4 | 21 | 2 bölü 21, yüzde 9,52 eder | yüzde 10 |
+| 6 | `ORN-1060` | 2026-03-02 | 1 | 14 | 10 | 25 | 1 bölü 25, yüzde 4 eder | yüzde 4 |
+| 6 | `ORN-1060` | 2026-03-09 | 0 | 12 | 10 | 22 | 0 bölü 22, yüzde 0 eder | yüzde 0 |
 | 7 | `ORN-1070` | 2026-03-10 | 0 | 20 | 10 | 30 | 0 bölü 30, yüzde 0 eder | yüzde 0 |
 | 8 | `ORN-1081` | 2026-03-05 | 2 | 18 | 5 | 25 | 2 bölü 25, yüzde 8 eder | yüzde 8 |
 | 8 | `ORN-1086` | 2026-03-05 | 0 | 20 | 8 | 28 | 0 bölü 28, yüzde 0 eder | yüzde 0 |
@@ -101,6 +113,8 @@ Her satır bir şemsiye işin bir günüdür. "Hata" sütunu "Koşu bitmedi" gru
 | 11 | `ORN-1110` | 2026-03-01 | 0 | 20 | 10 | 30 | 0 bölü 30, yüzde 0 eder | yüzde 0 |
 
 9\. durumdaki `ORN-1090` işinin hiç koşusu yoktur. Bu yüzden bu işin tabloda satırı yoktur.
+
+4\. durumdaki `ORN-1040` işinin 2026-03-04 gününde 2 bitmemiş koşusu daha vardır. Bu 2 koşu sayılmaz. Sayılsaydı toplam 22 olurdu ve gün kuralı tuttururdu.
 
 ## On bir durum ve birinci dosyanın sonucu
 
@@ -111,8 +125,8 @@ Birinci dosyada koşu eşiği 20, oran eşiği yüzde 10 olur.
 | 1 | İş bir günde 126 kez koşar. 1 koşu yeni sonuç üretir. | 126 sayısı 20 sayısından büyüktür. Yüzde 1, yüzde 10 değerinden küçüktür. | Evet |
 | 2 | Koşu sayısı eşiği aşar ama oran eşikten yüksektir. | 30 sayısı 20 sayısından büyüktür. Yüzde 20, yüzde 10 değerinden küçük değildir. | Hayır |
 | 3 | Oran eşiğin altındadır ama koşu sayısı eşiği aşmaz. | 10 sayısı 20 sayısından büyük değildir. | Hayır |
-| 4 | Koşu sayısı koşu eşiğine tam eşittir. | 20 sayısı 20 sayısına eşittir. Eşit sayı yetmez. | Hayır |
-| 5 | Oran oran eşiğine tam eşittir. | 40 sayısı 20 sayısından büyüktür. Yüzde 10, yüzde 10 değerine eşittir. Eşit oran yetmez. | Hayır |
+| 4 | Koşu sayısı koşu eşiğine tam eşittir. | 20 sayısı 20 sayısına eşittir. Eşit sayı yetmez. Bitmemiş 2 koşu sayılmaz. | Hayır |
+| 5 | Oran oran eşiğine tam eşittir. | Birinci gün 40 koşu ve yüzde 10 olur. İkinci gün 21 koşu ve yüzde 10 olur. Yüzde 10, yüzde 10 değerine eşittir. Eşit oran yetmez. | Hayır |
 | 6 | Aynı iş iki ayrı bitmiş günde kuralı tutturur. | Birinci gün 25 koşu ve yüzde 4 olur. İkinci gün 22 koşu ve yüzde 0 olur. İki gün de tutar. | Evet, iki gün |
 | 7 | İş süren günde kuralı tutturur. | 30 koşu ve yüzde 0 kuralı tutturur. Ama gün `currentDay` günüdür. | Hayır |
 | 8 | İki ayrı iş aynı günde kuralı tutturur. | Birinci iş 25 koşu ve yüzde 8 olur. İkinci iş 28 koşu ve yüzde 0 olur. İkisi de tutar. | Evet, iki iş |
@@ -120,13 +134,15 @@ Birinci dosyada koşu eşiği 20, oran eşiği yüzde 10 olur.
 | 10 | Koşular gece yarısının iki yanına dağılır. | İki günün toplamı 15 artı 15, yani 30 koşudur. Ama her gün 15 koşudur. 15 sayısı 20 sayısından büyük değildir. | Hayır |
 | 11 | Okunan ilk gün eksiktir. | 30 koşu ve yüzde 0 kuralı tutturur. Ama gün `firstFullDay` gününden öncedir. | Hayır |
 
+6\. durumun birinci günü `firstFullDay` günüdür. İkinci günü süren günden önceki gündür. Böylece kuralın baktığı ilk gün ve son gün de denenir.
+
 10\. durumda birinci günün son koşusu 23:59:59 UTC anında başlar. İkinci günün ilk koşusu 00:00:00 UTC anında başlar.
 
 Birinci dosyanın listesinde beş satır vardır.
 
 1. `ORN-1010`, 2026-03-03, 126 koşu, yüzde 1.
-2. `ORN-1060`, 2026-03-04, 25 koşu, yüzde 4.
-3. `ORN-1060`, 2026-03-06, 22 koşu, yüzde 0.
+2. `ORN-1060`, 2026-03-02, 25 koşu, yüzde 4.
+3. `ORN-1060`, 2026-03-09, 22 koşu, yüzde 0.
 4. `ORN-1081`, 2026-03-05, 25 koşu, yüzde 8.
 5. `ORN-1086`, 2026-03-05, 28 koşu, yüzde 0.
 
@@ -149,8 +165,9 @@ Dördüncü dosyada koşu eşiği 24, oran eşiği yüzde 30 olur.
 | `ORN-1030` | 2026-03-03 | 10 | yüzde 0 | 10 sayısı 24 sayısından büyük değildir. | Hayır |
 | `ORN-1040` | 2026-03-04 | 20 | yüzde 5 | 20 sayısı 24 sayısından büyük değildir. | Hayır |
 | `ORN-1050` | 2026-03-04 | 40 | yüzde 10 | 40 sayısı 24 sayısından büyüktür. Yüzde 10, yüzde 30 değerinden küçüktür. | Evet |
-| `ORN-1060` | 2026-03-04 | 25 | yüzde 4 | 25 sayısı 24 sayısından büyüktür. Yüzde 4, yüzde 30 değerinden küçüktür. | Evet |
-| `ORN-1060` | 2026-03-06 | 22 | yüzde 0 | 22 sayısı 24 sayısından büyük değildir. | Hayır |
+| `ORN-1050` | 2026-03-05 | 21 | yüzde 10 | 21 sayısı 24 sayısından büyük değildir. | Hayır |
+| `ORN-1060` | 2026-03-02 | 25 | yüzde 4 | 25 sayısı 24 sayısından büyüktür. Yüzde 4, yüzde 30 değerinden küçüktür. | Evet |
+| `ORN-1060` | 2026-03-09 | 22 | yüzde 0 | 22 sayısı 24 sayısından büyük değildir. | Hayır |
 | `ORN-1070` | 2026-03-10 | 30 | yüzde 0 | Gün süren gündür. | Hayır |
 | `ORN-1081` | 2026-03-05 | 25 | yüzde 8 | 25 sayısı 24 sayısından büyüktür. Yüzde 8, yüzde 30 değerinden küçüktür. | Evet |
 | `ORN-1086` | 2026-03-05 | 28 | yüzde 0 | 28 sayısı 24 sayısından büyüktür. Yüzde 0, yüzde 30 değerinden küçüktür. | Evet |
@@ -164,7 +181,7 @@ Dördüncü dosyanın listesinde altı satır vardır.
 
 Eşik değişince liste de değişir. Kod değişmez.
 
-- `ORN-1060` işinin 2026-03-06 günü birinci dosyada adaydır. Bu gün dördüncü dosyada aday değildir. Çünkü 22 sayısı 20 sayısından büyüktür ama 24 sayısından büyük değildir.
+- `ORN-1060` işinin 2026-03-09 günü birinci dosyada adaydır. Bu gün dördüncü dosyada aday değildir. Çünkü 22 sayısı 20 sayısından büyüktür ama 24 sayısından büyük değildir.
 - `ORN-1020` işinin 2026-03-03 günü birinci dosyada aday değildir. Bu gün dördüncü dosyada adaydır. Çünkü yüzde 20, yüzde 10 değerinden küçük değildir ama yüzde 30 değerinden küçüktür.
 - `ORN-1050` işinin 2026-03-04 günü de birinci dosyada aday değildir. Bu gün dördüncü dosyada adaydır.
 

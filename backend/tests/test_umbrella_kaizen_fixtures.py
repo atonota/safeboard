@@ -29,7 +29,9 @@ RESULT = {"thresholdState", "runsPerDayOver", "newResultRatePercentUnder", "matc
 RULE = "umbrella_overrun"
 RUN_KEY, RATE_KEY = "runsPerDayOver", "newResultRatePercentUnder"
 SET, NOT_SET = "eşik ayarlı", "eşik ayarlanmadı"
-FINISHED = {"succeeded", "failed", "cancelled", "timed_out"}
+BROKEN = {"failed", "cancelled", "timed_out"}
+FINISHED = BROKEN | {"succeeded"}
+WAITING = {"queued", "running"}
 # How many days of each case hold the rule with the first threshold file (the task lists them).
 CANDIDATE_DAYS = {1: 1, 2: 0, 3: 0, 4: 0, 5: 0, 6: 2, 7: 0, 8: 2, 9: 0, 10: 0, 11: 0}
 TITLES = {1: "126", 2: "oranı eşikten yüksek", 3: "eşiği aşmaz", 4: "koşu eşiğine tam eşit",
@@ -49,6 +51,13 @@ def percent(new_result, total):
     """Whole percent, half goes up (the rounding of AJA-2849)."""
     whole, rest = divmod(new_result * 100, total)
     return whole + int(2 * rest >= total)
+
+
+def table(text, heading):
+    """Return the cells of the body rows of the first table under a README heading."""
+    section = text.split(f"## {heading}\n", 1)[1].split("\n## ", 1)[0]
+    rows = [line for line in section.splitlines() if line.startswith("|")]
+    return [[cell.strip().strip("`") for cell in row.strip("|").split("|")] for row in rows[2:]]
 
 
 def thresholds(name):
@@ -77,10 +86,14 @@ class UmbrellaKaizenFixtures(unittest.TestCase):
                  if e["action"] == "issue.document_created" and e["entityId"] in cls.umbrellas}
         cls.raw = {}
         for run in cls.run_list:
+            if run["status"] in WAITING:
+                continue
             key = (run["issueId"], utc_day(run["startedAt"]))
-            count = cls.raw.setdefault(key, [0, 0])
-            count[0] += 1
-            count[1] += run["id"] in wrote and run["status"] == "succeeded"
+            count = cls.raw.setdefault(key, {"runs": 0, "newResult": 0, "broken": 0})
+            count["runs"] += 1
+            count["newResult"] += run["id"] in wrote and run["status"] == "succeeded"
+            count["broken"] += run["status"] in BROKEN
+        cls.readme = (FIXTURES / "README.md").read_text(encoding="utf-8")
 
     def matches(self, name):
         return self.expected["results"][name]["matches"]
@@ -97,7 +110,8 @@ class UmbrellaKaizenFixtures(unittest.TestCase):
                 self.assertIn(issue["parentId"], self.issues)
         for run in self.runs.values():
             self.assertIn(run["issueId"], self.umbrellas, run["id"])
-            self.assertIn(run["status"], FINISHED, run["id"])
+            self.assertIn(run["status"], FINISHED | WAITING, run["id"])
+            self.assertEqual(run["finishedAt"] is None, run["status"] in WAITING, run["id"])
             self.assertTrue(run["startedAt"].endswith("Z"), run["id"])
             self.assertEqual(run["contextSnapshot"]["issueId"], run["issueId"])
             self.assertLess(ts(run["startedAt"]), ts(self.expected["now"]), run["id"])
@@ -116,6 +130,10 @@ class UmbrellaKaizenFixtures(unittest.TestCase):
         next_day = dt.date.fromisoformat(first_read) + dt.timedelta(days=1)
         self.assertEqual(expected["firstFullDay"], next_day.isoformat())
         self.assertLess(expected["firstFullDay"], expected["currentDay"])
+        # Both ends of the window hold a day that is a candidate, so an off-by-one rule fails.
+        last_finished = dt.date.fromisoformat(expected["currentDay"]) - dt.timedelta(days=1)
+        held = {m["day"] for m in self.matches(THRESHOLD_FILES[0])}
+        self.assertLessEqual({expected["firstFullDay"], last_finished.isoformat()}, held)
 
     def test_expected_days_match_the_raw_records(self):
         self.assertEqual(len(self.expected["days"]), len(self.days))
@@ -124,7 +142,7 @@ class UmbrellaKaizenFixtures(unittest.TestCase):
             with self.subTest(day=key):
                 self.assertEqual(set(day), DAY)
                 self.assertEqual(day["identifier"], self.issues[day["issueId"]]["identifier"])
-                self.assertEqual([day["runs"], day["newResult"]], self.raw[key])
+                self.assertEqual((day["runs"], day["newResult"]), (self.raw[key]["runs"], self.raw[key]["newResult"]))
                 self.assertEqual(day["ratePercent"], percent(day["newResult"], day["runs"]))
                 self.assertIn(key, [(d["issueId"], d["day"]) for d in self.cases[day["case"]]["days"]])
 
@@ -137,6 +155,14 @@ class UmbrellaKaizenFixtures(unittest.TestCase):
                 mine = {day: d for (issue, day), d in self.days.items() if issue == issue_id}
                 self.assertEqual(summary["days"], {day: d["runs"] for day, d in mine.items()})
                 self.assertEqual(summary["groups"]["newResult"], sum(d["newResult"] for d in mine.values()))
+        # The function has no group counts per day yet. Runs of one day give that day's groups.
+        for (issue_id, day), expected in self.days.items():
+            with self.subTest(issue=issue_id, day=day):
+                runs = [r for r in self.run_list if r["issueId"] == issue_id and utc_day(r["startedAt"]) == day]
+                (summary,) = [s for s in calculate_umbrella_runs(self.issue_list, runs, self.activity_list)
+                              if s["issueId"] == issue_id]
+                self.assertEqual((summary["total"], summary["groups"]["newResult"], summary["ratePercent"]),
+                                 (expected["runs"], expected["newResult"], expected["ratePercent"]))
 
     def test_all_cases_point_at_fixture_records(self):
         self.assertEqual(sorted(self.cases), list(range(1, 12)))
@@ -173,10 +199,16 @@ class UmbrellaKaizenFixtures(unittest.TestCase):
         self.assertTrue(three["runs"] < run_over and three["ratePercent"] < rate_under)
         (four,) = days(4)
         self.assertTrue(four["runs"] == run_over and four["ratePercent"] < rate_under)
-        (five,) = days(5)
-        self.assertTrue(five["runs"] > run_over and five["ratePercent"] == rate_under)
-        # The exact rate also sits on the threshold, so rounding does not decide this case.
-        self.assertEqual(five["newResult"] * 100, rate_under * five["runs"])
+        # Runs that have not finished are not counted. Counting them would pass the threshold.
+        waiting = [r for r in self.run_list if r["issueId"] == four["issueId"] and r["status"] in WAITING]
+        self.assertEqual({r["status"] for r in waiting}, WAITING)
+        self.assertEqual({utc_day(r["startedAt"]) for r in waiting}, {four["day"]})
+        exact, rounded = days(5)
+        for five in (exact, rounded):
+            self.assertTrue(five["runs"] > run_over and five["ratePercent"] == rate_under)
+        # The first day sits on the threshold exactly. The second day gets there by rounding up.
+        self.assertEqual(exact["newResult"] * 100, rate_under * exact["runs"])
+        self.assertLess(rounded["newResult"] * 100, rate_under * rounded["runs"])
 
         self.assertEqual(len({d["issueId"] for d in days(6)}), 1)
         self.assertEqual(len({d["day"] for d in days(6)}), 2)
@@ -212,10 +244,8 @@ class UmbrellaKaizenFixtures(unittest.TestCase):
         rule = half["kaizenRules"]["rules"][RULE]
         self.assertEqual(set(rule), {RUN_KEY, RATE_KEY})
         self.assertEqual(sorted(v is None for v in rule.values()), [False, True])
-        self.assertIsNotNone(thresholds(THRESHOLD_FILES[0]))
         self.assertIsNone(thresholds(THRESHOLD_FILES[1]))
         self.assertIsNone(thresholds(THRESHOLD_FILES[2]))
-        self.assertIsNotNone(thresholds(THRESHOLD_FILES[3]))
         for a, b in zip(thresholds(THRESHOLD_FILES[0]), thresholds(THRESHOLD_FILES[3])):
             self.assertNotEqual(a, b)
 
@@ -257,19 +287,51 @@ class UmbrellaKaizenFixtures(unittest.TestCase):
                 self.assertNotRegex(text, r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
                 self.assertNotRegex(text, re.compile(r"bearer |token|api[_-]?key|password|secret|https?://", re.I))
 
-    def test_readme_shows_every_case_and_every_file(self):
-        text = (FIXTURES / "README.md").read_text(encoding="utf-8")
-        for number in range(1, 12):
-            self.assertRegex(text, rf"(?m)^\| {number} \| [^|]{{10,}}\|")
+    def test_readme_names_every_file_and_the_warning(self):
         for name in FILES:
-            self.assertIn(f"`{name}`", text)
-        self.assertIn("müşterinin eşiği değildir", text)
-        # Every expected day and every threshold number is worked out in the text.
-        for day in self.expected["days"]:
-            self.assertIn(f"{day['newResult']} bölü {day['runs']}", text)
-        for name in (THRESHOLD_FILES[0], THRESHOLD_FILES[3]):
-            for value in thresholds(name):
-                self.assertRegex(text, rf"\b{value}\b")
+            self.assertIn(f"`{name}`", self.readme)
+        self.assertIn("müşterinin eşiği değildir", self.readme)
+        rows = {row[0]: row[2:] for row in table(self.readme, "Sahte ayar dosyasının biçimi")}
+        first, fourth = thresholds(THRESHOLD_FILES[0]), thresholds(THRESHOLD_FILES[3])
+        self.assertEqual(rows, {RUN_KEY: [str(first[0]), str(fourth[0])], RATE_KEY: [str(first[1]), str(fourth[1])]})
+
+    def test_readme_works_out_every_day(self):
+        by_number = {i["identifier"]: i["id"] for i in self.issue_list}
+        rows = table(self.readme, "Günlerin hesabı")
+        self.assertEqual(len(rows), len(self.days))
+        for case, identifier, day, new_result, comment, broken, total, sum_text, rate in rows:
+            key = (by_number[identifier], day)
+            with self.subTest(day=key):
+                expected, raw = self.days[key], self.raw[key]
+                self.assertEqual((int(case), int(new_result), int(total)), (expected["case"], expected["newResult"], expected["runs"]))
+                self.assertEqual(int(broken), raw["broken"])
+                self.assertEqual(int(new_result) + int(comment) + int(broken), int(total))
+                self.assertTrue(sum_text.startswith(f"{new_result} bölü {total},"), sum_text)
+                self.assertEqual(rate, f"yüzde {expected['ratePercent']}")
+        self.assertEqual(len({(row[1], row[2]) for row in rows}), len(rows))
+
+    def test_readme_gives_the_answer_of_every_case(self):
+        rows = table(self.readme, "On bir durum ve birinci dosyanın sonucu")
+        self.assertEqual([int(row[0]) for row in rows], list(range(1, 12)))
+        for number, _, sum_text, answer in rows:
+            with self.subTest(case=number):
+                self.assertGreater(len(sum_text), 10)
+                self.assertEqual(answer.startswith("Evet"), CANDIDATE_DAYS[int(number)] > 0)
+                self.assertEqual(answer.startswith("Hayır"), CANDIDATE_DAYS[int(number)] == 0)
+        listed = re.findall(r"(?m)^\d+\. `(ORN-\d+)`, (\d{4}-\d\d-\d\d), (\d+) koşu, yüzde (\d+)\.$", self.readme)
+        first = [(m["identifier"], m["day"], str(m["runs"]), str(m["ratePercent"])) for m in self.matches(THRESHOLD_FILES[0])]
+        self.assertEqual(listed, first)
+
+    def test_readme_gives_the_answer_of_the_fourth_file(self):
+        rows = table(self.readme, "Dördüncü dosyanın sonucu")
+        held = {(m["identifier"], m["day"]) for m in self.matches(THRESHOLD_FILES[3])}
+        expected = {(d["identifier"], d["day"]): d for d in self.expected["days"]}
+        self.assertEqual(sorted((row[0], row[1]) for row in rows), sorted(expected))
+        for identifier, day, runs, rate, sum_text, answer in rows:
+            with self.subTest(day=(identifier, day)):
+                self.assertEqual((int(runs), rate), (expected[(identifier, day)]["runs"], f"yüzde {expected[(identifier, day)]['ratePercent']}"))
+                self.assertGreater(len(sum_text), 10)
+                self.assertEqual(answer, "Evet" if (identifier, day) in held else "Hayır")
 
 
 if __name__ == "__main__":
