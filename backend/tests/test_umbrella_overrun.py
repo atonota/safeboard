@@ -3,6 +3,7 @@ import builtins
 import io
 import json
 import socket
+from datetime import timedelta, timezone
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -52,6 +53,18 @@ class UmbrellaOverrunTest(unittest.TestCase):
                         self.metrics, thresholds, self.now, self.first_full_day
                     )
                 self.assertEqual(actual, expected)
+
+    def test_current_day_uses_utc(self):
+        from safeboard.kaizen.umbrella_overrun import evaluate_umbrella_overrun
+
+        filename = "thresholds_1_both_set.json"
+        thresholds = load_fixture(filename)["kaizenRules"]["rules"][self.expected["rule"]]
+        same_instant = self.now.astimezone(timezone(timedelta(hours=14)))
+        self.assertNotEqual(same_instant.date(), self.now.date())
+        self.assertEqual(
+            evaluate_umbrella_overrun(self.metrics, thresholds, same_instant, self.first_full_day),
+            self.expected["results"][filename],
+        )
 
     def test_invalid_threshold_values(self):
         from safeboard.kaizen.umbrella_overrun import evaluate_umbrella_overrun
