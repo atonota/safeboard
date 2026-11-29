@@ -1,0 +1,61 @@
+{
+  "rule": "umbrella_overrun",
+  "now": "2026-03-10T12:00:00.000Z",
+  "currentDay": "2026-03-10",
+  "firstReadDay": "2026-03-01",
+  "firstFullDay": "2026-03-02",
+  "days": [
+    {"case": 1, "issueId": "issue-k1", "identifier": "ORN-1010", "day": "2026-03-03", "runs": 126, "newResult": 1, "ratePercent": 1},
+    {"case": 2, "issueId": "issue-k2", "identifier": "ORN-1020", "day": "2026-03-03", "runs": 30, "newResult": 6, "ratePercent": 20},
+    {"case": 3, "issueId": "issue-k3", "identifier": "ORN-1030", "day": "2026-03-03", "runs": 10, "newResult": 0, "ratePercent": 0},
+    {"case": 4, "issueId": "issue-k4", "identifier": "ORN-1040", "day": "2026-03-04", "runs": 20, "newResult": 1, "ratePercent": 5},
+    {"case": 5, "issueId": "issue-k5", "identifier": "ORN-1050", "day": "2026-03-04", "runs": 40, "newResult": 4, "ratePercent": 10},
+    {"case": 6, "issueId": "issue-k6", "identifier": "ORN-1060", "day": "2026-03-04", "runs": 25, "newResult": 1, "ratePercent": 4},
+    {"case": 6, "issueId": "issue-k6", "identifier": "ORN-1060", "day": "2026-03-06", "runs": 22, "newResult": 0, "ratePercent": 0},
+    {"case": 7, "issueId": "issue-k7", "identifier": "ORN-1070", "day": "2026-03-10", "runs": 30, "newResult": 0, "ratePercent": 0},
+    {"case": 8, "issueId": "issue-k8a", "identifier": "ORN-1081", "day": "2026-03-05", "runs": 25, "newResult": 2, "ratePercent": 8},
+    {"case": 8, "issueId": "issue-k8b", "identifier": "ORN-1086", "day": "2026-03-05", "runs": 28, "newResult": 0, "ratePercent": 0},
+    {"case": 10, "issueId": "issue-k10", "identifier": "ORN-1100", "day": "2026-03-06", "runs": 15, "newResult": 0, "ratePercent": 0},
+    {"case": 10, "issueId": "issue-k10", "identifier": "ORN-1100", "day": "2026-03-07", "runs": 15, "newResult": 0, "ratePercent": 0},
+    {"case": 11, "issueId": "issue-k11", "identifier": "ORN-1110", "day": "2026-03-01", "runs": 30, "newResult": 0, "ratePercent": 0}
+  ],
+  "results": {
+    "thresholds_1_both_set.json": {
+      "thresholdState": "eşik ayarlı",
+      "runsPerDayOver": 20,
+      "newResultRatePercentUnder": 10,
+      "matches": [
+        {"issueId": "issue-k1", "identifier": "ORN-1010", "day": "2026-03-03", "runs": 126, "ratePercent": 1},
+        {"issueId": "issue-k6", "identifier": "ORN-1060", "day": "2026-03-04", "runs": 25, "ratePercent": 4},
+        {"issueId": "issue-k6", "identifier": "ORN-1060", "day": "2026-03-06", "runs": 22, "ratePercent": 0},
+        {"issueId": "issue-k8a", "identifier": "ORN-1081", "day": "2026-03-05", "runs": 25, "ratePercent": 8},
+        {"issueId": "issue-k8b", "identifier": "ORN-1086", "day": "2026-03-05", "runs": 28, "ratePercent": 0}
+      ]
+    },
+    "thresholds_2_no_key.json": {
+      "thresholdState": "eşik ayarlanmadı",
+      "runsPerDayOver": null,
+      "newResultRatePercentUnder": null,
+      "matches": []
+    },
+    "thresholds_3_one_null.json": {
+      "thresholdState": "eşik ayarlanmadı",
+      "runsPerDayOver": null,
+      "newResultRatePercentUnder": null,
+      "matches": []
+    },
+    "thresholds_4_other_numbers.json": {
+      "thresholdState": "eşik ayarlı",
+      "runsPerDayOver": 24,
+      "newResultRatePercentUnder": 30,
+      "matches": [
+        {"issueId": "issue-k1", "identifier": "ORN-1010", "day": "2026-03-03", "runs": 126, "ratePercent": 1},
+        {"issueId": "issue-k2", "identifier": "ORN-1020", "day": "2026-03-03", "runs": 30, "ratePercent": 20},
+        {"issueId": "issue-k5", "identifier": "ORN-1050", "day": "2026-03-04", "runs": 40, "ratePercent": 10},
+        {"issueId": "issue-k6", "identifier": "ORN-1060", "day": "2026-03-04", "runs": 25, "ratePercent": 4},
+        {"issueId": "issue-k8a", "identifier": "ORN-1081", "day": "2026-03-05", "runs": 25, "ratePercent": 8},
+        {"issueId": "issue-k8b", "identifier": "ORN-1086", "day": "2026-03-05", "runs": 28, "ratePercent": 0}
+      ]
+    }
+  }
+}
