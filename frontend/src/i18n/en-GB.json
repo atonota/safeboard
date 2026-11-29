@@ -136,5 +136,7 @@
   "bd.verdict.behind": "The team is behind the ideal line.",
   "bd.verdict.body": "The gap is {gap} items. The sprint ends in {left} days. {need} items must finish each day to finish the remaining work. In the last 3 days, {pace} items finished each day on average.",
   "bd.verdict.growing": "More work was added than finished during the sprint. The scope is growing.",
-  "bd.verdict.shrinking": "More work was finished than added. The scope is shrinking."
+  "bd.verdict.shrinking": "More work was finished than added. The scope is shrinking.",
+  "shell.offlineTitle": "You are offline.",
+  "shell.offlineBody": "There is no internet connection. The board shows the last data it read."
 }

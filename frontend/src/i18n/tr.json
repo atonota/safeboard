@@ -136,5 +136,7 @@
   "bd.verdict.behind": "Takım ideal çizginin gerisinde.",
   "bd.verdict.body": "Fark {gap} iş. Sprint {left} gün sonra bitiyor. Kalan işin bitmesi için günde {need} iş bitmeli. Son 3 günde günde ortalama {pace} iş bitti.",
   "bd.verdict.growing": "Sprint boyunca eklenen iş, biten işten fazla. Kapsam büyüyor.",
-  "bd.verdict.shrinking": "Biten iş, eklenen işten fazla. Kapsam eriyor."
+  "bd.verdict.shrinking": "Biten iş, eklenen işten fazla. Kapsam eriyor.",
+  "shell.offlineTitle": "Çevrimdışısınız.",
+  "shell.offlineBody": "İnternet bağlantısı yok. Pano son okunan veriyi gösteriyor."
 }

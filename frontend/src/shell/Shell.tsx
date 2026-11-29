@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { MantineProvider, UnstyledButton } from '@mantine/core';
 import { colorVariables, theme } from './theme';
 import { LANGS, getLang, onLangChange, setLang, t } from '../i18n';
+import { OfflineNotice } from './OfflineNotice';
 
 type Destination = {
   path: string;
@@ -57,6 +58,7 @@ export function Shell({ children, start, screens, current, filters }: ShellProps
           </div>
           <LanguageSwitch />
         </div>
+        <OfflineNotice />
       </header>
       <p className="sr" id="announce" role="status" />
       {filters}
