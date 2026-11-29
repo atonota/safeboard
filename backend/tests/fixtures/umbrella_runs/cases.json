@@ -1,0 +1,182 @@
+{
+  "cases": [
+    {
+      "id": 1,
+      "title": "Koşular iki UTC gününe yayılır.",
+      "issues": [
+        "issue-u1"
+      ],
+      "runs": [
+        "run-u1-2359",
+        "run-u1-0000"
+      ],
+      "activity": [
+        "act-u1-2359-comment"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Başlama anı +03:00 saat farkıyla yazılmıştır.",
+      "issues": [
+        "issue-u1"
+      ],
+      "runs": [
+        "run-u1-offset"
+      ],
+      "activity": []
+    },
+    {
+      "id": 3,
+      "title": "Hiç başlamamış koşu iptal olmuştur.",
+      "issues": [
+        "issue-u1"
+      ],
+      "runs": [
+        "run-u1-never"
+      ],
+      "activity": []
+    },
+    {
+      "id": 4,
+      "title": "Koşuların nedeni issue_blocker_stalled, başka neden ya da kayıtsızdır.",
+      "issues": [
+        "issue-u2",
+        "issue-u3"
+      ],
+      "runs": [
+        "run-u2-newchild",
+        "run-u2-status",
+        "run-u2-silent",
+        "run-u2-doc",
+        "run-u2-status-2",
+        "run-u2-noreason",
+        "run-u3-failed-child"
+      ],
+      "activity": []
+    },
+    {
+      "id": 5,
+      "title": "Yeni alt iş, durum değişikliği ve belge izi vardır.",
+      "issues": [
+        "issue-u2"
+      ],
+      "runs": [
+        "run-u2-newchild",
+        "run-u2-status",
+        "run-u2-doc",
+        "run-u2-newchild-2",
+        "run-u2-status-2"
+      ],
+      "activity": [
+        "act-u2-newchild-created",
+        "act-u2-status-changed",
+        "act-u2-doc-written",
+        "act-u2-doc-comment",
+        "act-u2-newchild-2-created",
+        "act-u2-status-2-changed"
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Yalnız yorum yazan ve hiç iz bırakmayan koşu vardır.",
+      "issues": [
+        "issue-u2"
+      ],
+      "runs": [
+        "run-u2-comment",
+        "run-u2-silent"
+      ],
+      "activity": [
+        "act-u2-comment-checkout",
+        "act-u2-comment-comment"
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Hata veren, iptal olan ve zaman aşımına uğrayan koşu vardır.",
+      "issues": [
+        "issue-u3"
+      ],
+      "runs": [
+        "run-u3-failed",
+        "run-u3-cancelled",
+        "run-u3-timeout"
+      ],
+      "activity": []
+    },
+    {
+      "id": 8,
+      "title": "Hata veren koşu alt iş açmıştır.",
+      "issues": [
+        "issue-u3"
+      ],
+      "runs": [
+        "run-u3-failed-child"
+      ],
+      "activity": [
+        "act-u3-failed-child-created"
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Sırada bekleyen ve hâlâ çalışan koşu vardır.",
+      "issues": [
+        "issue-u3"
+      ],
+      "runs": [
+        "run-u3-queued",
+        "run-u3-running"
+      ],
+      "activity": []
+    },
+    {
+      "id": 10,
+      "title": "Hiç koşusu olmayan şemsiye iş vardır.",
+      "issues": [
+        "issue-u4"
+      ],
+      "runs": [],
+      "activity": []
+    },
+    {
+      "id": 11,
+      "title": "Alt işi olmayan işin koşusu vardır.",
+      "issues": [
+        "issue-n1"
+      ],
+      "runs": [
+        "run-n1-own"
+      ],
+      "activity": [
+        "act-n1-own-comment"
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Koşuyla aynı dakikada bir kullanıcının durum değişikliği izi vardır.",
+      "issues": [
+        "issue-u2"
+      ],
+      "runs": [
+        "run-u2-comment"
+      ],
+      "activity": [
+        "act-u2-user-status",
+        "act-u2-comment-comment"
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Alt işin kendi koşusu vardır.",
+      "issues": [
+        "issue-u2-c1"
+      ],
+      "runs": [
+        "run-u2-c1-own"
+      ],
+      "activity": [
+        "act-u2-c1-own-status"
+      ]
+    }
+  ]
+}
