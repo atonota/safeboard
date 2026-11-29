@@ -209,8 +209,16 @@ class UmbrellaRunsApiTest(unittest.TestCase):
         refresh(0, 665, 118, activity.keys())
         refresh(30, 665, 118, ())
         refresh(301, 665, 118, ())
-        add_issue("new-child", "parent", add_run(665))
-        refresh(30, 666, 119, ("parent", "new-child"))
+        late_run = add_run(665)
+        add_issue("late-child", "parent", late_run)
+        late_activity = activity["late-child"]
+        activity["late-child"] = []
+        refresh(30, 666, 118, ("parent", "late-child"))
+
+        activity["late-child"] = late_activity
+        refresh(275, 666, 118, ())
+        refresh(25, 666, 119, ("late-child",))
+        refresh(301, 666, 119, ())
 
     @patch("safeboard.collect.paperclip.urllib.request.urlopen")
     def test_issue_pages_and_partial_read(self, urlopen):
