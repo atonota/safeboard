@@ -2,7 +2,9 @@
   "name": "safeboard-frontend",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "font": "node scripts/copy-font.mjs",
     "predev": "npm run font",
@@ -11,6 +13,7 @@
     "build": "vite build"
   },
   "devDependencies": {
+    "@playwright/test": "1.58.2",
     "vite": "8.4.0"
   },
   "dependencies": {
