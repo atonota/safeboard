@@ -50,7 +50,7 @@ test('320 px: Tab draws a focus line on every toggle button', async ({ page }) =
     const root = document.documentElement;
     return root.scrollWidth - root.clientWidth;
   });
-  expect(overflow).toBe(0);
+  expect(overflow).toBeLessThanOrEqual(0);
 });
 
 test('320 px: only Tab and Shift+Tab enable the focus line', async ({ page }) => {
