@@ -111,7 +111,8 @@ for (const width of [320, 360, 375, 390]) {
     await expectReadable(section);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     if (width === 320) {
-      await section.screenshot({ path: info.outputPath("umbrella-incomplete-320.png") });
+      await warning.evaluate((element) => element.scrollIntoView({ block: "center" }));
+      await page.screenshot({ path: info.outputPath("umbrella-incomplete-320.png") });
     }
 
     setResponse({ json: fixture });
