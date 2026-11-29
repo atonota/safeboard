@@ -1,3 +1,4 @@
+import { filterQuery, readFilters, subscribeAddress, teams, writeAddress } from "../../shell/filterState";
 import { patch, shown } from "../../shell/layout.js";
 
 const $ = (id) => document.getElementById(id);
@@ -15,13 +16,17 @@ const ST = [
 ];
 const STATUS_TR = { todo: "Sırada", in_progress: "Sürüyor", in_review: "İncelemede", blocked: "Bekliyor", done: "Bitti", cancelled: "İptal", backlog: "Birikimde" };
 const AGENT_TR = { running: "çalışıyor", idle: "boşta", paused: "durdu", error: "hata" };
-const TEAMS = ["Hepsi", "Team A", "Team B", "Team SAFe", "Diğer"];
+const TEAMS = [["", "Hepsi"], ...teams.map(({ value, label }) => [value, label])];
 const SORTS = [["load", "Çok iş"], ["blocked", "Çok bekleyen"], ["name", "Ada göre"]];
 const REFRESH_MS = 30000;
 
 // Per-viewer conveniences only; the page works without storage.
 const store = { get(k, d) { try { return localStorage.getItem("safeboard." + k) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem("safeboard." + k, v); } catch {} } };
-let team = TEAMS.includes(store.get("team", "Hepsi")) ? store.get("team", "Hepsi") : "Hepsi", sort = store.get("sort", "load"), query = "", paused = store.get("paused", "0") === "1";
+let paused = store.get("paused", "0") === "1";
+let appliedQuery = filterQuery();
+let appliedTeam = readFilters().team;
+const selectedTeam = () => TEAMS.find(([value]) => value === readFilters().team)[1];
+const addressValue = (key) => new URLSearchParams(location.search).get(key) ?? "";
 let last = null, lastAt = 0, timer = null;
 
 function niceMax(v) { const p = Math.pow(10, Math.floor(Math.log10(Math.max(v, 1)))); return Math.ceil(v / p) * p || 10; }
@@ -102,11 +107,14 @@ function ciPill(state) {
 const segBtns = (items, cur, kind) => items.map(([v, l]) => `<button type="button" aria-pressed="${v === cur}" data-key="${kind}:${esc(v)}" data-v="${esc(v)}">${esc(l)}</button>`).join("");
 
 function renderLoad(source = "auto") {
-  patch($("teams"), segBtns(TEAMS.map((t) => [t, t]), team, "team"), source);
+  const sort = SORTS.some(([value]) => value === addressValue("sort")) ? addressValue("sort") : "load";
+  const query = addressValue("q");
+  if ($("q").value !== query) $("q").value = query;
   patch($("sorts"), segBtns(SORTS, sort, "sort"), source);
   patch($("load-key"), ST.map((s) => `<span><i style="background:${s.color}"></i>${s.label}</span>`).join(""));
   const tot = (r) => ST.reduce((a, s) => a + r[s.key], 0);
   const q = query.toLocaleLowerCase("tr");
+  const team = selectedTeam();
   let rows = (last?.paperclip?.workload || []).filter((r) => (team === "Hepsi" || r.team === team) && (!q || r.name.toLocaleLowerCase("tr").includes(q)));
   rows = rows.slice().sort(sort === "name" ? (a, b) => a.name.localeCompare(b.name, "tr") : sort === "blocked" ? (a, b) => b.blocked - a.blocked || tot(b) - tot(a) : (a, b) => tot(b) - tot(a));
   const max = Math.max(1, ...rows.map(tot));
@@ -121,15 +129,23 @@ function renderLoad(source = "auto") {
 function onSeg(id, apply) {
   $(id).addEventListener("click", (e) => { const b = e.target.closest("button[data-v]"); if (!b) return; apply(b.dataset.v); renderLoad("user"); });
 }
-onSeg("teams", (v) => { team = v; store.set("team", v); });
-onSeg("sorts", (v) => { sort = v; store.set("sort", v); });
-$("q").addEventListener("input", (e) => { query = e.target.value.trim(); renderLoad("user"); });
+onSeg("sorts", (sort) => writeAddress({ sort: sort === "load" ? "" : sort }));
+let editingSearch = false;
+$("q").addEventListener("input", (event) => {
+  writeAddress({ q: event.target.value }, editingSearch);
+  editingSearch = true;
+});
+$("q").addEventListener("blur", () => { editingSearch = false; });
+addEventListener("popstate", () => { editingSearch = false; });
 
 function render(d, source = "auto") {
   last = d; lastAt = Date.now();
   $("live").classList.remove("stale");
   patch($("errors"), (d.errors || []).map((e) => `<p class="err">${esc(e)}</p>`).join(""));
   const pc = d.paperclip, gh = d.github || [];
+  dispatchEvent(new CustomEvent("safeboard:filter-data", {
+    detail: { agents: pc?.filterAgents || [], empty: !!appliedQuery && pc?.matchingIssues === 0 },
+  }));
   if (pc) {
     const s = pc.status, open = ST.reduce((a, x) => a + (s[x.key] || 0), 0) + (s.backlog || 0);
     patch($("open"), String(open));
@@ -180,20 +196,26 @@ function tickAgo() {
 const SNAP = "snapshot.v1";
 function readSnap() { try { return JSON.parse(sessionStorage.getItem(SNAP) || localStorage.getItem("safeboard." + SNAP) || "null"); } catch { return null; } }
 function writeSnap(v) { const t = JSON.stringify(v); try { sessionStorage.setItem(SNAP, t); } catch {} try { localStorage.setItem("safeboard." + SNAP, t); } catch {} }
-async function load(manual = false) {
+let loadSequence = 0;
+async function load(manual = false, refreshBurndown = true) {
+  const sequence = ++loadSequence;
+  const query = filterQuery();
+  const chart = refreshBurndown ? loadBurndown(manual ? "user" : "auto") : Promise.resolve();
   $("refresh").disabled = true;
   try {
-    const [main, bd] = await Promise.all([
-      fetch("/api/data", { cache: "no-store" }).then((r) => r.json()),
-      fetch(`/api/burndown?team=${encodeURIComponent(bdTeam)}`, { cache: "no-store" }).then((r) => r.json()).catch(() => ({ error: "Burndown verisi alınamadı." })),
-    ]);
+    const main = await fetch(query ? `/api/data?${query}` : "/api/data", { cache: "no-store" }).then((r) => r.json());
+    if (sequence !== loadSequence || query !== filterQuery()) return;
     render(main, manual ? "user" : "auto");
-    if (bd.team === bdTeam || bd.error) { bdData = bd; renderBurndown(manual ? "user" : "auto"); }
-    writeSnap({ main, bd, team: bdTeam });
+    await chart;
+    if (sequence !== loadSequence) return;
+    writeSnap({ main, query, bd: bdData, team: bdData?.team });
     if (manual) $("announce").textContent = "Pano yenilendi.";
   } catch {
+    if (sequence !== loadSequence) return;
     $("live").classList.add("stale"); $("ago").textContent = "Sunucuya ulaşılamadı";
-  } finally { $("refresh").disabled = false; tickAgo(); }
+  } finally {
+    if (sequence === loadSequence) { $("refresh").disabled = false; tickAgo(); }
+  }
 }
 function schedule() { clearInterval(timer); if (!paused) timer = setInterval(() => { if (!document.hidden) load(); }, REFRESH_MS); }
 $("refresh").addEventListener("click", () => load(true));
@@ -215,7 +237,6 @@ navLinks.forEach((a) => new IntersectionObserver((es) => es.forEach((e) => { if 
 // ---------------------------------------------------------------------------
 const fmtLong = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", year: "numeric", weekday: "long" });
 const fmtWd = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "short", weekday: "short" });
-let bdTeam = TEAMS.includes(store.get("bdTeam", "Hepsi")) ? store.get("bdTeam", "Hepsi") : "Hepsi";
 let bdData = null;
 const dOf = (iso) => new Date(iso + "T12:00:00");
 
@@ -297,7 +318,7 @@ function bdChart(box, m, source = "auto") {
 
 function renderBurndown(source = "auto") {
   const b = bdData;
-  patch($("bd-teams"), segBtns(TEAMS.filter((t) => t !== "Diğer").map((t) => [t, t]), bdTeam, "bd"), source);
+  patch($("bd-teams"), segBtns(TEAMS, readFilters().team, "bd"), source);
   if (!b || b.error) { patch($("bd-verdict"), esc(b?.error || "Burndown yükleniyor."), source); return; }
   const m = bdModel(b), sp = b.sprint;
   patch($("bd-when"), `${esc(sp.name)}: ${fmtLong.format(dOf(sp.start))} ile ${fmtLong.format(dOf(sp.end))} arası. Bugün ${m.n} günün ${m.dayNo}. günü.${sp.source === "varsayılan" ? " Bu takvim varsayılandır." : ""}`, source);
@@ -325,17 +346,37 @@ function renderBurndown(source = "auto") {
 
 let bdSeq = 0;
 async function loadBurndown(source = "auto") {
-  const seq = ++bdSeq, want = bdTeam;
+  const seq = ++bdSeq, want = readFilters().team;
   $("akis").setAttribute("aria-busy", "true");
   let data;
-  try { data = await (await fetch(`/api/burndown?team=${encodeURIComponent(want)}`, { cache: "no-store" })).json(); }
+  try { data = await (await fetch(want ? `/api/burndown?team=${encodeURIComponent(want)}` : "/api/burndown", { cache: "no-store" })).json(); }
   catch { data = { error: "Burndown verisi alınamadı." }; }
-  if (seq !== bdSeq || want !== bdTeam) return; // a newer request owns the chart
+  if (seq !== bdSeq || want !== readFilters().team) return; // a newer request owns the chart
   bdData = data;
   $("akis").removeAttribute("aria-busy");
   renderBurndown(source);
 }
-$("bd-teams").addEventListener("click", (e) => { const b = e.target.closest("button[data-v]"); if (!b) return; bdTeam = b.dataset.v; store.set("bdTeam", bdTeam); patch($("bd-teams"), segBtns(TEAMS.filter((t) => t !== "Diğer").map((t) => [t, t]), bdTeam, "bd"), "user"); loadBurndown("user"); });
+$("bd-teams").addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-v]");
+  if (button) writeAddress({ team: button.dataset.v, agent: "" });
+});
+subscribeAddress(() => {
+  renderLoad("user");
+  const query = filterQuery(), team = readFilters().team;
+  if (query === appliedQuery) return;
+  const teamChanged = team !== appliedTeam;
+  appliedQuery = query;
+  appliedTeam = team;
+  if (teamChanged) {
+    bdData = null;
+    patch($("bd-when"), "");
+    patch($("bd-stats"), "");
+    patch($("bd-chart"), "");
+    patch($("bd-rows"), "");
+    renderBurndown("user");
+  }
+  load(false, teamChanged);
+});
 $("bd-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const f = e.target, msg = $("bd-form-msg");
@@ -348,12 +389,12 @@ new ResizeObserver(() => { if (bdData && !bdData.error) { shown.delete("bd-chart
 
 // Show the last known data at once, then replace it with fresh data.
 const snap = readSnap();
-if (snap && snap.main) {
+if (snap?.main && (snap.query ?? "") === appliedQuery) {
   render(snap.main, "user");
-  if (snap.bd && snap.team === bdTeam) { bdData = snap.bd; renderBurndown("user"); }
+  if (snap.bd && snap.team === selectedTeam()) { bdData = snap.bd; renderBurndown("user"); }
   lastAt = Date.parse(snap.main.at) || Date.now();
 } else {
   $("kpis").innerHTML = Array.from({ length: 6 }, () => `<div class="kpi skel"></div>`).join("");
 }
-load(); schedule();
+renderBurndown(); renderLoad(); load(); schedule();
 addEventListener("pageshow", (e) => { if (e.persisted) load(); });

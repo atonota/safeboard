@@ -5,7 +5,7 @@ from safeboard.config import OPEN
 from safeboard.timeutil import team_of, ts
 
 
-def summary(issues, agents, now):
+def summary(issues, agents, now, *, blocker_sources=None):
     """issues: project issues; agents: {id: agent}; now: aware UTC datetime."""
     status = {}
     for i in issues:
@@ -57,7 +57,7 @@ def summary(issues, agents, now):
         key = tb.get("identifier") or "Engeli tanımsız"
         r = roots.setdefault(key, {"id": key, "title": tb.get("title") or "Paperclip'te engel yazılmamış", "count": 0, "status": ""})
         r["count"] += 1
-    byid = {i["identifier"]: i for i in issues}
+    byid = {i["identifier"]: i for i in (issues if blocker_sources is None else blocker_sources)}
     for r in roots.values():
         src = byid.get(r["id"])
         if src:

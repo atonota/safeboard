@@ -35,3 +35,4 @@
 @media (prefers-reduced-motion: reduce) { :root { --sb-dur: 0ms; } html { scroll-behavior: auto !important; } }
 @media (min-width: 600px) { :root { --sb-fs-hero: 56px; } }
 @media (min-width: 1200px) { :root { --sb-sidebar-width: 256px; } }
+:root { --sb-filter-field-width: 9rem; --sb-filter-date-width: 19rem; }

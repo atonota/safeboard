@@ -35,8 +35,8 @@ Tasarım önce 320 CSS px genişliğe göre kurulur. 320 CSS px en dar telefon e
 - Widget'lar alt alta durur. Her satırda tek widget vardır.
 - Yatay kaydırmalı kart dizisi kullanılmaz.
 - Sayfa yana doğru taşmaz.
-- Sayfanın yan boşluğu `--sp-4` olur.
-- İki widget arasındaki boşluk `--sp-5` olur.
+- Sayfanın yan boşluğu `--sb-space-4` olur.
+- İki widget arasındaki boşluk `--sb-space-5` olur.
 - Her widget en çok 3 engel satırı gösterir.
 
 ### 1.2 Bir widget'ın parçaları
@@ -48,7 +48,7 @@ Bir widget yukarıdan aşağıya dört parçadan oluşur:
 3. Engel satırları ya da boş durum cümlesi.
 4. “Tümünü gör” bağlantısı.
 
-Parçalar arasındaki boşluk `--sp-3` olur.
+Parçalar arasındaki boşluk `--sb-space-3` olur.
 
 320 CSS px genişlikte widget şöyle görünür:
 
@@ -70,19 +70,19 @@ Bu çizim yalnız sırayı gösterir. Ölçüler 7. bölümdeki tokenlardan geli
 
 ### 1.3 Widget'ın yüzeyi
 
-- Widget tek bir yüzey tonudur. Yüzeyin rengi `--surface` olur. Sayfanın rengi `--page` olur.
+- Widget tek bir yüzey tonudur. Yüzeyin rengi `--sb-surface` olur. Sayfanın rengi `--sb-page` olur.
 - Widget'ın çevresinde kenarlık yoktur. Widget'ta gölge de yoktur.
-- Widget'ın köşe yuvarlaklığı `--r-card` olur.
-- Widget'ın iç boşluğu `--sp-4` olur.
+- Widget'ın köşe yuvarlaklığı `--sb-radius-card` olur.
+- Widget'ın iç boşluğu `--sb-space-4` olur.
 - Widget'ın kenarına renkli vurgu çizgisi konmaz.
-- Satırlar arasında ayırıcı çizgi yoktur. Satırları `--sp-2` boşluk ayırır.
+- Satırlar arasında ayırıcı çizgi yoktur. Satırları `--sb-space-2` boşluk ayırır.
 
 ### 1.4 Başlık ve toplam sayı
 
 - Başlık widget'ın adıdır. Başlık `h2` öğesidir.
-- Başlığın yazı boyutu `--fs-lg`, kalınlığı `--fw-strong`, rengi `--ink` olur.
+- Başlığın yazı boyutu `--sb-fs-lg`, kalınlığı `--fw-strong`, rengi `--sb-ink` olur.
 - Toplam sayı başlığın yanında, satırın sonunda durur.
-- Toplam sayının yazı boyutu `--fs-lg`, kalınlığı `--fw-strong`, rengi `--ink` olur.
+- Toplam sayının yazı boyutu `--sb-fs-lg`, kalınlığı `--fw-strong`, rengi `--sb-ink` olur.
 - Toplam sayı renkle uyarı vermez. Sayı her durumda aynı renkte yazar.
 - Ekran okuyucu sayıyı cümleyle okur. Örneğin “7 açık engel” diye okur.
 - Uzun başlık kelimeler arasından alt satıra iner. Kelime ortasından bölünmez.
@@ -90,8 +90,8 @@ Bu çizim yalnız sırayı gösterir. Ölçüler 7. bölümdeki tokenlardan geli
 ### 1.5 “Tümünü gör” bağlantısı
 
 - Bağlantı widget'ın en altında durur.
-- Bağlantının metni “Tümünü gör” olur. Yazı boyutu `--fs-sm`, rengi `--link` olur.
-- Bağlantının dokunma yüksekliği en az `--hit` olur.
+- Bağlantının metni “Tümünü gör” olur. Yazı boyutu `--sb-fs-sm`, rengi `--sb-link` olur.
+- Bağlantının dokunma yüksekliği en az `--sb-hit` olur.
 - Bağlantı engel raporunu o widget'ın süzgeciyle açar.
 - Ekran okuyucu bağlantıyı widget adıyla okur. Örneğin “Altyapı engelleri, tümünü gör” diye okur.
 - Widget boşsa bağlantı gösterilmez. Boş durum 4. bölümdedir.
@@ -109,7 +109,7 @@ Bu üç genişlikte düzen 320 CSS px düzeniyle aynıdır.
 
 Bu widget dört alt başlık gösterir: “ProPR”, “CI”, “Kota” ve “Repo erişimi”.
 
-- Her alt başlık `h3` öğesidir. Yazı boyutu `--fs-sm`, kalınlığı `--fw-strong`, rengi `--ink-2` olur.
+- Her alt başlık `h3` öğesidir. Yazı boyutu `--sb-fs-sm`, kalınlığı `--fw-strong`, rengi `--sb-ink-2` olur.
 - Her alt başlığın yanında o başlıktaki açık engel sayısı yazar.
 - Dört alt başlık her zaman görünür. Alt başlık boş olsa da gizlenmez.
 - Alt başlıkta engel yoksa altında “Açık engel yok.” yazar.
@@ -124,7 +124,7 @@ Bu widget dört alt başlık gösterir: “ProPR”, “CI”, “Kota” ve “
 
 Ekran genişliği 640 CSS px olunca widget'lar iki sütun olur.
 
-- İki sütun eşit genişliktedir. Sütunlar arasındaki boşluk `--sp-5` olur.
+- İki sütun eşit genişliktedir. Sütunlar arasındaki boşluk `--sb-space-5` olur.
 - İlk dört widget ikişer ikişer dizilir.
 - “Altyapı engelleri” widget'ı en altta durur ve iki sütunu kaplar.
 - “Altyapı engelleri” içindeki dört alt başlık ikişer ikişer dizilir.
@@ -135,7 +135,7 @@ Ekran genişliği 640 CSS px olunca widget'lar iki sütun olur.
 
 Ekran genişliği 1100 CSS px olunca widget'lar üç sütun olur.
 
-- Üç sütun eşit genişliktedir. Sütunlar arasındaki boşluk `--sp-5` olur.
+- Üç sütun eşit genişliktedir. Sütunlar arasındaki boşluk `--sb-space-5` olur.
 - İlk sırada ilk üç widget durur.
 - İkinci sırada “Takımlar arası engeller” tek sütunu kaplar.
 - İkinci sırada “Altyapı engelleri” kalan iki sütunu kaplar.
@@ -170,19 +170,19 @@ Satır dört bilgiyi şu sırayla gösterir:
 - Yaş ve bekleyen iş sayısı ikinci satırda yan yana durur.
 - Sahip bilgisi sığarsa ikinci satırda kalır. Sığmazsa alt satıra iner.
 - Bilgiler arasında nokta ya da çizgi işareti kullanılmaz. Bilgileri boşluk ayırır.
-- Yan yana duran bilgilerin arası `--sp-3`, alt alta duranların arası `--sp-1` olur.
+- Yan yana duran bilgilerin arası `--sb-space-3`, alt alta duranların arası `--sb-space-1` olur.
 
 ### 3.2 Yazı biçimi
 
 | Parça | Yazı boyutu | Kalınlık | Renk |
 | --- | --- | --- | --- |
-| Neden cümlesi | `--fs-md` | `--fw-medium` | `--ink` |
-| Yaş | `--fs-sm` | olağan | `--ink-2` |
-| Bekleyen iş sayısı | `--fs-sm` | `--fw-strong` | `--ink` |
-| Sahip | `--fs-sm` | olağan | `--ink-2` |
+| Neden cümlesi | `--sb-fs-md` | `--fw-medium` | `--sb-ink` |
+| Yaş | `--sb-fs-sm` | olağan | `--sb-ink-2` |
+| Bekleyen iş sayısı | `--sb-fs-sm` | `--fw-strong` | `--sb-ink` |
+| Sahip | `--sb-fs-sm` | olağan | `--sb-ink-2` |
 
 - Yazı tipi Outfit'tir.
-- Okunan her metin en az 14 CSS px olur. En küçük boyut tokenı `--fs-sm` tokenıdır.
+- Okunan her metin en az 14 CSS px olur. En küçük boyut tokenı `--sb-fs-sm` tokenıdır.
 - Sayılar eşit genişlikli rakamla yazar. Böylece sayılar alt alta hizalı durur.
 
 ### 3.3 Metin kuralları
@@ -200,19 +200,19 @@ Satır dört bilgiyi şu sırayla gösterir:
 Engelin sahibi yoksa sahip bilgisinin yerine “Kimse üstlenmedi.” yazar.
 
 - Bu bir uyarıdır. Uyarı metinle anlatılır, yalnız renkle anlatılmaz.
-- Uyarı küçük bir ton kutusu içinde durur. Kutunun zemini `--warn-bg`, yazısı `--warn` olur.
-- Kutunun köşe yuvarlaklığı `--r-pill`, yan iç boşluğu `--sp-2` olur.
+- Uyarı küçük bir ton kutusu içinde durur. Kutunun zemini `--sb-warn-bg`, yazısı `--sb-warn` olur.
+- Kutunun köşe yuvarlaklığı `--sb-radius-pill`, yan iç boşluğu `--sb-space-2` olur.
 - Kutunun kenarlığı ve kenar çizgisi yoktur.
 
 ### 3.5 Satıra dokunma
 
 - Satırın tamamı tek bir bağlantıdır. Bağlantı `a` öğesidir.
 - Kullanıcı satıra dokununca engel raporu o engelde açılır.
-- Satırın dokunma yüksekliği en az `--hit` olur.
-- Satırın iç boşluğu üstte ve altta `--sp-2` olur.
+- Satırın dokunma yüksekliği en az `--sb-hit` olur.
+- Satırın iç boşluğu üstte ve altta `--sb-space-2` olur.
 - Satırın köşesi yuvarlak değildir. Bunun nedeni 6. bölümdeki odak çizgisidir.
-- Fare satırın üstüne gelince satırın zemini `--surface-2` olur.
-- Kullanıcı satıra basınca satırın zemini `--surface-3` olur.
+- Fare satırın üstüne gelince satırın zemini `--sb-surface-2` olur.
+- Kullanıcı satıra basınca satırın zemini `--sb-surface-3` olur.
 - Fareyle üstüne gelme, hiçbir bilginin tek erişim yolu değildir.
 - Ekran okuyucu dört bilgiyi yukarıdaki sırayla tek bağlantı olarak okur.
 
@@ -222,8 +222,8 @@ Widget'ta açık engel yoksa widget boştur. Boş widget gizlenmez.
 
 - Başlık yerinde durur. Toplam sayı “0” yazar.
 - Satırların yerinde şu cümle yazar: “Bu türde açık engel yok.”
-- Cümlenin yazı boyutu `--fs-sm`, rengi `--muted` olur.
-- Cümlenin üstündeki ve altındaki boşluk `--sp-4` olur.
+- Cümlenin yazı boyutu `--sb-fs-sm`, rengi `--sb-muted` olur.
+- Cümlenin üstündeki ve altındaki boşluk `--sb-space-4` olur.
 - Cümle yeşil renkle ya da onay işaretiyle süslenmez. Düz metin yeter.
 - “Tümünü gör” bağlantısı gösterilmez.
 - Boş widget sütun düzenindeki yerini korur. Yanındaki widget'la eşit yükseklikte olur.
@@ -245,11 +245,11 @@ Bir kaynak okunamazsa widget şu uyarıyı gösterir: “Veri eksik olabilir.”
 ### 5.1 Uyarının yeri ve görünümü
 
 - Uyarı başlığın hemen altında, satırların üstünde durur.
-- Uyarı bir ton kutusu içinde durur. Kutunun zemini `--warn-bg`, yazısı `--warn` olur.
-- Kutunun köşe yuvarlaklığı `--r-inner` olur.
-- Kutunun iç boşluğu üstte ve altta `--sp-3`, yanlarda `--sp-4` olur.
+- Uyarı bir ton kutusu içinde durur. Kutunun zemini `--sb-warn-bg`, yazısı `--sb-warn` olur.
+- Kutunun köşe yuvarlaklığı `--sb-radius-inner` olur.
+- Kutunun iç boşluğu üstte ve altta `--sb-space-3`, yanlarda `--sb-space-4` olur.
 - Kutunun kenarlığı ve kenar çizgisi yoktur.
-- Uyarının yazı boyutu `--fs-sm` olur.
+- Uyarının yazı boyutu `--sb-fs-sm` olur.
 - Uyarı yalnız renkle anlatılmaz. Uyarının metni her zaman yazar.
 - Uyarı kutusu `role="status"` taşır. Ekran okuyucu uyarıyı kullanıcının işini kesmeden okur.
 
@@ -278,8 +278,8 @@ Tümünü gör
 
 ### 5.3 Veri ilk kez yüklenirken
 
-- Veri gelene kadar satırların yerinde boş ton blokları durur. Blokların rengi `--surface-2` olur.
-- Blokların köşe yuvarlaklığı `--r-inner` olur.
+- Veri gelene kadar satırların yerinde boş ton blokları durur. Blokların rengi `--sb-surface-2` olur.
+- Blokların köşe yuvarlaklığı `--sb-radius-inner` olur.
 - Bloklar gerçek satırların yerini tutar. Veri gelince sayfa zıplamaz.
 - Bloklar hareket etmez ve yanıp sönmez.
 - Yükleme sırasında widget `aria-busy="true"` taşır.
@@ -291,9 +291,9 @@ Klavye odağı, klavyeyle gezen kullanıcının o an üstünde durduğu öğedir
 ### 6.1 Odak nasıl görünür?
 
 - Çevreleyen odak halkası kullanılmaz. Öğenin çevresine çerçeve çizilmez.
-- Odaktaki satırın zemini `--surface-2` olur.
+- Odaktaki satırın zemini `--sb-surface-2` olur.
 - Odaktaki satırın alt kenarında düz bir çizgi görünür.
-- Çizginin rengi `--accent`, kalınlığı `--focus-w` olur.
+- Çizginin rengi `--sb-accent`, kalınlığı `--focus-w` olur.
 - Çizgi satırın içine çizilir. Çizgi satırın yüksekliğini değiştirmez.
 - Çizginin değdiği köşeler yuvarlak değildir. Bu yüzden satırın köşesi düzdür.
 - Satır widget'ın iç boşluğunun içinde durur. Çizgi widget'ın yuvarlak köşesine değmez.
@@ -303,7 +303,7 @@ Klavye odağı, klavyeyle gezen kullanıcının o an üstünde durduğu öğedir
 ### 6.2 “Tümünü gör” bağlantısında odak
 
 - Odaktaki bağlantının metninin altı çizilir.
-- Alt çizginin rengi `--accent`, kalınlığı `--focus-w` olur.
+- Alt çizginin rengi `--sb-accent`, kalınlığı `--focus-w` olur.
 - Bağlantının çevresine çerçeve çizilmez.
 
 ### 6.3 Odak ne zaman görünür?
@@ -353,31 +353,31 @@ Bu tokenlar `frontend/index.html` dosyasında tanımlıdır. UX Developer bu tok
 
 | Token | Ne için kullanılır? |
 | --- | --- |
-| `--page` | Sayfanın zemini. |
-| `--surface` | Widget'ın zemini. |
-| `--surface-2` | Fare altındaki ve odaktaki satırın zemini. Yükleme blokları. |
-| `--surface-3` | Basılan satırın zemini. |
-| `--ink` | Başlık, toplam sayı, neden cümlesi ve bekleyen iş sayısı. |
-| `--ink-2` | Yaş, sahip ve alt başlık. |
-| `--muted` | Boş durum cümlesi. |
-| `--link` | “Tümünü gör” bağlantısı. |
-| `--accent` | Odak çizgisi. |
-| `--warn` | Uyarı yazısı. |
-| `--warn-bg` | Uyarı kutusunun zemini. |
-| `--sp-1` | Alt alta duran satır bilgilerinin arası. |
-| `--sp-2` | Satırlar arası boşluk. Satırın üst ve alt iç boşluğu. |
-| `--sp-3` | Widget parçalarının arası. Yan yana duran bilgilerin arası. |
-| `--sp-4` | Widget'ın iç boşluğu. Sayfanın yan boşluğu. |
-| `--sp-5` | Widget'lar ve sütunlar arası boşluk. |
-| `--r-card` | Widget'ın köşe yuvarlaklığı. |
-| `--r-inner` | Kaynak uyarısı kutusunun ve yükleme bloklarının köşesi. |
-| `--r-pill` | “Kimse üstlenmedi.” kutusunun köşesi. |
-| `--hit` | Satırın ve bağlantının en az dokunma yüksekliği. |
-| `--fs-sm` | Yaş, bekleyen iş sayısı, sahip, uyarı ve bağlantı yazısı. |
-| `--fs-md` | Neden cümlesi. |
-| `--fs-lg` | Başlık ve toplam sayı. |
-| `--dur` | Zemin tonu geçişinin süresi. |
-| `--ease` | Zemin tonu geçişinin eğrisi. |
+| `--sb-page` | Sayfanın zemini. |
+| `--sb-surface` | Widget'ın zemini. |
+| `--sb-surface-2` | Fare altındaki ve odaktaki satırın zemini. Yükleme blokları. |
+| `--sb-surface-3` | Basılan satırın zemini. |
+| `--sb-ink` | Başlık, toplam sayı, neden cümlesi ve bekleyen iş sayısı. |
+| `--sb-ink-2` | Yaş, sahip ve alt başlık. |
+| `--sb-muted` | Boş durum cümlesi. |
+| `--sb-link` | “Tümünü gör” bağlantısı. |
+| `--sb-accent` | Odak çizgisi. |
+| `--sb-warn` | Uyarı yazısı. |
+| `--sb-warn-bg` | Uyarı kutusunun zemini. |
+| `--sb-space-1` | Alt alta duran satır bilgilerinin arası. |
+| `--sb-space-2` | Satırlar arası boşluk. Satırın üst ve alt iç boşluğu. |
+| `--sb-space-3` | Widget parçalarının arası. Yan yana duran bilgilerin arası. |
+| `--sb-space-4` | Widget'ın iç boşluğu. Sayfanın yan boşluğu. |
+| `--sb-space-5` | Widget'lar ve sütunlar arası boşluk. |
+| `--sb-radius-card` | Widget'ın köşe yuvarlaklığı. |
+| `--sb-radius-inner` | Kaynak uyarısı kutusunun ve yükleme bloklarının köşesi. |
+| `--sb-radius-pill` | “Kimse üstlenmedi.” kutusunun köşesi. |
+| `--sb-hit` | Satırın ve bağlantının en az dokunma yüksekliği. |
+| `--sb-fs-sm` | Yaş, bekleyen iş sayısı, sahip, uyarı ve bağlantı yazısı. |
+| `--sb-fs-md` | Neden cümlesi. |
+| `--sb-fs-lg` | Başlık ve toplam sayı. |
+| `--sb-dur` | Zemin tonu geçişinin süresi. |
+| `--sb-ease` | Zemin tonu geçişinin eğrisi. |
 
 ### 7.2 Yeni tokenlar
 
@@ -395,14 +395,14 @@ Sayfada bu değerler bugün sabit sayı olarak yazılıdır. Yeni tokenlar bu sa
 
 - Widget'ın kodunda sabit renk, sabit boşluk ve sabit yazı boyutu yazmaz.
 - Koyu tema aynı token adlarını kullanır. Widget koyu tema için ayrı kural yazmaz.
-- Görünen düğme boyutu ile dokunma alanı ayrıdır. Dokunma alanını `--hit` tokenı verir.
+- Görünen düğme boyutu ile dokunma alanı ayrıdır. Dokunma alanını `--sb-hit` tokenı verir.
 - Renk çiftleri WCAG 2.2 AA karşıtlık ölçüsünü tutar. UX Developer bunu iki temada ölçer.
 
 ## 8. Hareket
 
 - Widget'larda tek hareket satır zemininin ton geçişidir.
-- Geçişin süresi `--dur`, eğrisi `--ease` olur. Geçiş iki yönde de aynı süreyi kullanır.
-- Kullanıcı az hareket isterse sayfa `--dur` değerini sıfırlar. Bu kural sayfada vardır.
+- Geçişin süresi `--sb-dur`, eğrisi `--sb-ease` olur. Geçiş iki yönde de aynı süreyi kullanır.
+- Kullanıcı az hareket isterse sayfa `--sb-dur` değerini sıfırlar. Bu kural sayfada vardır.
 - Odak çizgisi geçişsiz, hemen görünür.
 - Veri yenilenince satırlar kayarak yer değiştirmez. Yeni sıra hemen görünür.
 - Sayı değişince sayı sayarak artmaz. Yeni sayı hemen yazar.

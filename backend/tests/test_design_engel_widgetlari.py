@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 DESIGN = ROOT / "docs" / "design" / "engel-widgetlari.md"
-PAGE = ROOT / "frontend" / "index.html"
+PAGE = ROOT / "frontend" / "src" / "shell" / "tokens.css"
 
 # The seven topics of the task, in the order the file must tell them.
 SECTIONS = [
