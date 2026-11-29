@@ -14,7 +14,9 @@ class UmbrellaRunCalculation(unittest.TestCase):
 
     def test_all_fixture_totals(self):
         results = calculate_umbrella_runs(self.issues, self.runs, self.activity)
-        self.assertEqual(results, self.expected["umbrellas"])
+        legacy_results = [{key: value for key, value in result.items() if key != "dailyGroups"}
+                          for result in results]
+        self.assertEqual(legacy_results, self.expected["umbrellas"])
         for result in results:
             with self.subTest(issue=result["issueId"]):
                 self.assertEqual(sum(result["groups"].values()), result["total"])

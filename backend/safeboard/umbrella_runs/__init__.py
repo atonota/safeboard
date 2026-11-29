@@ -5,6 +5,7 @@ from datetime import timezone
 
 from safeboard.timeutil import ts
 
+_EMPTY_GROUPS = {"notFinished": 0, "newResult": 0, "commentOnly": 0}
 _UNFINISHED = {"failed", "cancelled", "timed_out"}
 _TERMINAL = _UNFINISHED | {"succeeded"}
 _DOCUMENT_ACTIONS = {"issue.document_created", "issue.document_updated"}
@@ -20,9 +21,10 @@ def calculate_umbrella_runs(issues, runs, activity):
             "issueId": issue["id"],
             "identifier": issue["identifier"],
             "days": {},
+            "dailyGroups": {},
             "reasons": {},
             "noReason": 0,
-            "groups": {"notFinished": 0, "newResult": 0, "commentOnly": 0},
+            "groups": _EMPTY_GROUPS.copy(),
             "total": 0,
             "missingPriorStatusCount": 0,
             "ratePercent": None,
@@ -91,16 +93,25 @@ def calculate_umbrella_runs(issues, runs, activity):
             has_result = status_changed or issue_id in result_issues_by_run.get(run["id"], ())
             group = "newResult" if has_result else "commentOnly"
         summary["groups"][group] += 1
+        daily_groups = summary["dailyGroups"]
+        if day not in daily_groups:
+            daily_groups[day] = _EMPTY_GROUPS.copy()
+        daily_groups[day][group] += 1
 
     for summary in summaries.values():
         groups = summary["groups"]
         total = sum(groups.values())
         summary["total"] = total
         if total:
-            whole, remainder = divmod(groups["newResult"] * 100, total)
-            summary["ratePercent"] = whole + int(2 * remainder >= total)
+            summary["ratePercent"] = rounded_rate_percent(groups["newResult"], total)
 
     return list(summaries.values())
+
+
+def rounded_rate_percent(new_results, total):
+    """Round a percentage to the nearest integer, with ties rounding up."""
+    whole, remainder = divmod(new_results * 100, total)
+    return whole + int(2 * remainder >= total)
 
 
 def _status_after(action, details):

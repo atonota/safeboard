@@ -97,7 +97,7 @@ def umbrella_runs():
             issue = project[issue_id]
             item.update(title=issue["title"], ownerName=agents.get(issue.get("assigneeAgentId")),
                         childCount=children[issue_id])
-            items.append(item)
+            items.append({key: value for key, value in item.items() if key != "dailyGroups"})
     items.sort(key=lambda item: -item["total"])
     times = [ts(run.get("startedAt") or run["createdAt"]).astimezone(dt.timezone.utc) for run in runs]
     return {
