@@ -70,6 +70,16 @@
     "finishedAt": "2026-01-05T19:00:00.000Z"
   },
   {
+    "id": "run-035",
+    "issueId": "issue-1202",
+    "agentId": "agent-ornek-3",
+    "status": "failed",
+    "errorCode": "adapter_failed",
+    "createdAt": "2026-01-05T18:10:00.000Z",
+    "startedAt": "2026-01-05T18:10:00.000Z",
+    "finishedAt": "2026-01-05T18:15:00.000Z"
+  },
+  {
     "id": "run-027",
     "issueId": "issue-1201",
     "agentId": "agent-ornek-2",
@@ -169,16 +179,6 @@
     "finishedAt": "2026-01-05T14:00:10.000Z"
   },
   {
-    "id": "run-017",
-    "issueId": "issue-501",
-    "agentId": "agent-ornek-1",
-    "status": "failed",
-    "errorCode": "claude_auth_required",
-    "createdAt": "2026-01-05T10:00:30.000Z",
-    "startedAt": "2026-01-05T10:00:30.000Z",
-    "finishedAt": "2026-01-05T10:04:30.000Z"
-  },
-  {
     "id": "run-016",
     "issueId": "issue-403",
     "agentId": "agent-ornek-2",
@@ -247,6 +247,16 @@
     "createdAt": "2026-01-05T10:55:00.000Z",
     "startedAt": "2026-01-05T10:55:00.000Z",
     "finishedAt": "2026-01-05T11:00:00.000Z"
+  },
+  {
+    "id": "run-017",
+    "issueId": "issue-501",
+    "agentId": "agent-ornek-1",
+    "status": "failed",
+    "errorCode": "claude_auth_required",
+    "createdAt": "2026-01-05T10:00:30.000Z",
+    "startedAt": "2026-01-05T10:00:30.000Z",
+    "finishedAt": "2026-01-05T10:04:30.000Z"
   },
   {
     "id": "run-009",

@@ -46,6 +46,11 @@ class FixtureTest(unittest.TestCase):
     def case_issues(self, no):
         return next(c for c in self.cases if c["no"] == no)["issues"]
 
+    def run_statuses(self, identifier):
+        issue_id = self.by_identifier[identifier]["id"]
+        runs = [r for r in self.runs if r["issueId"] == issue_id]
+        return [r["status"] for r in sorted(runs, key=lambda r: utc(r["createdAt"]))]
+
     def gap(self, record_a, record_b):
         return (utc(record_b["firstStoppedAt"]) - utc(record_a["firstStoppedAt"])).total_seconds()
 
@@ -86,6 +91,10 @@ class InputTest(FixtureTest):
                     self.assertIsNotNone(utc(r[key]).tzinfo, r)
         ids = [r["id"] for r in self.runs]
         self.assertEqual(len(ids), len(set(ids)), "run id repeats")
+
+    def test_runs_are_newest_first_like_paperclip(self):
+        created = [utc(r["createdAt"]) for r in self.runs]
+        self.assertEqual(created, sorted(created, reverse=True))
 
     def test_all_17_cases_exist_and_own_every_issue_once(self):
         self.assertEqual([c["no"] for c in self.cases], list(range(1, 18)))
@@ -140,6 +149,8 @@ class ExpectedTest(FixtureTest):
             self.assertEqual(last, sorted(last, reverse=True), f"case {no}: records are not newest first")
             self.assertEqual(len(last), len(set(last)), f"case {no}: two records share a last stop time")
         self.assertEqual(len(seen), len(set(seen)), "an issue is in two records")
+        listed = [i for c in self.cases if c["no"] not in NOT_LISTED for i in c["issues"]]
+        self.assertEqual(sorted(seen), sorted(listed), "a stopped issue is in no record")
 
     def test_case_1_nine_issues_one_record(self):
         (rec,) = self.records[1]
@@ -183,6 +194,21 @@ class ExpectedTest(FixtureTest):
     def test_cases_10_to_13_are_not_listed(self):
         for no in NOT_LISTED:
             self.assertEqual(self.records[no], [], f"case {no}")
+
+    def test_inputs_of_cases_9_to_13_and_15_keep_their_shape(self):
+        """Run statuses of a case, oldest first, and the issue statuses."""
+        self.assertEqual(self.run_statuses("ORN-901"), ["timed_out"])
+        self.assertEqual(self.run_statuses("ORN-1001"), ["failed", "succeeded"])
+        self.assertEqual(self.run_statuses("ORN-1101"), ["failed", "cancelled"])
+        self.assertEqual(self.run_statuses("ORN-1201"), ["failed"])
+        self.assertEqual(self.run_statuses("ORN-1202"), ["failed"])
+        self.assertEqual(self.run_statuses("ORN-1301"), [])
+        self.assertEqual(self.run_statuses("ORN-1501"), ["failed", "running"])
+        closed = {i: self.by_identifier[i]["status"] for i in self.case_issues(12)}
+        self.assertEqual(closed, {"ORN-1201": "done", "ORN-1202": "cancelled"})
+        for no in (9, 10, 11, 13, 15):
+            for identifier in self.case_issues(no):
+                self.assertNotIn(self.by_identifier[identifier]["status"], ("done", "cancelled"), identifier)
 
     def test_case_14_counts_the_issue_once_at_its_last_run(self):
         (rec,) = self.records[14]

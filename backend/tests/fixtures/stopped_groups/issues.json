@@ -200,6 +200,14 @@
     "assigneeAgentId": "agent-ornek-2"
   },
   {
+    "id": "issue-1202",
+    "identifier": "ORN-1202",
+    "title": "Örnek iş 1202",
+    "status": "cancelled",
+    "projectId": "project-ornek",
+    "assigneeAgentId": "agent-ornek-3"
+  },
+  {
     "id": "issue-1301",
     "identifier": "ORN-1301",
     "title": "Örnek iş 1301",

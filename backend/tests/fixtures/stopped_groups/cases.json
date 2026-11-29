@@ -91,9 +91,10 @@
   },
   {
     "no": 12,
-    "name": "Bir işin son biten koşusu hatalıdır ama işin durumu \"done\" değeridir.",
+    "name": "Bir işin son biten koşusu hatalıdır ama iş kapalıdır. Kapalı işin durumu \"done\" ya da \"cancelled\" değeridir.",
     "issues": [
-      "ORN-1201"
+      "ORN-1201",
+      "ORN-1202"
     ]
   },
   {

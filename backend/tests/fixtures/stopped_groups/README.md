@@ -69,7 +69,7 @@ Zamanlar UTC saatiyle ve `2026-01-05T10:00:00.000Z` biçiminde yazılıdır.
 | 9 | `ORN-901` | Son biten koşu zaman aşımına uğrar. Bu iş duran iştir. |
 | 10 | `ORN-1001` | Önceki koşu hatalı, son biten koşu başarılıdır. İş listeye girmez. |
 | 11 | `ORN-1101` | Son biten koşu iptal olur. İş listeye girmez. |
-| 12 | `ORN-1201` | Son biten koşu hatalıdır ama iş "done" durumundadır. İş listeye girmez. |
+| 12 | `ORN-1201`, `ORN-1202` | Son biten koşu hatalıdır ama iş kapalıdır. Kapalı iş listeye girmez. |
 | 13 | `ORN-1301` | İşin hiç koşusu yoktur. İş listeye girmez. |
 | 14 | `ORN-1401` | İşin aynı kodla iki hatalı koşusu vardır. İş bir kez sayılır, durma anı son koşunun bitişidir. |
 | 15 | `ORN-1501` | Son biten koşu hatalıdır ve yeni bir koşu hâlâ çalışır. İş listede kalır. |
@@ -80,6 +80,7 @@ Zamanlar UTC saatiyle ve `2026-01-05T10:00:00.000Z` biçiminde yazılıdır.
 
 - 2. durumun hata kodu 1. durumun kodundan farklıdır. Böylece 1. durumdaki sayı dokuz kalır.
 - 6. durumda bir koşunun `errorCode` değeri `null` değeridir. Öbür koşuda `errorCode` alanı hiç yoktur.
+- 12. durumda `ORN-1201` işinin durumu "done" değeridir. `ORN-1202` işinin durumu "cancelled" değeridir.
 - 16. durumda `2026-01-06T00:05:00.000+03:00` anı UTC saatiyle `2026-01-05T21:05:00.000Z` anıdır.
 - 17. durumda üç zaman alanı da `null` değeridir. Bu alanlar `stoppedAt`, `firstStoppedAt` ve `lastStoppedAt` alanlarıdır.
 
