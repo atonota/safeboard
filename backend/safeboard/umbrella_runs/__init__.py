@@ -36,7 +36,7 @@ def calculate_umbrella_runs(issues, runs, activity):
         action = entry["action"]
         if action == "issue.created":
             result_issues_by_run[run_id].add(parent_by_child.get(issue_id))
-        elif action == "issue.document_created" or (
+        elif action in {"issue.document_created", "issue.document_updated"} or (
             action == "issue.updated"
             and "status" in ((entry.get("details") or {}).get("changes") or {})
         ):

@@ -3,6 +3,7 @@ import datetime as dt
 import json
 import os
 import threading
+from collections import Counter
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
@@ -12,6 +13,8 @@ from safeboard.collect import paperclip as pc
 from safeboard.flow.board import summary
 from safeboard.flow.burndown import burndown as burndown_calc
 from safeboard.pi import sprint
+from safeboard.timeutil import ts
+from safeboard.umbrella_runs import calculate_umbrella_runs
 from safeboard.web.cache import cached, drop
 
 LOCAL = dt.datetime.now().astimezone().tzinfo
@@ -32,6 +35,43 @@ def burndown(team="Hepsi"):
     issues = pc.project_issues(cached("raw:issues", 20, pc.all_issues))
     agents = {a["id"]: a["name"] for a in cached("raw:agents", 60, pc.all_agents)}
     return burndown_calc(issues, agents, sprint.sprint_conf(), team, dt.datetime.now(LOCAL).date(), LOCAL)
+
+
+def umbrella_runs():
+    issues = pc.all_issues()
+    project = {issue["id"]: issue for issue in pc.project_issues(issues)}
+    children = Counter(issue.get("parentId") for issue in issues)
+    agents = {agent["id"]: agent["name"] for agent in pc.all_agents()}
+    runs = pc.recent_runs()
+    parents_with_results = {
+        run["issueId"] for run in runs
+        if run["status"] == "succeeded" and run["issueId"] in project and children[run["issueId"]]
+    }
+    activity = [
+        event
+        for issue in issues
+        if issue["id"] in parents_with_results or issue.get("parentId") in parents_with_results
+        for event in pc.issue_activity(issue["id"])
+        if event["entityType"] == "issue"
+    ]
+    relevant_issues = [
+        issue for issue in issues if issue["id"] in project or issue.get("parentId") in project
+    ]
+    items = []
+    for item in calculate_umbrella_runs(relevant_issues, runs, activity):
+        issue_id = item["issueId"]
+        if issue_id in project:
+            issue = project[issue_id]
+            item.update(title=issue["title"], ownerName=agents.get(issue.get("assigneeAgentId")),
+                        childCount=children[issue_id])
+            items.append(item)
+    items.sort(key=lambda item: -item["total"])
+    times = [ts(run.get("startedAt") or run["createdAt"]).astimezone(dt.timezone.utc) for run in runs]
+    return {
+        "items": items,
+        "firstRunAt": min(times).isoformat() if times else None,
+        "lastRunAt": max(times).isoformat() if times else None,
+    }
 
 
 STATIC = {"/font.woff2": ("font.woff2", "font/woff2")}
@@ -79,6 +119,13 @@ class H(BaseHTTPRequestHandler):
                 data = cached("bd:" + team, 25, lambda: burndown(team))
             except Exception as e:
                 data = {"error": f"Burndown hesaplanamadı: {e}"}
+            return self.send(200, json.dumps(data, ensure_ascii=False).encode(), "application/json")
+        if urlparse(self.path).path == "/api/umbrella-runs":
+            try:
+                data = cached("umbrella-runs", 25, umbrella_runs, allow_stale=False)
+            except (OSError, ValueError, KeyError, TypeError):
+                data = {"error": "Paperclip verisi okunamadı."}
+                return self.send(502, json.dumps(data, ensure_ascii=False).encode(), "application/json")
             return self.send(200, json.dumps(data, ensure_ascii=False).encode(), "application/json")
         self.send(404, b"not found", "text/plain")
 
