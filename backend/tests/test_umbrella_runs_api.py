@@ -143,6 +143,75 @@ class UmbrellaRunsApiTest(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertEqual(body["items"][0]["groups"]["newResult"], 3)
 
+    @patch("safeboard.web.cache.time.monotonic", return_value=100)
+    @patch("safeboard.collect.paperclip.urllib.request.urlopen")
+    def test_activity_reads_do_not_grow_with_existing_children(self, urlopen, clock):
+        company = f"/companies/{config.COMPANY}"
+        issues = []
+        runs = []
+        activity = {"parent": []}
+        reads = []
+
+        def add_issue(issue_id, parent=None, run_id=None):
+            issues.append({"id": issue_id, "parentId": parent, "projectId": config.PROJECT,
+                           "identifier": issue_id, "title": issue_id})
+            if parent:
+                activity[issue_id] = [
+                    {"entityType": "issue", "entityId": issue_id, "action": "issue.created",
+                     "runId": run_id},
+                ]
+
+        def add_run(number):
+            run_id = f"run-{number}"
+            runs.append({"id": run_id, "status": "succeeded", "createdAt": "2026-11-28T17:00:00Z",
+                         "contextSnapshot": {"issueId": "parent"}})
+            return run_id
+
+        add_issue("parent")
+        for number in range(665):
+            add_run(number)
+        for number in range(700):
+            add_issue(f"child-{number}", "parent", f"run-{number}" if number < 118 else None)
+
+        def respond(request, *, timeout):
+            if isinstance(request, str):
+                url = request
+            else:
+                self.assertEqual(request.get_method(), "GET")
+                url = request.full_url
+            path = url.removeprefix(config.API)
+            if path.startswith(company + "/issues?"):
+                return paperclip_page(issues)
+            if path.startswith(company + "/heartbeat-runs?"):
+                return paperclip_page(runs)
+            if path == company + "/agents":
+                return paperclip_page([])
+            prefix, issue_id, suffix = path.strip("/").split("/")
+            self.assertEqual((prefix, suffix), ("issues", "activity"))
+            reads.append(issue_id)
+            return paperclip_page(activity[issue_id])
+
+        urlopen.side_effect = respond
+
+        def refresh(elapsed, total, new_results, expected_reads):
+            clock.return_value += elapsed
+            reads.clear()
+            status, body = self.request()
+            self.assertEqual(status, 200)
+            item, = body["items"]
+            self.assertEqual(item["total"], total)
+            self.assertEqual(item["groups"]["newResult"], new_results)
+            self.assertEqual(item["ratePercent"], 18)
+            with self.subTest(elapsed=elapsed, total=total):
+                self.assertEqual(len(reads), len(expected_reads))
+                self.assertCountEqual(reads, expected_reads)
+
+        refresh(0, 665, 118, activity.keys())
+        refresh(30, 665, 118, ())
+        refresh(301, 665, 118, ())
+        add_issue("new-child", "parent", add_run(665))
+        refresh(30, 666, 119, ("parent", "new-child"))
+
     @patch("safeboard.collect.paperclip.urllib.request.urlopen")
     def test_issue_pages_and_partial_read(self, urlopen):
         base = f"{config.API}/companies/{config.COMPANY}/issues?limit=1000&sortField=id&sortDir=asc"
