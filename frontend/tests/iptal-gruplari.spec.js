@@ -81,6 +81,6 @@ test("görünen bütün yazı en az 14 pikseldir", async ({ page }) => {
 
 test("bölüme üst menüden gidilir", async ({ page }) => {
   await open(page);
-  const link = page.getByRole("navigation", { name: "Bölümler" }).getByRole("link", { name: "İptaller" });
+  const link = page.getByRole("navigation", { name: "Bu sayfada" }).getByRole("link", { name: "İptaller" });
   await expect(link).toHaveAttribute("href", "#iptaller");
 });

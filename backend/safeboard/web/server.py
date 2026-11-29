@@ -2,6 +2,7 @@
 import datetime as dt
 import json
 import os
+import re
 import threading
 import urllib.error
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -50,6 +51,8 @@ def burndown(team="Hepsi"):
 
 
 STATIC = {"/font.woff2": ("font.woff2", "font/woff2")}
+ASSET_PATH = re.compile(r"/assets/[A-Za-z0-9_-]+\.(js|css)")
+ASSET_TYPES = {"js": "text/javascript; charset=utf-8", "css": "text/css; charset=utf-8"}
 
 
 class H(BaseHTTPRequestHandler):
@@ -75,6 +78,9 @@ class H(BaseHTTPRequestHandler):
             return self.file("index.html", "text/html; charset=utf-8")
         if self.path in STATIC:
             return self.file(*STATIC[self.path])
+        asset = ASSET_PATH.fullmatch(urlparse(self.path).path)
+        if asset:
+            return self.file(asset.group(0)[1:], ASSET_TYPES[asset.group(1)])
         if self.path == "/api/data":
             data = {"at": dt.datetime.now(dt.timezone.utc).isoformat(), "machine": machine()}
             errors = []
