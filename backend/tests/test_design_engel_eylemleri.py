@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 DESIGN = ROOT / "docs" / "design" / "engel-eylemleri.md"
-PAGE = ROOT / "frontend" / "index.html"
+PAGE = ROOT / "frontend" / "src" / "shell" / "tokens.css"
 
 # The topics of the task, in the order the file must tell them.
 SECTIONS = [
@@ -204,11 +204,11 @@ class LinkRecordTest(unittest.TestCase):
         notice = self.notice()
         self.assertIn("kendiliğinden kapanır", notice)
         self.assertIn("Uyarı odağı başka yere taşımaz.", notice)
-        self.assertIn("`--notice-hold`", notice)
+        self.assertIn("`--sb-notice-hold`", notice)
 
     def test_notice_size_and_phone_width(self):
         notice = self.notice()
-        self.assertIn("`--fs-sm`", notice)
+        self.assertIn("`--sb-fs-sm`", notice)
         self.assertIn("Uyarı 320 CSS px genişlikte yatay taşmaz.", notice)
         for drawing in drawings(notice):
             for line in drawing.splitlines():
@@ -343,14 +343,14 @@ class KeyboardAndMotionTest(unittest.TestCase):
     def test_keyboard_rules(self):
         keyboard = section(read_design(), KEYBOARD)
         self.assertIn("Çevreleyen odak halkası kullanılmaz.", keyboard)
-        self.assertIn("--focus-w", keyboard)
+        self.assertIn("--sb-focus-width", keyboard)
         self.assertIn("Tab", keyboard)
         self.assertIn("Enter", keyboard)
 
     def test_motion_uses_the_page_tokens(self):
         motion = section(read_design(), MOTION)
-        self.assertIn("`--dur`", motion)
-        self.assertIn("`--ease`", motion)
+        self.assertIn("`--sb-dur`", motion)
+        self.assertIn("`--sb-ease`", motion)
         self.assertIn("az hareket", motion)
 
 
@@ -393,8 +393,12 @@ class TokenTest(unittest.TestCase):
 
     def test_shared_new_tokens_keep_the_names_of_the_report_design(self):
         new_tokens = set(TOKEN.findall(section(read_design(), NEW_TOKENS_HEADING)))
-        for token in ("--focus-w", "--fw-medium", "--fw-strong", "--line-w"):
+        for token in ("--sb-fw-medium", "--sb-fw-strong", "--sb-line-w"):
             self.assertIn(token, new_tokens)
+
+    def test_focus_width_comes_from_the_page(self):
+        self.assertIn("--sb-focus-width", page_tokens())
+        self.assertIn("`--sb-focus-width`", section(read_design(), "### 11.1 Var olan tokenlar"))
 
     def test_tokens_section_names_tokens(self):
         tokens = set(TOKEN.findall(section(read_design(), TOKENS)))
@@ -455,7 +459,7 @@ class ContractTest(unittest.TestCase):
         self.assertIn("“Soru en çok 1000 karakter olabilir. Soruyu kısaltın.”", question)
         self.assertIn("`question_too_long`", question)
         self.assertIn("Sayaç 320 CSS px genişlikte taşmaz.", question)
-        self.assertIn("`--fs-sm`", section(question, "### 6.5 Sayaç"))
+        self.assertIn("`--sb-fs-sm`", section(question, "### 6.5 Sayaç"))
 
     def test_drawings_fit_the_phone(self):
         """A drawing line is never wider than the 320 CSS px drawing of the phone view."""

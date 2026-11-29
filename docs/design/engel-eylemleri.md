@@ -48,9 +48,9 @@ Tasarım önce 320 CSS px genişliğe göre kurulur. 320 CSS px en dar telefon e
 - Düğmenin durum yazısı düğmenin hemen altında durur.
 - Kutular düğmenin hemen altında açılır. Kutu ekranın üstüne binen bir pencere değildir.
 - Sayfa yatay taşmaz. Düğmeler yan yana dizilmez ve yana kaydırılmaz.
-- İki düğme arasındaki boşluk `--sp-2` olur.
-- Düğme ile kendi durum yazısı arasındaki boşluk `--sp-1` olur.
-- İki bağlantı yedi düğmenin altında durur. Aradaki boşluk `--sp-4` olur.
+- İki düğme arasındaki boşluk `--sb-space-2` olur.
+- Düğme ile kendi durum yazısı arasındaki boşluk `--sb-space-1` olur.
+- İki bağlantı yedi düğmenin altında durur. Aradaki boşluk `--sb-space-4` olur.
 
 ### 1.2 320 CSS px genişlikte çizim
 
@@ -105,8 +105,8 @@ Bu üç genişlikte düzen 320 CSS px düzeniyle aynıdır.
 
 - Yan çevrilmiş telefonda rapor liste olarak kalır. Düğmeler yine alt alta durur.
 - Liste 767 CSS px genişliğe kadar sürer. Bu genişlikte satır çok uzundur.
-- Bu yüzden düğmenin genişliği `--action-max-w` değerini geçmez.
-- Kutunun genişliği de `--action-max-w` değerini geçmez.
+- Bu yüzden düğmenin genişliği `--sb-action-max-w` değerini geçmez.
+- Kutunun genişliği de `--sb-action-max-w` değerini geçmez.
 - Düğmeler ve kutular satırın başına yaslanır.
 - Yön değişince açık kutu açık kalır. Yazılan soru silinmez.
 - Yön değişince klavye odağı aynı öğede kalır.
@@ -145,29 +145,29 @@ Düğmelerin listesi AJA-2145 tasarım belgesinin 4.2 bölümündeki tablodur. S
 - Örneğin ajanın açık işi yoksa “Ajanı uyandır” görünmez.
 - Geçerli düğmeleri uç verir. Ekran bu kararı kendisi vermez.
 - Hiçbir düğme geçerli değilse parçada “Bu engel için yapılacak eylem yok.” yazar.
-- Bu yazının yazı boyutu `--fs-sm`, rengi `--muted` olur.
+- Bu yazının yazı boyutu `--sb-fs-sm`, rengi `--sb-muted` olur.
 
 Görünmeyen düğme ile pasif düğme ayrıdır. Görünmeyen düğme bu engelde anlamsızdır. Pasif düğme anlamlıdır ama bu kullanıcı kullanamaz.
 
 ### 2.3 Eylem düğmesinin görünümü
 
-- Düğmenin zemini `--surface` olur. Ayrıntının zemini `--surface-2` olduğu için düğme seçilir.
-- Düğmenin yazı boyutu `--fs-sm`, kalınlığı `--fw-medium`, rengi `--ink` olur.
-- Düğmenin dokunma yüksekliği en az `--hit` olur.
-- Düğmenin iç yan boşluğu `--sp-3` olur.
+- Düğmenin zemini `--sb-surface` olur. Ayrıntının zemini `--sb-surface-2` olduğu için düğme seçilir.
+- Düğmenin yazı boyutu `--sb-fs-sm`, kalınlığı `--sb-fw-medium`, rengi `--sb-ink` olur.
+- Düğmenin dokunma yüksekliği en az `--sb-hit` olur.
+- Düğmenin iç yan boşluğu `--sb-space-3` olur.
 - Düğmenin yazısı sola yaslanır.
 - Düğmenin köşesi düzdür. Bunun nedeni 10. bölümdeki odak çizgisidir.
 - Düğmenin çevresinde kenarlık yoktur. Düğmede gölge de yoktur.
 - Düğmenin kenarına renkli vurgu çizgisi konmaz.
-- Fare düğmenin üstündeyken zemin `--surface-3` olur.
-- Düğmeye basılıyken de zemin `--surface-3` olur.
+- Fare düğmenin üstündeyken zemin `--sb-surface-3` olur.
+- Düğmeye basılıyken de zemin `--sb-surface-3` olur.
 - Düğmede simge yoktur. Düğmeyi yazısı anlatır.
 
 ### 2.4 Bağlantının görünümü
 
-- Bağlantının yazı boyutu `--fs-sm`, rengi `--link` olur.
+- Bağlantının yazı boyutu `--sb-fs-sm`, rengi `--sb-link` olur.
 - Bağlantının zemini yoktur. Böylece bağlantı eylem düğmesinden ayrılır.
-- Bağlantının dokunma yüksekliği en az `--hit` olur.
+- Bağlantının dokunma yüksekliği en az `--sb-hit` olur.
 - Bağlantı yeni sekmede açılır. Böylece pano sayfası açık kalır.
 - Bağlantı `a` öğesidir. Öğede `target="_blank"` ve `rel="noopener noreferrer"` vardır.
 - Her basış kayıt isteği gönderir. Kayıt 2.5 bölümündedir.
@@ -239,8 +239,8 @@ Her durumda bağlantı yeni sekmede açılmıştır. Uyarı yalnız kaydın duru
 
 Uyarının yeri ve görünümü:
 
-- Uyarı basılan bağlantının hemen altında durur. Aradaki boşluk `--sp-1` olur.
-- Uyarının yazı boyutu `--fs-sm`, rengi `--bad` olur. Bu boyut 14 CSS px altına inmez.
+- Uyarı basılan bağlantının hemen altında durur. Aradaki boşluk `--sb-space-1` olur.
+- Uyarının yazı boyutu `--sb-fs-sm`, rengi `--sb-bad` olur. Bu boyut 14 CSS px altına inmez.
 - Uyarının zemini ve kenarlığı yoktur. Uyarının kenarına renkli vurgu çizgisi konmaz.
 - Uyarı bir cümledir. Uyarıyı renk değil cümle anlatır.
 - Uyarının yazısı kelimeler arasından alt satıra iner. Uyarı 320 CSS px genişlikte yatay taşmaz.
@@ -248,7 +248,7 @@ Uyarının yeri ve görünümü:
 
 Uyarının kapanışı:
 
-- Uyarı birkaç saniye sonra kendiliğinden kapanır. Bu sürenin tokenı `--notice-hold` olur.
+- Uyarı birkaç saniye sonra kendiliğinden kapanır. Bu sürenin tokenı `--sb-notice-hold` olur.
 - Uyarı kapanınca yerinde boşluk kalmaz.
 - Aynı bağlantıya yeniden basılırsa eski uyarı kapanır. Yeni kayıt da yazılamazsa uyarı yeniden çıkar.
 - Uyarı odağı başka yere taşımaz. Odak basılan bağlantıda kalır.
@@ -295,10 +295,10 @@ Bu eylem için yetkiniz yok.
 ```
 
 - Pasif düğmenin yanında nedeni yazar. Neden düğmenin hemen altındadır.
-- Düğme ile neden arasındaki boşluk `--sp-1` olur.
+- Düğme ile neden arasındaki boşluk `--sb-space-1` olur.
 - Neden yazısı her genişlikte düğmenin altında durur. Böylece dar ekranda sıkışmaz.
-- Nedenin yazı boyutu `--fs-sm`, rengi `--ink-2` olur.
-- Pasif düğmenin zemini yoktur. Yazısının rengi `--muted` olur.
+- Nedenin yazı boyutu `--sb-fs-sm`, rengi `--sb-ink-2` olur.
+- Pasif düğmenin zemini yoktur. Yazısının rengi `--sb-muted` olur.
 - Pasif düğme yalnız renkle anlatılmaz. Düğmeyi neden yazısı da anlatır.
 - Pasif düğme `aria-disabled="true"` taşır. Düğme `disabled` özelliği taşımaz.
 - Böylece klavye odağı pasif düğmeye de gelir.
@@ -330,7 +330,7 @@ Bu durumda istek uca ulaşmıştır. Team SAFe RTE ajanı isteği henüz sonuçl
 ```
 
 - Düğmenin altında “İstek gönderildi. Sonuç bekleniyor.” yazar.
-- Yazının yazı boyutu `--fs-sm`, rengi `--ink-2` olur.
+- Yazının yazı boyutu `--sb-fs-sm`, rengi `--sb-ink-2` olur.
 - Düğme ikinci basışı kabul etmez. Düğme `aria-disabled="true"` taşır.
 - Düğmenin görünümü pasif düğmenin görünümüyle aynıdır.
 - Durum yazısı `role="status"` taşıyan bir öğededir. Ekran okuyucu yazıyı kendiliğinden okur.
@@ -339,7 +339,7 @@ Bu durumda istek uca ulaşmıştır. Team SAFe RTE ajanı isteği henüz sonuçl
 - Kullanıcı sayfayı yenilerse durum kaybolmaz. Açık isteği uç bildirir.
 - İstek uca giderken yazı kısa bir an “İstek gönderiliyor.” olur.
 - İstek uca ulaşamazsa yazı “İstek gönderilemedi. Yeniden deneyin.” olur.
-- İstek uca ulaşamazsa düğme yeniden etkin olur. Yazının rengi `--bad` olur.
+- İstek uca ulaşamazsa düğme yeniden etkin olur. Yazının rengi `--sb-bad` olur.
 
 ### 3.4 Sonuç geldi
 
@@ -644,10 +644,10 @@ Sonuç, Team SAFe RTE ajanının isteğe verdiği yanıttır. Dört sonuç vard�
 
 | Sonuç | Ekran yazısı | Kutunun rengi |
 | --- | --- | --- |
-| `done` | Eyleme göre değişir. Örneğin “Ajan uyandırıldı.” Yazılar 5.2 bölümündedir. | Zemin `--good-bg`, yazı `--good`. |
-| `skipped_state_changed` | “Eylem yapılmadı. Durum siz bastıktan sonra değişti. Bu eylem artık gerekli değil.” | Zemin `--surface-3`, yazı `--ink-2`. |
-| `denied` | “İstek reddedildi. Paperclip ya da bir kural bu eylemi yasakladı.” Altında ret kodunun cümlesi yazar. Cümleler 5.3 bölümündedir. | Zemin `--warn-bg`, yazı `--warn`. |
-| `failed` | “Eylem hata verdi.” Altında nedeni yazar. | Zemin `--bad-bg`, yazı `--bad`. |
+| `done` | Eyleme göre değişir. Örneğin “Ajan uyandırıldı.” Yazılar 5.2 bölümündedir. | Zemin `--sb-good-bg`, yazı `--sb-good`. |
+| `skipped_state_changed` | “Eylem yapılmadı. Durum siz bastıktan sonra değişti. Bu eylem artık gerekli değil.” | Zemin `--sb-surface-3`, yazı `--sb-ink-2`. |
+| `denied` | “İstek reddedildi. Paperclip ya da bir kural bu eylemi yasakladı.” Altında ret kodunun cümlesi yazar. Cümleler 5.3 bölümündedir. | Zemin `--sb-warn-bg`, yazı `--sb-warn`. |
+| `failed` | “Eylem hata verdi.” Altında nedeni yazar. | Zemin `--sb-bad-bg`, yazı `--sb-bad`. |
 
 - Sonuç yalnız renkle anlatılmaz. Her sonucun ilk cümlesi farklıdır.
 - Her sonucun altında sonucun saati yazar.
@@ -747,12 +747,12 @@ Yeni bir istek açabilirsiniz.
 
 ### 5.5 Sonuç kutusunun görünümü
 
-- Sonuç kutusu düğmenin hemen altında durur. Aradaki boşluk `--sp-1` olur.
-- Kutunun iç boşluğu `--sp-2` olur. Köşe yuvarlaklığı `--r-inner` olur.
+- Sonuç kutusu düğmenin hemen altında durur. Aradaki boşluk `--sb-space-1` olur.
+- Kutunun iç boşluğu `--sb-space-2` olur. Köşe yuvarlaklığı `--sb-radius-inner` olur.
 - Kutunun çevresinde kenarlık yoktur.
 - Kutunun kenarına renkli vurgu çizgisi konmaz. Sonucu zemin tonu ve yazı anlatır.
-- Sonuç yazısının yazı boyutu `--fs-sm` olur.
-- Saatin yazı boyutu `--fs-sm` olur. Saat kutunun yazı rengini kullanır.
+- Sonuç yazısının yazı boyutu `--sb-fs-sm` olur.
+- Saatin yazı boyutu `--sb-fs-sm` olur. Saat kutunun yazı rengini kullanır.
 - Kutu düğmeyle aynı genişliktedir.
 
 ### 5.6 “İstek gönderilemedi” bir sonuç değildir
@@ -760,7 +760,7 @@ Yeni bir istek açabilirsiniz.
 - İstek uca hiç ulaşmayabilir. Örneğin ağ bağlantısı kopmuştur.
 - Bu durumda istek açılmamıştır. Deftere de bir şey yazılmamıştır.
 - Ekran “İstek gönderilemedi. Yeniden deneyin.” yazar.
-- Bu yazı sonuç kutusu değildir. Yazı düğmenin altında, `--bad` renginde durur.
+- Bu yazı sonuç kutusu değildir. Yazı düğmenin altında, `--sb-bad` renginde durur.
 - Düğme hemen yeniden etkin olur.
 
 ## 6. “Müşteriye sor” soru kutusu
@@ -813,13 +813,13 @@ Kutu yukarıdan aşağıya altı parçadan oluşur:
 
 - Yazı alanı `textarea` öğesidir. Alan dört satır yüksekliğinde başlar.
 - Alanın adı `label` öğesidir. Ad alana bağlıdır.
-- Adın yazı boyutu `--fs-sm`, rengi `--ink-2` olur.
-- Alandaki yazının boyutu `--fs-md`, rengi `--ink` olur.
-- Alanın zemini `--surface` olur.
+- Adın yazı boyutu `--sb-fs-sm`, rengi `--sb-ink-2` olur.
+- Alandaki yazının boyutu `--sb-fs-md`, rengi `--sb-ink` olur.
+- Alanın zemini `--sb-surface` olur.
 - Alanın çevresinde ince bir çizgi vardır. Bu çizgi form alanının sınırıdır.
-- Çizginin rengi `--axis`, kalınlığı `--line-w` olur.
+- Çizginin rengi `--sb-axis`, kalınlığı `--sb-line-w` olur.
 - Alanın köşesi düzdür. Çünkü odak çizgisi alanın alt köşelerine değer.
-- Alanın iç boşluğu `--sp-3` olur.
+- Alanın iç boşluğu `--sb-space-3` olur.
 - Alan kutunun bütün genişliğini kaplar.
 - Alanda örnek yazı durmaz. Açıklamayı alanın adı ve not verir.
 - Kullanıcı alanı yalnız aşağıya doğru büyütebilir.
@@ -828,9 +828,9 @@ Kutu yukarıdan aşağıya altı parçadan oluşur:
 
 - Not her zaman görünür. Not yazı alanının hemen altındadır.
 - Notun metni şudur: “Soru müşteriye gitmez. Orkestratöre soru kartı açılır.”
-- Notun yazı boyutu `--fs-sm`, rengi `--ink-2` olur.
+- Notun yazı boyutu `--sb-fs-sm`, rengi `--sb-ink-2` olur.
 - Yazı alanı `aria-describedby` ile nota bağlanır. Ekran okuyucu notu okur.
-- Not ile yazı alanı arasındaki boşluk `--sp-2` olur.
+- Not ile yazı alanı arasındaki boşluk `--sb-space-2` olur.
 
 ### 6.5 Sayaç
 
@@ -839,10 +839,10 @@ Sayaç, kullanıcının daha kaç karakter yazabileceğini gösteren yazıdır.
 - Soru en çok 1000 karakter olabilir. Sınırı backend koyar.
 - Sınır ayrıntı yanıtında gelir. “Müşteriye sor” düğmesi `question_max_chars` alanını taşır.
 - Ekran sayacı bu alandan kurar. Ekran 1000 sayısını kendi koduna yazmaz.
-- Sayaç notun hemen altında durur. Aradaki boşluk `--sp-1` olur.
+- Sayaç notun hemen altında durur. Aradaki boşluk `--sb-space-1` olur.
 - Sayaç kalan karakteri yazar. Örneğin “880 karakter kaldı.”
 - Kutu boşken sayaç “1000 karakter kaldı.” yazar.
-- Sayacın yazı boyutu `--fs-sm`, rengi `--ink-2` olur.
+- Sayacın yazı boyutu `--sb-fs-sm`, rengi `--sb-ink-2` olur.
 - Sayaç 320 CSS px genişlikte taşmaz. Sayaç tek kısa cümledir ve gerekirse alt satıra iner.
 - Sayaç kutunun bütün genişliğini kullanır. Sayaç yazı alanının içine binmez.
 - Ekran baştaki ve sondaki boşluğu saymaz. Backend de böyle sayar.
@@ -850,7 +850,7 @@ Sayaç, kullanıcının daha kaç karakter yazabileceğini gösteren yazıdır.
 - Ekran okuyucu her harfte sayacı okumaz. Böylece yazarken ses kesilmez.
 - Kalan karakter 0 olunca sayaç “Yer kalmadı.” yazar.
 - Sınır aşılınca sayaç fazla karakteri yazar. Örneğin “Sorunuz 12 karakter uzun.”
-- O zaman sayacın rengi `--bad` olur. Sayaç yalnız renkle anlatılmaz, yazısı da değişir.
+- O zaman sayacın rengi `--sb-bad` olur. Sayaç yalnız renkle anlatılmaz, yazısı da değişir.
 - Ekran fazla yazıyı kendiliğinden kesmez. Çünkü kullanıcı yazısının silindiğini fark etmeyebilir.
 - Uç `question_max_chars` alanını vermezse sayaç görünmez. O zaman sınırı yalnız backend denetler.
 
@@ -868,19 +868,19 @@ Sınır aşılınca kutu şöyle görünür:
 
 ### 6.6 Kutunun düğmeleri
 
-- “Soruyu gönder” asıl düğmedir. Zemini `--ink`, yazısı `--page` olur.
-- “Vazgeç” ikinci düğmedir. Zemini yoktur, yazısı `--link` olur.
-- İki düğmenin dokunma yüksekliği en az `--hit` olur. Köşeleri düzdür.
+- “Soruyu gönder” asıl düğmedir. Zemini `--sb-ink`, yazısı `--sb-page` olur.
+- “Vazgeç” ikinci düğmedir. Zemini yoktur, yazısı `--sb-link` olur.
+- İki düğmenin dokunma yüksekliği en az `--sb-hit` olur. Köşeleri düzdür.
 - Telefonda iki düğme alt alta durur. “Soruyu gönder” üstte durur.
 - Geniş kutuda iki düğme yan yana durur. Sığmazsa alt alta iner.
-- İki düğme arasındaki boşluk `--sp-2` olur.
+- İki düğme arasındaki boşluk `--sb-space-2` olur.
 
 ### 6.7 Boş soru
 
 - Kullanıcı boş soruyla “Soruyu gönder” düğmesine basabilir.
 - O zaman ekran uca istek atmaz. Yazı alanının altında “Soruyu yazın.” yazar.
-- Bu yazının rengi `--bad`, yazı boyutu `--fs-sm` olur.
-- Yazı alanı `aria-invalid="true"` taşır. Alanın çizgisinin rengi `--bad` olur.
+- Bu yazının rengi `--sb-bad`, yazı boyutu `--sb-fs-sm` olur.
+- Yazı alanı `aria-invalid="true"` taşır. Alanın çizgisinin rengi `--sb-bad` olur.
 - Klavye odağı yazı alanına döner.
 - Kullanıcı yazmaya başlayınca hata yazısı kalkar.
 - “Soruyu gönder” düğmesi boş soruda pasif yapılmaz. Çünkü nedensiz pasif düğme anlaşılmaz.
@@ -891,8 +891,8 @@ Sınır aşılınca kutu şöyle görünür:
 - O zaman ekran uca istek atmaz.
 - Yazı alanının altında “Soru en çok 1000 karakter olabilir. Soruyu kısaltın.” yazar.
 - Cümledeki sayı `question_max_chars` alanından gelir.
-- Bu yazının rengi `--bad`, yazı boyutu `--fs-sm` olur.
-- Yazı alanı `aria-invalid="true"` taşır. Alanın çizgisinin rengi `--bad` olur.
+- Bu yazının rengi `--sb-bad`, yazı boyutu `--sb-fs-sm` olur.
+- Yazı alanı `aria-invalid="true"` taşır. Alanın çizgisinin rengi `--sb-bad` olur.
 - Klavye odağı yazı alanına döner. Yazılan soru silinmez.
 - Soru sınırın altına inince hata yazısı kalkar.
 - Son kararı backend verir. Ekranın sayımı ile backend'in sayımı farklı çıkabilir.
@@ -924,11 +924,11 @@ Sınır aşılınca kutu şöyle görünür:
 
 ### 6.11 Kutunun yüzeyi
 
-- Kutunun zemini `--surface` olur. İç boşluğu `--sp-3` olur.
-- Kutunun köşe yuvarlaklığı `--r-inner` olur.
+- Kutunun zemini `--sb-surface` olur. İç boşluğu `--sb-space-3` olur.
+- Kutunun köşe yuvarlaklığı `--sb-radius-inner` olur.
 - Kutunun çevresinde kenarlık yoktur. Kutuda gölge de yoktur.
 - Kutunun kenarına renkli vurgu çizgisi konmaz.
-- Kutu ile açan düğme arasındaki boşluk `--sp-2` olur.
+- Kutu ile açan düğme arasındaki boşluk `--sb-space-2` olur.
 - Bu yüzey kuralları üç kutu için de aynıdır.
 
 ## 7. “Kök nedeni kaydet” kod seçme kutusu
@@ -1000,22 +1000,22 @@ Kutu yukarıdan aşağıya beş parçadan oluşur:
 - Listenin adı “Kök neden kodu” olur. Liste `aria-labelledby` ile ada bağlanır.
 - Listede tek kod seçilir.
 - Serbest metin alanı yoktur. Kullanıcı kod yazamaz, yalnız seçer.
-- Liste kendi içinde dikey kayar. Listenin yüksekliği `--picker-max-h` değerini geçmez.
-- Listenin çevresinde ince bir çizgi vardır. Rengi `--axis`, kalınlığı `--line-w` olur.
-- Listenin zemini `--surface` olur. Listenin köşesi düzdür.
+- Liste kendi içinde dikey kayar. Listenin yüksekliği `--sb-picker-max-h` değerini geçmez.
+- Listenin çevresinde ince bir çizgi vardır. Rengi `--sb-axis`, kalınlığı `--sb-line-w` olur.
+- Listenin zemini `--sb-surface` olur. Listenin köşesi düzdür.
 
 ### 7.4 Bir seçeneğin görünümü
 
 - Her seçenek iki satırdır. Üstte kodun cümlesi, altta kod yazar.
-- Cümlenin yazı boyutu `--fs-sm`, rengi `--ink` olur.
-- Kodun yazı boyutu `--fs-sm`, rengi `--ink-2` olur. Kod sabit genişlikli yazı tipiyle yazar.
-- Seçeneğin dokunma yüksekliği en az `--hit` olur. İç boşluğu `--sp-3` olur.
+- Cümlenin yazı boyutu `--sb-fs-sm`, rengi `--sb-ink` olur.
+- Kodun yazı boyutu `--sb-fs-sm`, rengi `--sb-ink-2` olur. Kod sabit genişlikli yazı tipiyle yazar.
+- Seçeneğin dokunma yüksekliği en az `--sb-hit` olur. İç boşluğu `--sb-space-3` olur.
 - Seçeneğin köşesi düzdür.
-- Seçili seçeneğin zemini `--surface-3`, cümlesinin kalınlığı `--fw-strong` olur.
+- Seçili seçeneğin zemini `--sb-surface-3`, cümlesinin kalınlığı `--sb-fw-strong` olur.
 - Seçili seçenek yalnız renkle anlatılmaz. Seçeneğin altında “Seçili” yazar.
 - Seçili seçenek `aria-selected="true"` taşır.
 - Engelin bugünkü kodu başta seçilidir. Bu seçenekte “Şimdiki kod” yazar.
-- Fare seçeneğin üstündeyken zemin `--surface-2` olur.
+- Fare seçeneğin üstündeyken zemin `--sb-surface-2` olur.
 - Uzun kod yalnız nokta ve alt çizgiden sonra bölünür.
 
 ### 7.5 Kod grupları
@@ -1023,14 +1023,14 @@ Kutu yukarıdan aşağıya beş parçadan oluşur:
 - Kodlar gruba göre gruplanır. Grup, kodun noktadan önceki parçasıdır.
 - Her kod grubunu `family` alanında taşır. Örneğin `gate.propr_access` kodunun grubu `gate` olur.
 - Her grubun bir başlığı vardır. Grup `role="group"` taşır ve başlığıyla adlanır.
-- Grup başlığının yazı boyutu `--fs-sm`, kalınlığı `--fw-strong`, rengi `--ink-2` olur.
+- Grup başlığının yazı boyutu `--sb-fs-sm`, kalınlığı `--sb-fw-strong`, rengi `--sb-ink-2` olur.
 - Grup başlığı seçilemez.
 - Grupları sözlük yanıtındaki `groups` listesi verir.
 - Grubun Türkçe adı `label` alanından gelir. Örneğin `gate` grubunun adı “Kapı” olur.
 - `groups` listesi ekrandaki sırayla gelir. Ekran grupları yeniden sıralamaz.
 - Kodlar da ekrandaki sırayla gelir. Ekran kodları da yeniden sıralamaz.
 - `label` alanı boş gelirse başlıkta `family` değeri yazar. Örneğin `gate` yazar.
-- İki grup arasındaki boşluk `--sp-3` olur.
+- İki grup arasındaki boşluk `--sb-space-3` olur.
 
 ### 7.6 Kaydetme
 
@@ -1046,9 +1046,9 @@ Kutu yukarıdan aşağıya beş parçadan oluşur:
 - Listenin altındaki notta iki cümle yazar.
 - İlk cümle “Kod yalnız bu listeden seçilir.” cümlesidir.
 - İkinci cümle “Ayrıntıyı Paperclip işinde yoruma yazın.” cümlesidir.
-- Notun yazı boyutu `--fs-sm`, rengi `--ink-2` olur.
+- Notun yazı boyutu `--sb-fs-sm`, rengi `--sb-ink-2` olur.
 - Kullanıcı kod seçmeden “Kaydet” düğmesine basarsa “Bir kod seçin.” yazar.
-- Bu yazının rengi `--bad`, yazı boyutu `--fs-sm` olur.
+- Bu yazının rengi `--sb-bad`, yazı boyutu `--sb-fs-sm` olur.
 - Kullanıcı aynı kodu yeniden kaydedebilir. Bu yeni bir kayıt açar.
 - Kaydedince ayrıntıdaki “Kök neden kaydı” parçası yeni kodu gösterir.
 - “Kaydet” ve “Vazgeç” düğmelerinin görünümü 6.6 bölümündeki görünümdür.
@@ -1133,7 +1133,7 @@ Kutu yukarıdan aşağıya beş parçadan oluşur:
 
 - Kullanıcı ajan seçmeden “İşi ver” düğmesine basarsa “Bir ajan seçin.” yazar.
 - Listenin altındaki notta “Ajan başka takımdaysa iş o takımın PO ajanına verilir.” yazar.
-- Notun yazı boyutu `--fs-sm`, rengi `--ink-2` olur.
+- Notun yazı boyutu `--sb-fs-sm`, rengi `--sb-ink-2` olur.
 - “Vazgeç” düğmesi ve Escape tuşu kutuyu kapatır.
 - Ajan listesi okunamazsa kutuda “Ajanlar okunamadı.” yazar. Altında “Yeniden dene” düğmesi durur.
 - Ajan liste açıldıktan sonra durdurulabilir. O zaman sonuç `denied` olur ve 5.3 bölümündeki yazı görünür.
@@ -1149,9 +1149,9 @@ Rapor 768 CSS px genişlikte tabloya döner. Bunun kuralı `docs/design/engel-ra
 - Sağ sütunda düğmeler yine alt alta durur.
 - Her düğme sağ sütunun genişliğini kaplar.
 - Sol sütun iki pay, sağ sütun bir pay genişlik alır.
-- Sağ sütun `--actions-col-min` değerinden dar olmaz.
-- Düğmenin genişliği `--action-max-w` değerini geçmez.
-- İki sütun arasındaki boşluk `--sp-5` olur.
+- Sağ sütun `--sb-actions-col-min` değerinden dar olmaz.
+- Düğmenin genişliği `--sb-action-max-w` değerini geçmez.
+- İki sütun arasındaki boşluk `--sb-space-5` olur.
 - Durum yazısı, neden yazısı ve sonuç kutusu yine düğmenin altında durur.
 - Kutular yine düğmenin altında, sağ sütunun içinde açılır.
 - Kutu sayfanın üstüne binen bir pencere olmaz.
@@ -1195,7 +1195,7 @@ Bu nedeni kural verdi.
 ### 9.3 1280 CSS px genişlikte düzen
 
 - 1280 CSS px genişlikte de ayrıntı iki sütundur.
-- Düğmeler genişlemez. Düğmenin genişliği `--action-max-w` değerinde kalır.
+- Düğmeler genişlemez. Düğmenin genişliği `--sb-action-max-w` değerinde kalır.
 - Sağ sütunda kalan boşluk boş kalır.
 - Kutunun iki düğmesi yan yana durur.
 
@@ -1214,10 +1214,10 @@ Klavye odağı, klavyeyle gezen kullanıcının o an üstünde durduğu öğedir
 
 - Çevreleyen odak halkası kullanılmaz. Öğenin çevresine çerçeve çizilmez.
 - Odaktaki düğmenin alt kenarında düz bir çizgi görünür.
-- Çizginin rengi `--accent`, kalınlığı `--focus-w` olur.
+- Çizginin rengi `--sb-accent`, kalınlığı `--sb-focus-width` olur.
 - Çizgi öğenin içine çizilir. Çizgi öğenin yüksekliğini değiştirmez.
 - Çizginin değdiği köşeler yuvarlak değildir. Bu yüzden düğmelerin köşesi düzdür.
-- Odaktaki bağlantının metninin altı çizilir. Alt çizginin kalınlığı `--focus-w` olur.
+- Odaktaki bağlantının metninin altı çizilir. Alt çizginin kalınlığı `--sb-focus-width` olur.
 - Odaktaki yazı alanının alt kenarında aynı çizgi görünür.
 - Odaktaki liste seçeneğinin alt kenarında aynı çizgi görünür.
 - Çizgi ile zemin arasındaki renk farkı en az 3'e 1 olur.
@@ -1279,54 +1279,56 @@ Bu belgede sabit renk ve sabit boşluk yazmaz. Bütün değerler aşağıdaki to
 
 ### 11.1 Var olan tokenlar
 
-Bu tokenlar `frontend/index.html` dosyasında tanımlıdır. UX Developer bu tokenları aynen kullanır.
+Bu tokenlar `frontend/src/shell/tokens.css` dosyasında tanımlıdır. UX Developer bu tokenları aynen kullanır.
 
 | Token | Ne için kullanılır? |
 | --- | --- |
-| `--page` | Asıl düğmenin yazısı. |
-| `--surface` | Eylem düğmesinin, kutunun, yazı alanının ve listenin zemini. |
-| `--surface-2` | Ayrıntının zemini. Fare altındaki liste seçeneği. |
-| `--surface-3` | Fare altındaki düğme. Seçili seçenek. `skipped_state_changed` kutusunun zemini. |
-| `--ink` | Düğme yazısı, alandaki yazı, kodun cümlesi ve asıl düğmenin zemini. |
-| `--ink-2` | Neden yazısı, durum yazısı, not, alan adı ve kod. |
-| `--muted` | Pasif düğmenin yazısı. “Bu engel için yapılacak eylem yok.” yazısı. |
-| `--link` | İki bağlantı ve “Vazgeç” düğmesi. |
-| `--accent` | Odak çizgisi. |
-| `--axis` | Yazı alanının ve listenin sınır çizgisi. |
-| `--good` | `done` sonucunun yazısı. |
-| `--good-bg` | `done` kutusunun zemini. |
-| `--warn` | `denied` sonucunun yazısı. |
-| `--warn-bg` | `denied` kutusunun zemini. |
-| `--bad` | `failed` sonucunun yazısı. Hata yazıları. Hatalı alanın çizgisi. Kayıt uyarısı. |
-| `--bad-bg` | `failed` kutusunun zemini. |
-| `--sp-1` | Düğme ile durum yazısının arası. |
-| `--sp-2` | İki düğmenin arası. Sonuç kutusunun iç boşluğu. Kutu ile düğmenin arası. |
-| `--sp-3` | Düğmenin, kutunun, alanın ve seçeneğin iç boşluğu. İki grubun arası. |
-| `--sp-4` | Eylem düğmeleri ile bağlantıların arası. |
-| `--sp-5` | Tabloda iki sütunun arası. |
-| `--r-inner` | Sonuç kutusunun ve üç kutunun köşe yuvarlaklığı. |
-| `--hit` | Düğmenin, bağlantının ve seçeneğin en az dokunma yüksekliği. |
-| `--fs-sm` | Düğmeler, bağlantılar, durum yazıları, notlar ve seçenekler. |
-| `--fs-md` | Yazı alanındaki yazı. |
-| `--dur` | Zemin tonu ve kutu geçişinin süresi. |
-| `--ease` | Zemin tonu ve kutu geçişinin eğrisi. |
+| `--sb-page` | Asıl düğmenin yazısı. |
+| `--sb-surface` | Eylem düğmesinin, kutunun, yazı alanının ve listenin zemini. |
+| `--sb-surface-2` | Ayrıntının zemini. Fare altındaki liste seçeneği. |
+| `--sb-surface-3` | Fare altındaki düğme. Seçili seçenek. `skipped_state_changed` kutusunun zemini. |
+| `--sb-ink` | Düğme yazısı, alandaki yazı, kodun cümlesi ve asıl düğmenin zemini. |
+| `--sb-ink-2` | Neden yazısı, durum yazısı, not, alan adı ve kod. |
+| `--sb-muted` | Pasif düğmenin yazısı. “Bu engel için yapılacak eylem yok.” yazısı. |
+| `--sb-link` | İki bağlantı ve “Vazgeç” düğmesi. |
+| `--sb-accent` | Odak çizgisi. |
+| `--sb-focus-width` | Odak çizgisinin ve odak alt çizgisinin kalınlığı. |
+| `--sb-axis` | Yazı alanının ve listenin sınır çizgisi. |
+| `--sb-good` | `done` sonucunun yazısı. |
+| `--sb-good-bg` | `done` kutusunun zemini. |
+| `--sb-warn` | `denied` sonucunun yazısı. |
+| `--sb-warn-bg` | `denied` kutusunun zemini. |
+| `--sb-bad` | `failed` sonucunun yazısı. Hata yazıları. Hatalı alanın çizgisi. Kayıt uyarısı. |
+| `--sb-bad-bg` | `failed` kutusunun zemini. |
+| `--sb-space-1` | Düğme ile durum yazısının arası. |
+| `--sb-space-2` | İki düğmenin arası. Sonuç kutusunun iç boşluğu. Kutu ile düğmenin arası. |
+| `--sb-space-3` | Düğmenin, kutunun, alanın ve seçeneğin iç boşluğu. İki grubun arası. |
+| `--sb-space-4` | Eylem düğmeleri ile bağlantıların arası. |
+| `--sb-space-5` | Tabloda iki sütunun arası. |
+| `--sb-radius-inner` | Sonuç kutusunun ve üç kutunun köşe yuvarlaklığı. |
+| `--sb-hit` | Düğmenin, bağlantının ve seçeneğin en az dokunma yüksekliği. |
+| `--sb-fs-sm` | Düğmeler, bağlantılar, durum yazıları, notlar ve seçenekler. |
+| `--sb-fs-md` | Yazı alanındaki yazı. |
+| `--sb-dur` | Zemin tonu ve kutu geçişinin süresi. |
+| `--sb-ease` | Zemin tonu ve kutu geçişinin eğrisi. |
 
 ### 11.2 Yeni tokenlar
 
 Bu tokenlar sayfada henüz yoktur. UX Developer bu tokenları sayfanın kök token listesine ekler.
 
-İlk dört token `docs/design/engel-raporu.md` dosyasında da geçer. İki ekran aynı tokenı kullanır.
+Yeni tokenların adı `--sb-` ile başlar. Sayfadaki bütün tokenlar da böyle başlar.
+
+İlk üç token `docs/design/engel-raporu.md` dosyasında da geçer. İki ekran aynı tokenı kullanır.
 
 | Token | Ne için kullanılır? | Başlangıç değeri |
 | --- | --- | --- |
-| `--focus-w` | Odak çizgisinin ve odak alt çizgisinin kalınlığı. | Sayfadaki bugünkü odak çizgisinin kalınlığı. |
-| `--fw-medium` | Düğme yazısının kalınlığı. | Sayfadaki bugünkü orta kalınlık. |
-| `--fw-strong` | Seçili seçeneğin ve grup başlığının kalınlığı. | Sayfadaki bugünkü başlık kalınlığı. |
-| `--line-w` | Yazı alanının ve listenin sınır çizgisinin kalınlığı. | Sayfadaki bugünkü ince çizginin kalınlığı. |
-| `--action-max-w` | Düğmenin ve kutunun en büyük genişliği. | 360 CSS px |
-| `--actions-col-min` | Tabloda “Düğmeler” sütununun en küçük genişliği. | 280 CSS px |
-| `--picker-max-h` | Kod listesinin ve ajan listesinin en büyük yüksekliği. | Altı seçeneğin yüksekliği. |
-| `--notice-hold` | Kayıt uyarısının ekranda kalma süresi. | 6 saniye |
+| `--sb-fw-medium` | Düğme yazısının kalınlığı. | Sayfadaki bugünkü orta kalınlık. |
+| `--sb-fw-strong` | Seçili seçeneğin ve grup başlığının kalınlığı. | Sayfadaki bugünkü başlık kalınlığı. |
+| `--sb-line-w` | Yazı alanının ve listenin sınır çizgisinin kalınlığı. | Sayfadaki bugünkü ince çizginin kalınlığı. |
+| `--sb-action-max-w` | Düğmenin ve kutunun en büyük genişliği. | 360 CSS px |
+| `--sb-actions-col-min` | Tabloda “Düğmeler” sütununun en küçük genişliği. | 280 CSS px |
+| `--sb-picker-max-h` | Kod listesinin ve ajan listesinin en büyük yüksekliği. | Altı seçeneğin yüksekliği. |
+| `--sb-notice-hold` | Kayıt uyarısının ekranda kalma süresi. | 6 saniye |
 
 Son dört değer başlangıç değeridir. UX Developer değerleri gerçek içerikle dener ve gerekirse değiştirir.
 
@@ -1334,25 +1336,25 @@ Son dört değer başlangıç değeridir. UX Developer değerleri gerçek içeri
 
 - Düğmelerin kodunda sabit renk, sabit boşluk ve sabit yazı boyutu yazmaz.
 - Koyu tema aynı token adlarını kullanır. Düğmeler koyu tema için ayrı kural yazmaz.
-- Görünen düğme boyutu ile dokunma alanı ayrıdır. Dokunma alanını `--hit` tokenı verir.
-- En küçük yazı boyutu tokenı `--fs-sm` tokenıdır. Düğmeler bundan küçük yazı kullanmaz.
+- Görünen düğme boyutu ile dokunma alanı ayrıdır. Dokunma alanını `--sb-hit` tokenı verir.
+- En küçük yazı boyutu tokenı `--sb-fs-sm` tokenıdır. Düğmeler bundan küçük yazı kullanmaz.
 - Renk çiftleri WCAG 2.2 AA karşıtlık ölçüsünü tutar. UX Developer bunu iki temada ölçer.
-- Asıl düğme `--accent` zemini kullanmaz. Çünkü o zeminde küçük yazı yeterince seçilmez.
-- Pasif düğmenin yazısı soluktur. Bu yüzden neden yazısı `--ink-2` rengiyle yazar.
+- Asıl düğme `--sb-accent` zemini kullanmaz. Çünkü o zeminde küçük yazı yeterince seçilmez.
+- Pasif düğmenin yazısı soluktur. Bu yüzden neden yazısı `--sb-ink-2` rengiyle yazar.
 
 ## 12. Hareket
 
 - Düğmelerde iki hareket vardır: düğme zemininin ton geçişi ve kutunun açılması.
-- İki hareketin süresi `--dur`, eğrisi `--ease` olur.
+- İki hareketin süresi `--sb-dur`, eğrisi `--sb-ease` olur.
 - Kutunun açılması ve kapanması aynı süreyi kullanır.
 - `aria-expanded` ve `aria-disabled` değerleri hemen değişir. Bu değişim hareketi beklemez.
 - Durum yazısı ve sonuç kutusu hemen görünür. Yazı kayarak ya da solarak gelmez.
 - Odak çizgisi geçişsiz, hemen görünür.
 - Bekleme sırasında dönen simge ve yanıp sönen yazı yoktur.
-- Kullanıcı az hareket isterse sayfa `--dur` değerini sıfırlar. Bu kural sayfada vardır.
+- Kullanıcı az hareket isterse sayfa `--sb-dur` değerini sıfırlar. Bu kural sayfada vardır.
 - Sonuç gelince düğmeler kayarak yer değiştirmez.
 - Kayıt uyarısı hemen görünür ve hemen kapanır. Uyarı solarak gelmez.
-- `--notice-hold` bir hareket süresi değildir. Kullanıcı az hareket isterse bu süre sıfırlanmaz.
+- `--sb-notice-hold` bir hareket süresi değildir. Kullanıcı az hareket isterse bu süre sıfırlanmaz.
 
 ## 13. Denenecek ekranlar
 
@@ -1364,7 +1366,7 @@ Team B QA bu ekranları sahte veriyle dener. Canlı veri kullanılmaz.
 | 360 CSS px | Düğmeler alt alta. Sayfa yatay taşmaz. |
 | 375 CSS px | Düğmeler alt alta. Sayfa yatay taşmaz. |
 | 390 CSS px | Düğmeler alt alta. Sayfa yatay taşmaz. |
-| 767 CSS px | Liste. Düğmeler `--action-max-w` değerini geçmez. |
+| 767 CSS px | Liste. Düğmeler `--sb-action-max-w` değerini geçmez. |
 | 768 CSS px | Tablo. Düğmeler sağ sütunda. |
 | 769 CSS px | Tablo. Düğmeler sağ sütunda. |
 | 1280 CSS px | Tablo. Düğmeler sağ sütunda. Sayfa yatay taşmaz. |
@@ -1426,8 +1428,8 @@ Kaynak tasarım şu konuları açık bırakmıştı. Bu belge bu konularda karar
 8. `denied` sonucunda beş ret kodunun her birinin kendi cümlesi vardır. Ekran tanımadığı kodda genel ret yazısını yazar.
 9. Sonuç kutusunda sonucun saati yazar.
 10. Kod seçmek kaydetmez. Kaydı “Kaydet” düğmesi yapar.
-11. Asıl düğmenin zemini `--ink` olur. `--accent` zemini kullanılmaz.
-12. Liste geniş ekranda `--action-max-w` değerinden geniş düğme göstermez.
+11. Asıl düğmenin zemini `--sb-ink` olur. `--sb-accent` zemini kullanılmaz.
+12. Liste geniş ekranda `--sb-action-max-w` değerinden geniş düğme göstermez.
 13. Hiçbir düğme geçerli değilse “Bu engel için yapılacak eylem yok.” yazar.
 14. Tanınmayan pasif nedeni için “Bu eylem şu an kullanılamıyor.” yazar.
 
@@ -1444,7 +1446,7 @@ Bağlantı kaydı kararından sonra şu beş karar eklendi:
 
 21. Kayıt uyarısı basılan bağlantının hemen altında durur.
 22. Kayıt uyarısında kapatma düğmesi yoktur. Uyarı kendiliğinden kapanır.
-23. Uyarının ekranda kalma süresi `--notice-hold` tokenıdır. Başlangıç değeri 6 saniyedir.
+23. Uyarının ekranda kalma süresi `--sb-notice-hold` tokenıdır. Başlangıç değeri 6 saniyedir.
 24. Her bağlantının altında boş bir `role="status"` alanı hep durur.
 25. Ekran okuyucu bağlantının yeni sekmede açıldığını duyar.
 
