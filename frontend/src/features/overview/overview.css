@@ -47,7 +47,7 @@ main { max-width: var(--sb-content-max); margin: 0 auto; padding: var(--sb-space
 
 .tools { display: flex; flex-wrap: wrap; gap: var(--sb-space-2) var(--sb-space-3); align-items: center; }
 .seg { display: inline-flex; flex-wrap: wrap; gap: var(--sb-space-1); background: var(--sb-surface-2); border-radius: var(--sb-radius-inner); padding: var(--sb-space-1); }
-.seg button { font: inherit; font-size: var(--sb-fs-sm); color: var(--sb-ink-2); background: transparent; border: 0; border-radius: var(--sb-radius-control); min-height: var(--sb-control-h); padding: 0 var(--sb-space-3); cursor: pointer; position: relative; transition: background var(--sb-dur) var(--sb-ease), color var(--sb-dur) var(--sb-ease); }
+.seg button { font: inherit; font-size: var(--sb-fs-sm); color: var(--sb-ink-2); background: transparent; border: 0; border-radius: var(--sb-radius-control); min-height: var(--sb-control-h); padding: 0 var(--sb-space-3); cursor: pointer; position: relative; transition: background-color var(--sb-dur) var(--sb-ease), color var(--sb-dur) var(--sb-ease); }
 .seg button::after { content: ""; position: absolute; inset: calc((var(--sb-control-h) - var(--sb-hit)) / 2) 0; }
 .seg button:hover { color: var(--sb-ink); }
 .seg button { font-weight: 500; }
