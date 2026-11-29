@@ -9,15 +9,21 @@ _refreshing = set()
 _pending = {}
 
 
+def _is_fresh(stored, ttl):
+    stored_at, value, _ = stored
+    max_age = ttl(value) if callable(ttl) else ttl
+    return time.monotonic() - stored_at < max_age
+
+
 def cached(key, ttl, fn, *, allow_stale=True, version=None):
-    """Cache successful reads and optionally refresh expired values in the background."""
+    """Cache successful reads. A callable TTL sets the maximum age from the value."""
     if not allow_stale:
         return _read_fresh(key, ttl, fn, version)
 
     with _lock:
         stored = _cache.get(key)
         hit = stored if stored and stored[2] == version else None
-        fresh = hit and time.monotonic() - hit[0] < ttl
+        fresh = hit and _is_fresh(hit, ttl)
         start_bg = hit and not fresh and key not in _refreshing
         if start_bg:
             _refreshing.add(key)
@@ -47,7 +53,7 @@ def _read_fresh(key, ttl, fn, version):
     flight_key = (key, version)
     with _lock:
         hit = _cache.get(key)
-        if hit and hit[2] == version and time.monotonic() - hit[0] < ttl:
+        if hit and hit[2] == version and _is_fresh(hit, ttl):
             return hit[1]
         pending = _pending.get(flight_key)
         owner = pending is None

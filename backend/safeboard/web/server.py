@@ -19,6 +19,7 @@ from safeboard.web.cache import cached, drop
 
 LOCAL = dt.datetime.now().astimezone().tzinfo
 _ACTIVITY_TTL = float("inf")
+_MISSING_CREATION_TTL_SECONDS = 5 * 60
 _ACTIVITY_PREFIX = "umbrella-runs:activity:"
 
 
@@ -46,6 +47,12 @@ def _umbrella_activity(issue_id, actions):
     ]
 
 
+def _child_creation_ttl(events):
+    if any(event["action"] == "issue.created" for event in events):
+        return _ACTIVITY_TTL
+    return _MISSING_CREATION_TTL_SECONDS
+
+
 def umbrella_runs():
     issues, issues_complete = pc.read_all_issues()
     project = {issue["id"]: issue for issue in pc.project_issues(issues)}
@@ -62,17 +69,19 @@ def umbrella_runs():
     for issue in issues:
         issue_id = issue["id"]
         own_runs = successful_runs.get(issue_id)
+        parent_has_runs = issue.get("parentId") in successful_runs
         if own_runs:
             # Only an umbrella's own successful runs can change its calculation history.
             events = cached(
-                f"{_ACTIVITY_PREFIX}{issue_id}", _ACTIVITY_TTL,
+                f"{_ACTIVITY_PREFIX}{issue_id}",
+                _child_creation_ttl if parent_has_runs else _ACTIVITY_TTL,
                 lambda: _umbrella_activity(issue_id, ACTIVITY_ACTIONS),
                 allow_stale=False, version=frozenset(own_runs),
             )
-        elif issue.get("parentId") in successful_runs:
-            # A child's creation event can count towards a parent's run and is immutable.
+        elif parent_has_runs:
+            # A creation event is immutable once it becomes visible.
             events = cached(
-                f"{_ACTIVITY_PREFIX}{issue_id}", _ACTIVITY_TTL,
+                f"{_ACTIVITY_PREFIX}{issue_id}", _child_creation_ttl,
                 lambda: _umbrella_activity(issue_id, {"issue.created"}), allow_stale=False,
             )
         else:
