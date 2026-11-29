@@ -12,6 +12,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DESIGN = ROOT / "docs" / "design" / "engel-widgetlari.md"
 PAGE = ROOT / "frontend" / "index.html"
+# The shell moved the design tokens out of the page into this file (PR #20).
+TOKENS_CSS = ROOT / "frontend" / "src" / "shell" / "tokens.css"
 
 # The seven topics of the task, in the order the file must tell them.
 SECTIONS = [
@@ -40,8 +42,27 @@ def section(text, heading):
     return rest[: nxt.start()] if nxt else rest
 
 
+# PR #20 renamed the tokens in tokens.css: "--sp-1" became "--sb-space-1",
+# "--r-card" became "--sb-radius-card" and "--accent" became "--sb-accent".
+# The design file still uses the short names. This maps a shell name back to it.
+SHELL_RENAMES = (("--sb-space-", "--sp-"), ("--sb-radius-", "--r-"), ("--sb-", "--"))
+
+
+def design_name(token):
+    for shell_prefix, design_prefix in SHELL_RENAMES:
+        if token.startswith(shell_prefix):
+            return design_prefix + token[len(shell_prefix):]
+    return token
+
+
 def page_tokens():
-    return set(re.findall(r"(--[a-z][a-z0-9-]*)\s*:", PAGE.read_text(encoding="utf-8")))
+    """Returns the tokens defined in the page and in the shell token file."""
+    names = set()
+    for path in (PAGE, TOKENS_CSS):
+        if path.is_file():
+            found = re.findall(r"(--[a-z][a-z0-9-]*)\s*:", path.read_text(encoding="utf-8"))
+            names |= {design_name(token) for token in found}
+    return names
 
 
 class DesignFileTest(unittest.TestCase):
