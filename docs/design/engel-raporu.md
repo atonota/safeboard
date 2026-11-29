@@ -232,7 +232,7 @@ Rapor iki koşul birlikte tutunca tablo olur:
 - Masaüstünde de rapor aynı tablodur. Sütun sırası değişmez.
 - On sütunun en küçük genişliklerinin toplamı çoğu ekrandan geniştir.
 - Bu yüzden tablo 1280 CSS px genişlikte de kendi kutusunda yana kayar.
-- Ekran yeterince genişse tablo kaymaz. Kalan alanı “Nedeni” sütunu alır.
+- Ekran yeterince genişse tablo kaymaz. Kalan alanı “Nedeni” ve “Kaynak uyarısı” sütunları paylaşır.
 - Bu kural 7. bölümdedir.
 
 ## 3. Satırdaki on alan
@@ -346,7 +346,7 @@ Eskalasyon, çözülmeyen engelin bir üst kişiye bildirilmesidir. Dört basama
 
 - Engel yeniden açıldıysa şu cümle yazar: “Bu engel 30 gün içinde 3. kez açıldı.”
 - Gün sayısını ve açılış sayısını uç verir. Ekran “30” sayısını kendisi yazmaz.
-- Engel ilk kez açıldıysa “İlk kez açıldı.” yazar. Bu yazının rengi `--muted` olur.
+- Engel ilk kez açıldıysa “İlk kez açıldı.” yazar. Bu yazının rengi `--ink-2` olur.
 - Tekrar cümlesinin rengi `--ink` olur.
 
 ### 3.11 Kaynak uyarısı
@@ -369,7 +369,7 @@ Kaynak uyarısı, bu engelin verisinde görülen bir tutarsızlığı anlatır.
 - Kutunun kenarlığı ve kenar çizgisi yoktur.
 - Uyarı yalnız renkle anlatılmaz. Uyarının metni her zaman yazar.
 - Birden çok uyarı varsa uyarılar alt alta yazar.
-- “Uyarı yok.” yazısı kutu içinde durmaz. Rengi `--muted` olur.
+- “Uyarı yok.” yazısı kutu içinde durmaz. Bu yazının rengi `--ink-2` olur.
 
 ## 4. Ortak köke göre gruplama
 
@@ -782,8 +782,7 @@ Bu tokenlar `frontend/index.html` dosyasında tanımlıdır. UX Developer bu tok
 | `--surface-2` | Alt kökün ve ayrıntının zemini. Fare altındaki satır. Yükleme blokları. |
 | `--surface-3` | Seçili sıralama seçeneği. Fare altındaki alt kök satırı. |
 | `--ink` | Başlık, kök engelin adı, değerler ve neden cümlesi. |
-| `--ink-2` | Alan adları, sütun başlıkları, alt satırlar ve toplam cümlesi. |
-| `--muted` | “İlk kez açıldı.” ve “Uyarı yok.” yazıları. |
+| `--ink-2` | Alan adları, sütun başlıkları, alt satırlar ve toplam cümlesi. “İlk kez açıldı.” ve “Uyarı yok.” yazıları. |
 | `--link` | Bağlantılar ve metin düğmeleri. |
 | `--accent` | Odak çizgisi. |
 | `--warn` | Uyarı yazısı. |
@@ -811,7 +810,9 @@ Bu tokenlar `frontend/index.html` dosyasında tanımlıdır. UX Developer bu tok
 
 Bu tokenlar sayfada henüz yoktur. UX Developer bu tokenları sayfanın kök token listesine ekler.
 
-İlk üç token `docs/design/engel-widgetlari.md` dosyasında da geçer. İki ekran aynı tokenı kullanır.
+İlk dört token ortak tokendır. Başka ekranlar da bu dört tokenı kullanabilir.
+
+Kalan on token yalnız bu raporun sütunları içindir.
 
 | Token | Ne için kullanılır? | Başlangıç değeri |
 | --- | --- | --- |
@@ -925,6 +926,7 @@ Kaynak tasarım şu konuları açık bırakmıştı. Bu belge bu konularda karar
 9. Sahip insansa satır “İnsan” yazar. Kişinin adı yazmaz.
 10. Başlık satırı yukarıya yapışmaz. Yalnız ilk sütun yapışır.
 11. Okunabilen engel yokken ve veri eksikken ekran “0” ve “Açık engel yok.” yazmaz.
+12. “İlk kez açıldı.” ve “Uyarı yok.” yazılarının rengi `--ink-2` olur. Bu renk iki temada da yeterince koyudur. Karşıtlık her zeminde en az 4,5'e 1 olur.
 
 Team B PO bu kararları değiştirebilir.
 

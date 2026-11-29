@@ -252,5 +252,78 @@ class TokenTest(unittest.TestCase):
         self.assertGreaterEqual(len(tokens), 20)
 
 
+def page_theme_colours():
+    """Returns the hex colours of the light theme and the dark theme of the page."""
+    page = PAGE.read_text(encoding="utf-8")
+    dark_at = page.index("prefers-color-scheme: dark")
+    themes = []
+    for part in (page[:dark_at], page[dark_at:]):
+        themes.append(dict(re.findall(r"(--[a-z][a-z0-9-]*)\s*:\s*(#[0-9a-fA-F]{6})\b", part)))
+    return themes
+
+
+def contrast(fg, bg):
+    """Returns the WCAG 2.2 contrast ratio of two hex colours."""
+
+    def luminance(hex_colour):
+        channels = []
+        for i in (1, 3, 5):
+            c = int(hex_colour[i : i + 2], 16) / 255
+            channels.append(c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4)
+        r, g, b = channels
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+    hi, lo = sorted((luminance(fg), luminance(bg)), reverse=True)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+class QuietTextContrastTest(unittest.TestCase):
+    """“İlk kez açıldı.” and “Uyarı yok.” are readable on every surface (AJA-3146)."""
+
+    QUIET = {
+        "### 3.10 Tekrar": "“İlk kez açıldı.”",
+        "### 3.11 Kaynak uyarısı": "“Uyarı yok.”",
+    }
+
+    def colour_token(self, heading, phrase):
+        part = section(read_design(), heading)
+        line = next(l for l in part.splitlines() if phrase in l and "rengi" in l)
+        return TOKEN.search(line.split("rengi", 1)[1]).group(0)
+
+    def test_quiet_texts_use_ink_2(self):
+        for heading, phrase in self.QUIET.items():
+            self.assertEqual(self.colour_token(heading, phrase), "--ink-2", heading)
+
+    def test_quiet_texts_reach_aa_contrast_in_both_themes(self):
+        for heading, phrase in self.QUIET.items():
+            token = self.colour_token(heading, phrase)
+            for theme in page_theme_colours():
+                for surface in ("--surface", "--surface-2"):
+                    ratio = contrast(theme[token], theme[surface])
+                    self.assertGreaterEqual(ratio, 4.5, f"{phrase} {token} on {surface}: {ratio:.2f}")
+
+    def test_token_table_and_decisions_name_the_new_colour(self):
+        text = read_design()
+        self.assertNotIn("--muted", text)
+        rows = {row[0]: row[1] for row in table_rows(section(text, "### 9.1 Var olan tokenlar"))}
+        for phrase in self.QUIET.values():
+            self.assertIn(phrase, rows["`--ink-2`"])
+        decisions = section(text, "## 13. Bu belgede verilen tasarım kararları")
+        self.assertIn("`--ink-2`", decisions)
+
+
+class ConsistencyTest(unittest.TestCase):
+    def test_desktop_layout_names_both_flexible_columns(self):
+        desktop = section(read_design(), "### 2.6 Masaüstünde düzen")
+        self.assertIn("“Nedeni” ve “Kaynak uyarısı” sütunları", desktop)
+
+    def test_new_tokens_do_not_name_a_missing_file(self):
+        new = section(read_design(), NEW_TOKENS_HEADING)
+        for path in re.findall(r"`([\w./-]+\.md)`", new):
+            self.assertTrue((ROOT / path).is_file(), path)
+        self.assertNotIn("engel-widgetlari.md", new)
+        self.assertIn("İlk dört token", new)
+
+
 if __name__ == "__main__":
     unittest.main()
