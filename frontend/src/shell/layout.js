@@ -81,6 +81,14 @@ Layout.rule("flush-deferred-updates", "interaction:end", (c, s) => s.queue.size 
 Layout.rule("mark-section-jump", "nav:start", () => true, (c, s) => { s.navScrolling = true; });
 Layout.rule("end-section-jump", "nav:end", (c, s) => s.navScrolling, (c, s) => { s.navScrolling = false; Layout.fire("interaction:end"); });
 Layout.rule("sticky-bar-offset-follows-bar", "bar:resize", () => true, (c) => { document.documentElement.style.setProperty("--sb-sticky-h", Math.round(c.height) + "px"); });
+// The bar grows when, for example, the offline notice appears. Browsers with scroll anchoring keep the
+// content in place themselves; elsewhere (Safari) the engine scrolls by the change so nothing jumps.
+const nativeAnchoring = CSS.supports("overflow-anchor", "auto");
+Layout.rule("keep-content-when-bar-resizes", "bar:resize", (c, s) => !nativeAnchoring && s.barH != null && scrollY > 0, (c, s) => {
+  const d = c.height - s.barH;
+  if (Math.abs(d) > 0.5) window.scrollBy({ top: d, behavior: "instant" });
+});
+Layout.rule("remember-bar-height", "bar:resize", () => true, (c, s) => { s.barH = c.height; });
 
 export function patch(el, html, source = "auto", after) {
   const c = Layout.fire("update:before", { el, html, source, after });
