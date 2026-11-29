@@ -51,11 +51,13 @@ class H(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def file(self, name, ctype):
+    def file(self, name, ctype, *, is_asset=False):
         try:
             with open(config.STATIC_DIR / name, "rb") as f:
                 return self.send(200, f.read(), ctype)
         except FileNotFoundError:
+            if is_asset and (config.STATIC_DIR / "index.html").is_file():
+                return self.send(404, b"not found", "text/plain")
             return self.send(503, "Arayüz derlenmemiş. frontend klasöründe npm run build çalıştırın.".encode(), "text/plain; charset=utf-8")
 
     def do_GET(self):
@@ -65,7 +67,7 @@ class H(BaseHTTPRequestHandler):
             return self.file(*STATIC[self.path])
         asset = ASSET_PATH.fullmatch(urlparse(self.path).path)
         if asset:
-            return self.file(asset.group(0)[1:], ASSET_TYPES[asset.group(1)])
+            return self.file(asset.group(0)[1:], ASSET_TYPES[asset.group(1)], is_asset=True)
         if self.path == "/api/data":
             data = {"at": dt.datetime.now(dt.timezone.utc).isoformat(), "machine": machine()}
             errors = []
