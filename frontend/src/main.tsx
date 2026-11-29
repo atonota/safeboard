@@ -3,7 +3,7 @@ import '@mantine/core/styles.layer.css';
 import './shell/tokens.css';
 import './shell/shell.css';
 import { installKeyboardFocus } from './shell/focus';
-import { Overview } from './features/overview/Overview';
+import { screens } from './shell/navigation';
 import { Shell } from './shell/Shell';
 
 installKeyboardFocus();
@@ -16,8 +16,11 @@ function startDashboard() {
   });
 }
 
+const current = screens.find((screen) => screen.path === location.pathname) ?? screens[0];
+const { Screen } = current;
+
 createRoot(document.getElementById('root')!).render(
-  <Shell start={startDashboard}>
-    <Overview />
+  <Shell start={startDashboard} screens={screens} current={current}>
+    <Screen />
   </Shell>,
 );

@@ -2,9 +2,21 @@ import { useEffect } from 'react';
 import type { ReactNode } from 'react';
 import { MantineProvider, UnstyledButton } from '@mantine/core';
 import { colorVariables, theme } from './theme';
-import { sections } from '../features/overview/Overview';
+type Destination = {
+  path: string;
+  title: string;
+  sections?: readonly { id: string; label: string }[];
+};
 
-export function Shell({ children, start }: { children: ReactNode; start: () => void }) {
+type ShellProps = {
+  children: ReactNode;
+  start: () => void;
+  screens: readonly Destination[];
+  current: Destination;
+  filters?: ReactNode;
+};
+
+export function Shell({ children, start, screens, current, filters }: ShellProps) {
   useEffect(start, [start]);
 
   return (
@@ -26,13 +38,25 @@ export function Shell({ children, start }: { children: ReactNode; start: () => v
         </div>
       </header>
       <p className="sr" id="announce" role="status" />
+      {filters}
       <div className="shell-content">
-        <nav className="section-nav" aria-label="Bu sayfada">
-        <p>Bu sayfada</p>
-        <div className="nav">
-          {sections.map(({ id, label }) => <a key={id} href={`#${id}`} data-sec={id}>{label}</a>)}
+        <div className="section-nav">
+          <nav aria-label="Ekranlar" className="screen-nav">
+            {screens.map(({ path, title }) => (
+              <a key={path} href={path + location.search} aria-current={path === current.path ? 'page' : undefined}>
+                {title}
+              </a>
+            ))}
+          </nav>
+          {current.sections && (
+            <nav aria-label="Bu sayfada">
+              <p>Bu sayfada</p>
+              <div className="nav">
+                {current.sections.map(({ id, label }) => <a key={id} href={`#${id}`} data-sec={id}>{label}</a>)}
+              </div>
+            </nav>
+          )}
         </div>
-        </nav>
         {children}
       </div>
     </MantineProvider>
