@@ -6,7 +6,7 @@ import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
-from safeboard import config
+from safeboard import config, history
 from safeboard.collect import github as gh_reader
 from safeboard.collect import paperclip as pc
 from safeboard.flow.board import summary
@@ -101,6 +101,8 @@ def warm():
 
 
 def main():
+    # Contract section 2: a database with a missing trigger stops the server here.
+    history.init().close()
     warm()
     ThreadingHTTPServer(("127.0.0.1", config.PORT), H).serve_forever()
 
