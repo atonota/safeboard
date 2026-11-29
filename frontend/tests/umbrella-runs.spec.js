@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const day = "2026-11-28";
 const fixture = {
+  issuesComplete: true,
   firstRunAt: "2026-11-28T00:00:00Z",
   lastRunAt: "2026-11-28T23:59:00Z",
   items: [
@@ -18,8 +19,8 @@ const fixture = {
   ],
 };
 
-async function openBoard(page) {
-  let response = { json: fixture };
+async function openBoard(page, data = fixture) {
+  let response = { json: data };
   await page.clock.setFixedTime(new Date("2026-11-28T22:30:00Z"));
   await page.route("**/api/**", async (route) => {
     if (new URL(route.request().url()).pathname === "/api/umbrella-runs") {
@@ -96,6 +97,29 @@ test("removes previous results on HTTP errors and malformed responses", async ({
   }
   await expect(section.getByText("yüzde 18", { exact: true })).toBeVisible();
 });
+
+const incompleteReadWarning = "İşlerin hepsi okunamadı. Sayılar eksik olabilir.";
+
+for (const width of [320, 360, 375, 390]) {
+  test(`shows a readable warning for incomplete reads at ${width}px`, async ({ page }, info) => {
+    test.skip(width !== 320 && !process.env.CI, "Wide viewports run in CI.");
+    await page.setViewportSize({ width, height: 800 });
+    const { section, setResponse } = await openBoard(page, { ...fixture, issuesComplete: false });
+    const warning = section.getByText(incompleteReadWarning, { exact: true });
+    await expect(warning).toBeVisible();
+    await expect(section.getByText("yüzde 18", { exact: true })).toBeVisible();
+    await expectReadable(section);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    if (width === 320) {
+      await section.screenshot({ path: info.outputPath("umbrella-incomplete-320.png") });
+    }
+
+    setResponse({ json: fixture });
+    await page.locator("#refresh").click();
+    await expect(page.locator("#refresh")).toBeEnabled();
+    await expect(warning).toBeHidden();
+  });
+}
 
 test("contains scrolling and keeps details on wide screens", async ({ page }, info) => {
   test.skip(!process.env.CI, "Wide viewports run in CI.");

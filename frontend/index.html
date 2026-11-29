@@ -183,6 +183,7 @@ html.kbd a:focus-visible { box-shadow: none; text-decoration: underline; text-de
 /* Umbrella run counts */
 :root { --run-issue-min: 16ch; --run-measure-min: 12ch; }
 #umbrella { grid-template-columns: minmax(0, 1fr); }
+#umbrella-warning:not(:empty) { color: var(--warn); background: var(--warn-bg); font-size: var(--fs-sm); margin-block-start: var(--sp-4); padding: var(--sp-2) var(--sp-3); border-radius: var(--r-ctl); }
 .umbrella-items, .umbrella-details { display: grid; gap: var(--sp-3); }
 .umbrella-list { list-style: none; margin: 0; padding: 0; }
 .umbrella-list > li + li { border-block-start: 1px solid var(--grid); padding-block-start: var(--sp-3); }
@@ -305,7 +306,10 @@ html.kbd a:focus-visible { box-shadow: none; text-decoration: underline; text-de
     <div class="scroll" tabindex="0" role="region" aria-label="İş yükü listesi"><div class="rows" id="load"></div></div>
   </section>
   <section class="card" aria-labelledby="h-umbrella" id="umbrella">
-    <div class="card-head"><h2 id="h-umbrella">Şemsiye işlerin koşuları</h2></div>
+    <div>
+      <div class="card-head"><h2 id="h-umbrella">Şemsiye işlerin koşuları</h2></div>
+      <div id="umbrella-warning" role="status"></div>
+    </div>
     <p class="sub" id="umbrella-status" role="status">Pano koşu bilgilerini okuyor.</p>
     <div id="umbrella-results"></div>
     <footer class="sub">
@@ -897,6 +901,7 @@ umbrellaWide.addEventListener("change", renderUmbrellaRuns);
 async function loadUmbrellaRuns() {
   const request = ++umbrellaRequest;
   const status = $("umbrella-status");
+  const warning = $("umbrella-warning");
   try {
     const response = await fetch("/api/umbrella-runs", { cache: "no-store" });
     if (!response.ok) throw new Error("Umbrella runs request failed");
@@ -905,11 +910,15 @@ async function loadUmbrellaRuns() {
     if (!Array.isArray(data.items)) throw new Error("Invalid umbrella runs response");
     umbrellaData = data;
     renderUmbrellaRuns();
+    warning.textContent = data.issuesComplete === false
+      ? "İşlerin hepsi okunamadı. Sayılar eksik olabilir."
+      : "";
     status.hidden = Boolean(data.items.length);
     status.textContent = "Pano şemsiye iş bulamadı.";
   } catch {
     if (request !== umbrellaRequest) return;
     umbrellaData = null;
+    warning.textContent = "";
     renderUmbrellaRuns();
     status.hidden = false;
     status.textContent = "Pano koşu bilgilerini alamadı.";
