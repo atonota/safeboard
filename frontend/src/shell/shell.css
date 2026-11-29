@@ -26,7 +26,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 #ago { display: inline-block; overflow-wrap: break-word; font-variant-numeric: tabular-nums; }
 .dot { width: var(--sb-space-2); height: var(--sb-space-2); border-radius: 50%; background: var(--sb-good); flex: none; }
 .live.paused .dot { background: var(--sb-axis); } .live.stale .dot { background: var(--sb-bad); }
-.btn { font: inherit; font-size: var(--sb-fs-sm); color: var(--sb-ink); background: var(--sb-surface); border: 0; box-shadow: 0 0 0 1px var(--sb-ring); border-radius: var(--sb-radius-control); min-height: var(--sb-control-h); min-width: var(--sb-control-h); padding: 0 var(--sb-space-3); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: var(--sb-space-2); position: relative; transition: background var(--sb-dur) var(--sb-ease); }
+.btn { font: inherit; font-size: var(--sb-fs-sm); color: var(--sb-ink); background: var(--sb-surface); border: 0; box-shadow: 0 0 0 1px var(--sb-ring); border-radius: var(--sb-radius-control); min-height: var(--sb-control-h); min-width: var(--sb-control-h); padding: 0 var(--sb-space-3); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: var(--sb-space-2); position: relative; transition: background-color var(--sb-dur) var(--sb-ease); }
 .btn::after { content: ""; position: absolute; inset: calc((var(--sb-control-h) - var(--sb-hit)) / 2); }
 .btn:hover { background: var(--sb-surface-2); }
 .btn[aria-pressed="true"] { background: var(--sb-surface-3); }
