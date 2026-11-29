@@ -28,7 +28,7 @@ def recent_runs():
     if any(run.get("redacted") for run in runs):
         raise ValueError("Paperclip run context is restricted")
     return [
-        {**run, "issueId": (run.get("contextSnapshot") or {}).get("issueId")}
+        {**run, "issueId": run.get("issueId") or (run.get("contextSnapshot") or {}).get("issueId")}
         for run in runs
     ]
 

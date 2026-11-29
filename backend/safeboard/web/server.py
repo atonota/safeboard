@@ -13,6 +13,7 @@ from safeboard.collect import paperclip as pc
 from safeboard.flow.board import summary
 from safeboard.flow.burndown import burndown as burndown_calc
 from safeboard.pi import sprint
+from safeboard.stopped_groups import group_stopped_issues
 from safeboard.timeutil import ts
 from safeboard.umbrella_runs import calculate_umbrella_runs
 from safeboard.web.cache import cached, drop
@@ -66,6 +67,16 @@ def umbrella_runs():
                         childCount=children[issue_id])
             items.append(item)
     items.sort(key=lambda item: -item["total"])
+    return run_window(items, runs)
+
+
+def stopped_groups():
+    issues = pc.project_issues(pc.all_issues())
+    runs = pc.recent_runs()
+    return run_window(group_stopped_issues(issues, runs), runs)
+
+
+def run_window(items, runs):
     times = [ts(run.get("startedAt") or run["createdAt"]).astimezone(dt.timezone.utc) for run in runs]
     return {
         "items": items,
@@ -120,9 +131,12 @@ class H(BaseHTTPRequestHandler):
             except Exception as e:
                 data = {"error": f"Burndown hesaplanamadı: {e}"}
             return self.send(200, json.dumps(data, ensure_ascii=False).encode(), "application/json")
-        if urlparse(self.path).path == "/api/umbrella-runs":
+        path = urlparse(self.path).path
+        if path in ("/api/umbrella-runs", "/api/stopped-groups"):
+            key = path.removeprefix("/api/")
+            collect = umbrella_runs if key == "umbrella-runs" else stopped_groups
             try:
-                data = cached("umbrella-runs", 25, umbrella_runs, allow_stale=False)
+                data = cached(key, 25, collect, allow_stale=False)
             except (OSError, ValueError, KeyError, TypeError):
                 data = {"error": "Paperclip verisi okunamadı."}
                 return self.send(502, json.dumps(data, ensure_ascii=False).encode(), "application/json")
