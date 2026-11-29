@@ -1,4 +1,4 @@
-"""Checks the screen design of the blocker action buttons (design sections 4.2 and 4.4).
+"""Checks the screen design of the blocker action buttons (design sections 4.2, 4.4 and 4.6).
 
 The design is a Markdown file. These tests keep its acceptance criteria true:
 nine buttons in the order of the source design, four drawn states for each
@@ -53,6 +53,9 @@ STATE_NAMES = ["Etkin", "Pasif", "İstek gönderildi", "Sonuç geldi"]
 OUTCOME_CODES = ["`done`", "`skipped_state_changed`", "`denied`", "`failed`"]
 NO_PERMISSION = "Bu eylem için yetkiniz yok."
 QUESTION_NOTE = "Soru müşteriye gitmez. Orkestratöre soru kartı açılır."
+LINK_RECORD_HEADING = "### 2.5 Bağlantı basışının kaydı"
+LINK_NOTICE_HEADING = "### 2.6 Kayıt uyarısı"
+LINK_NOTICE = "Bu basış kayda yazılamadı."
 # A screen text example is written between Turkish double quotes.
 QUOTED = re.compile(r"“[^”]+”")
 
@@ -149,10 +152,72 @@ class NineButtonsTest(unittest.TestCase):
         self.assertIn("hiç görünmez", buttons)
         self.assertRegex(buttons, r"GitHub'da olmayan engelde “GitHub'da aç” (düğmesi )?görünmez")
 
-    def test_links_do_not_send_a_request(self):
+    def test_links_open_in_a_new_tab(self):
         buttons = section(read_design(), BUTTONS)
-        self.assertIn("uca istek atmaz", buttons)
-        self.assertIn("aynı sekmede", buttons)
+        self.assertIn("yeni sekmede", buttons)
+        self.assertIn('`target="_blank"`', buttons)
+        self.assertIn('`rel="noopener noreferrer"`', buttons)
+        self.assertNotIn("aynı sekmede açılır", read_design())
+
+    def test_no_line_says_a_link_press_is_not_recorded(self):
+        text = read_design()
+        self.assertNotIn("deftere yazılmaz", section(text, BUTTONS))
+        self.assertNotIn("Bağlantı uca istek atmaz", text)
+        self.assertNotIn("Bağlantıya basmak deftere yazılmaz", text)
+
+
+class LinkRecordTest(unittest.TestCase):
+    """Design section 4.6: every press of the two links is written to the audit record."""
+
+    def record(self):
+        return section(section(read_design(), BUTTONS), LINK_RECORD_HEADING)
+
+    def notice(self):
+        return section(section(read_design(), BUTTONS), LINK_NOTICE_HEADING)
+
+    def test_every_press_sends_a_record_request(self):
+        record = self.record()
+        self.assertIn("`POST /api/blockers/{blocker_id}/link-opens`", record)
+        for name in ("`link_kind`", "`client_request_id`", "`keepalive: true`"):
+            self.assertIn(name, record)
+        self.assertIn("Her basış", record)
+        self.assertIn("AJA-2996", record)
+
+    def test_link_does_not_wait_for_the_record(self):
+        record = self.record()
+        self.assertIn("Ekran kayıt yanıtını beklemez.", record)
+        self.assertIn("Kayıt yazılamasa da bağlantı açılır.", record)
+
+    def test_three_ways_of_pressing_are_recorded(self):
+        record = self.record()
+        for way in ("fare", "Enter", "orta tuş", "Ctrl"):
+            self.assertIn(way, record)
+        self.assertIn("basış sayılmaz", record)
+
+    def test_notice_text_and_screen_reader(self):
+        notice = self.notice()
+        self.assertIn("“" + LINK_NOTICE + "”", notice)
+        self.assertIn('role="status"', notice)
+        self.assertIn(LINK_NOTICE, "".join(drawings(notice)))
+
+    def test_notice_closes_itself_and_keeps_the_focus(self):
+        notice = self.notice()
+        self.assertIn("kendiliğinden kapanır", notice)
+        self.assertIn("Uyarı odağı başka yere taşımaz.", notice)
+        self.assertIn("`--notice-hold`", notice)
+
+    def test_notice_size_and_phone_width(self):
+        notice = self.notice()
+        self.assertIn("`--fs-sm`", notice)
+        self.assertIn("Uyarı 320 CSS px genişlikte yatay taşmaz.", notice)
+        for drawing in drawings(notice):
+            for line in drawing.splitlines():
+                self.assertLessEqual(len(line), 36, line)
+
+    def test_notice_shows_only_when_the_record_fails(self):
+        notice = self.notice()
+        for code in ("`201`", "`403`", "`422`", "`5xx`"):
+            self.assertIn(code, notice)
 
 
 class FourStatesTest(unittest.TestCase):
@@ -209,8 +274,12 @@ class FourStatesTest(unittest.TestCase):
         for number, name in enumerate(NAMES, start=1):
             if name not in LINKS:
                 continue
-            drawn = "".join(drawings(button_section(text, number, name)))
-            self.assertGreaterEqual(drawn.count("Bu durum yoktur."), 3, name)
+            part = button_section(text, number, name)
+            drawn = "".join(drawings(part))
+            self.assertEqual(drawn.count("Bu durum yoktur."), 2, name)
+            # The only outcome of a link is the record notice.
+            self.assertIn(LINK_NOTICE, drawn.split("Sonuç geldi:")[1], name)
+            self.assertIn("yeni sekmede", part, name)
 
 
 class OutcomeTextTest(unittest.TestCase):

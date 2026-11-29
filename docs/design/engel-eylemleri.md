@@ -4,7 +4,9 @@ Bu belgeyi Team B UX Designer 29 Kasım 2026 Pazar günü yazdı.
 
 Team B Architect aynı gün sekiz arayüz sorusunu cevapladı. Belge o kararlara göre güncellendi. Kararlar AJA-2793 işinin karar belgesindedir.
 
-Belge AJA-2311 işinin çıktısıdır. Belge AJA-2145 tasarım belgesinin 4.2 ve 4.4 bölümünü ekrana çevirir.
+Belge AJA-2311 işinin çıktısıdır. Belge AJA-2145 tasarım belgesinin 4.2, 4.4 ve 4.6 bölümünü ekrana çevirir.
+
+Müşteri 29 Kasım 2026 Pazar günü yeni bir karar verdi. İki bağlantının basışı da denetim kaydına yazılır. Karar AJA-2997 işindedir. Belge bu karara göre 2.4, 2.5 ve 2.6 bölümünde güncellendi.
 
 Bu belgeyi Team B UX Developer okur. UX Developer düğmeleri bu belgeye göre kodlar.
 
@@ -166,10 +168,98 @@ Görünmeyen düğme ile pasif düğme ayrıdır. Görünmeyen düğme bu engeld
 - Bağlantının yazı boyutu `--fs-sm`, rengi `--link` olur.
 - Bağlantının zemini yoktur. Böylece bağlantı eylem düğmesinden ayrılır.
 - Bağlantının dokunma yüksekliği en az `--hit` olur.
-- Bağlantı aynı sekmede açılır.
-- Bağlantı uca istek atmaz. Bağlantıya basmak deftere yazılmaz.
+- Bağlantı yeni sekmede açılır. Böylece pano sayfası açık kalır.
+- Bağlantı `a` öğesidir. Öğede `target="_blank"` ve `rel="noopener noreferrer"` vardır.
+- Her basış kayıt isteği gönderir. Kayıt 2.5 bölümündedir.
+- Kayıt yazılamazsa bağlantının altında bir uyarı çıkar. Uyarı 2.6 bölümündedir.
 - Bağlantı hiçbir şeyi değiştirmez. Bu yüzden bağlantı yetki istemez.
 - Ekran okuyucu bağlantıyı kökün adıyla okur. Örneğin “AJA-1978, Paperclip'te aç” diye okur.
+- Ekran okuyucu bağlantının yeni sekmede açıldığını da söyler. Bunun için bağlantının adına “yeni sekmede açılır” sözü eklenir. Bu söz ekranda görünmez.
+
+### 2.5 Bağlantı basışının kaydı
+
+Bu bölüm AJA-2145 tasarım belgesinin 4.6 bölümünü ekrana çevirir. Kayıt yolunu Team SAFe System Architect AJA-2996 işinde kararlaştırdı.
+
+Her basış denetim kaydına yazılır. Kayıt yalnız basışı gösterir. Kayıt sayfanın açıldığını kanıtlamaz.
+
+Ekran şu sırayla çalışır:
+
+1. Ekran bağlantının adresini `GET /api/blockers/{blocker_id}` yanıtından alır.
+2. Kullanıcı bağlantıya basar.
+3. Ekran bu basış için yeni bir `client_request_id` üretir. Bu değer rastgele bir UUID olur.
+4. Ekran kayıt isteğini `POST /api/blockers/{blocker_id}/link-opens` ucuna gönderir.
+5. İstek `fetch` ile ve `keepalive: true` ile gider.
+6. Tarayıcı bağlantıyı yeni sekmede hemen açar.
+7. Kayıt başarısız olursa ekran uyarıyı gösterir. Uyarı 2.6 bölümündedir.
+
+İsteğin gövdesinde iki alan vardır:
+
+| Alan | Değer |
+| --- | --- |
+| `link_kind` | `paperclip` ya da `github` |
+| `client_request_id` | Ekranın bu basış için ürettiği UUID |
+
+- Ekran kayıt yanıtını beklemez. Kayıt yazılamasa da bağlantı açılır.
+- Kayıt isteği tarayıcının açılışını durdurmaz. Böylece açılır pencere engelleyicisi bağlantıyı kesmez.
+- Bağlantının bekleme durumu yoktur. Bağlantının yazısı ve görünümü basınca değişmez.
+- Her basış yeni bir `client_request_id` taşır. Bu yüzden ikinci basış da kayda yazılır.
+- Ekran hedef adresi istekte göndermez. Hedefi backend engelden kendisi bulur.
+
+Ekran üç basış yolunu da kaydeder:
+
+- fare ile tıklama ya da parmakla dokunma,
+- klavyede Enter tuşu,
+- orta tuş ya da Ctrl ile yeni sekmede açma.
+
+Sağ tıklayıp adresi kopyalamak basış sayılmaz. Bu durumda ekran kayıt isteği göndermez.
+
+### 2.6 Kayıt uyarısı
+
+Kayıt yazılamazsa ekran kısa bir uyarı gösterir. Uyarı şunu yazar: “Bu basış kayda yazılamadı.”
+
+320 CSS px genişlikte uyarı şöyle görünür:
+
+```text
+Paperclip'te aç
+Bu basış kayda yazılamadı.
+
+GitHub'da aç
+```
+
+Ekran uyarıyı yalnız şu durumlarda gösterir:
+
+| Backend yanıtı | Ne demek? | Ekran ne yapar? |
+| --- | --- | --- |
+| `201` | Kayıt yazıldı. | Uyarı göstermez. |
+| `403` | Kayıt isteği reddedildi. | Uyarıyı gösterir. |
+| `422` | Engelin bu türde bağlantısı yok. | Uyarıyı gösterir. |
+| `5xx` ya da yanıt yok | Veritabanı ya da ağ hatası. | Uyarıyı gösterir. |
+
+Her durumda bağlantı yeni sekmede açılmıştır. Uyarı yalnız kaydın durumunu söyler.
+
+Uyarının yeri ve görünümü:
+
+- Uyarı basılan bağlantının hemen altında durur. Aradaki boşluk `--sp-1` olur.
+- Uyarının yazı boyutu `--fs-sm`, rengi `--bad` olur. Bu boyut 14 CSS px altına inmez.
+- Uyarının zemini ve kenarlığı yoktur. Uyarının kenarına renkli vurgu çizgisi konmaz.
+- Uyarı bir cümledir. Uyarıyı renk değil cümle anlatır.
+- Uyarının yazısı kelimeler arasından alt satıra iner. Uyarı 320 CSS px genişlikte yatay taşmaz.
+- Uyarıda düğme ve simge yoktur.
+
+Uyarının kapanışı:
+
+- Uyarı birkaç saniye sonra kendiliğinden kapanır. Bu sürenin tokenı `--notice-hold` olur.
+- Uyarı kapanınca yerinde boşluk kalmaz.
+- Aynı bağlantıya yeniden basılırsa eski uyarı kapanır. Yeni kayıt da yazılamazsa uyarı yeniden çıkar.
+- Uyarı odağı başka yere taşımaz. Odak basılan bağlantıda kalır.
+- Uyarı sayfanın başka bir parçasını kaydırmaz.
+
+Ekran okuyucu:
+
+- Her bağlantının altında boş bir uyarı alanı hep durur. Alan `role="status"` taşır.
+- Ekran uyarı metnini bu alanın içine yazar. Böylece ekran okuyucu uyarıyı okur.
+- `role="status"` okumayı bölmez. Ekran okuyucu önceki sözü bitirince uyarıyı okur.
+- Uyarı kapanınca alan boşalır. Alan sayfadan silinmez.
 
 ## 3. Düğmenin dört durumu
 
@@ -511,11 +601,14 @@ Bu durum yoktur.
 Bu durum yoktur.
 
 Sonuç geldi:
-Bu durum yoktur.
+Bu basış kayda yazılamadı.
 ```
 
 - Bağlantı yetki istemez. Bu yüzden pasif durumu yoktur.
-- Bağlantı uca istek atmaz. Bu yüzden bekleme ve sonuç durumu yoktur.
+- Bağlantı yeni sekmede açılır. Her basış kayıt isteği gönderir.
+- Bekleme durumu yoktur. Bağlantı kayıt yanıtını beklemez.
+- Kayıt yazılamazsa uyarı çıkar. Uyarı 2.6 bölümündedir.
+- Kayıt yazıldıysa ekranda bir şey değişmez.
 - Kökün Paperclip işi yoksa bağlantı hiç görünmez.
 
 ### 4.9 GitHub'da aç
@@ -533,11 +626,14 @@ Bu durum yoktur.
 Bu durum yoktur.
 
 Sonuç geldi:
-Bu durum yoktur.
+Bu basış kayda yazılamadı.
 ```
 
 - Bağlantı yetki istemez. Bu yüzden pasif durumu yoktur.
-- Bağlantı uca istek atmaz. Bu yüzden bekleme ve sonuç durumu yoktur.
+- Bağlantı yeni sekmede açılır. Her basış kayıt isteği gönderir.
+- Bekleme durumu yoktur. Bağlantı kayıt yanıtını beklemez.
+- Kayıt yazılamazsa uyarı çıkar. Uyarı 2.6 bölümündedir.
+- Kayıt yazıldıysa ekranda bir şey değişmez.
 - Kökü GitHub'da olmayan engelde bağlantı hiç görünmez.
 
 ## 5. Dört sonucun ekran metni
@@ -661,7 +757,7 @@ Yeni bir istek açabilirsiniz.
 
 ### 5.6 “İstek gönderilemedi” bir sonuç değildir
 
-- İstek uca hiç ulaşmayabilir. Örneğin bağlantı kopmuştur.
+- İstek uca hiç ulaşmayabilir. Örneğin ağ bağlantısı kopmuştur.
 - Bu durumda istek açılmamıştır. Deftere de bir şey yazılmamıştır.
 - Ekran “İstek gönderilemedi. Yeniden deneyin.” yazar.
 - Bu yazı sonuç kutusu değildir. Yazı düğmenin altında, `--bad` renginde durur.
@@ -1201,7 +1297,7 @@ Bu tokenlar `frontend/index.html` dosyasında tanımlıdır. UX Developer bu tok
 | `--good-bg` | `done` kutusunun zemini. |
 | `--warn` | `denied` sonucunun yazısı. |
 | `--warn-bg` | `denied` kutusunun zemini. |
-| `--bad` | `failed` sonucunun yazısı. Hata yazıları. Hatalı alanın çizgisi. |
+| `--bad` | `failed` sonucunun yazısı. Hata yazıları. Hatalı alanın çizgisi. Kayıt uyarısı. |
 | `--bad-bg` | `failed` kutusunun zemini. |
 | `--sp-1` | Düğme ile durum yazısının arası. |
 | `--sp-2` | İki düğmenin arası. Sonuç kutusunun iç boşluğu. Kutu ile düğmenin arası. |
@@ -1230,8 +1326,9 @@ Bu tokenlar sayfada henüz yoktur. UX Developer bu tokenları sayfanın kök tok
 | `--action-max-w` | Düğmenin ve kutunun en büyük genişliği. | 360 CSS px |
 | `--actions-col-min` | Tabloda “Düğmeler” sütununun en küçük genişliği. | 280 CSS px |
 | `--picker-max-h` | Kod listesinin ve ajan listesinin en büyük yüksekliği. | Altı seçeneğin yüksekliği. |
+| `--notice-hold` | Kayıt uyarısının ekranda kalma süresi. | 6 saniye |
 
-Son üç değer başlangıç değeridir. UX Developer değerleri gerçek içerikle dener ve gerekirse değiştirir.
+Son dört değer başlangıç değeridir. UX Developer değerleri gerçek içerikle dener ve gerekirse değiştirir.
 
 ### 11.3 Token kuralları
 
@@ -1254,6 +1351,8 @@ Son üç değer başlangıç değeridir. UX Developer değerleri gerçek içerik
 - Bekleme sırasında dönen simge ve yanıp sönen yazı yoktur.
 - Kullanıcı az hareket isterse sayfa `--dur` değerini sıfırlar. Bu kural sayfada vardır.
 - Sonuç gelince düğmeler kayarak yer değiştirmez.
+- Kayıt uyarısı hemen görünür ve hemen kapanır. Uyarı solarak gelmez.
+- `--notice-hold` bir hareket süresi değildir. Kullanıcı az hareket isterse bu süre sıfırlanmaz.
 
 ## 13. Denenecek ekranlar
 
@@ -1287,6 +1386,8 @@ Her genişlikte şu on üç durum denenir:
 11. “Başka ajana ver” sonucunda iş PO ajanına gitmiş.
 12. Soru kutusunda sayaç görünüyor ve soru sınırdan uzun.
 13. Ajan seçme kutusunda liste boş.
+14. Bir bağlantının altında kayıt uyarısı görünüyor.
+15. Kayıt uyarısı kendiliğinden kapandı ve odak bağlantıda kaldı.
 
 Denemede şu içerikler de kullanılır:
 
@@ -1304,6 +1405,13 @@ Her durumda şu üç şey ölçülür:
 - Odaktaki öğenin çevresinde halka yoktur. Alt kenarda çizgi vardır.
 - Kutu Escape tuşuyla kapanır ve odak düğmeye döner.
 
+İki bağlantıda şu dört şey de denenir:
+
+- Bağlantı yeni sekmede açılır. Pano sayfası açık kalır.
+- Fare, Enter ve orta tuş ile basış kayıt isteği gönderir.
+- Sahte backend `403`, `422` ya da `5xx` döner. Bağlantı yine açılır ve uyarı çıkar.
+- Ekran okuyucu uyarıyı okur. Odak bağlantıda kalır.
+
 ## 14. Bu belgede verilen tasarım kararları
 
 Kaynak tasarım şu konuları açık bırakmıştı. Bu belge bu konularda karar verdi.
@@ -1313,7 +1421,7 @@ Kaynak tasarım şu konuları açık bırakmıştı. Bu belge bu konularda karar
 3. Üç kutu düğmenin altında açılır. Kutu ekranın üstüne binen pencere değildir.
 4. “Başka ajana ver” için bir ajan seçme kutusu çizildi. Kaynak tasarım bu kutuyu anlatmıyordu.
 5. Eylem düğmeleri onay sorusu sormaz.
-6. İki bağlantının pasif, bekleme ve sonuç durumu yoktur.
+6. İki bağlantının pasif ve bekleme durumu yoktur. Bağlantının tek sonucu kayıt uyarısıdır.
 7. Soru kartı açıkken “Müşteriye sor” düğmesi pasiftir. Nedeni düğmenin altında yazar.
 8. `denied` sonucunda beş ret kodunun her birinin kendi cümlesi vardır. Ekran tanımadığı kodda genel ret yazısını yazar.
 9. Sonuç kutusunda sonucun saati yazar.
@@ -1332,6 +1440,14 @@ Mimar kararlarından sonra şu altı karar eklendi:
 19. Ajan listesi boş gelirse “İşi verecek başka ajan yok.” yazar.
 20. Ajan listesi gelene kadar “Ajanlar yükleniyor.” yazar.
 
+Bağlantı kaydı kararından sonra şu beş karar eklendi:
+
+21. Kayıt uyarısı basılan bağlantının hemen altında durur.
+22. Kayıt uyarısında kapatma düğmesi yoktur. Uyarı kendiliğinden kapanır.
+23. Uyarının ekranda kalma süresi `--notice-hold` tokenıdır. Başlangıç değeri 6 saniyedir.
+24. Her bağlantının altında boş bir `role="status"` alanı hep durur.
+25. Ekran okuyucu bağlantının yeni sekmede açıldığını duyar.
+
 Team B PO bu kararları değiştirebilir.
 
 ## 15. Arayüz sözleşmesinin kaynağı
@@ -1339,6 +1455,7 @@ Team B PO bu kararları değiştirebilir.
 Arayüz sözleşmesi, ekran ile backend arasındaki anlaşmadır. Sözleşme uç adını ve alan adını yazar.
 
 - Bu belgedeki uç adları ve alan adları AJA-2793 işinin karar belgesinden gelir.
+- Bağlantı kaydının uç adı ve alan adları AJA-2145 tasarım belgesinin 4.6 bölümünden gelir.
 - Kararları Team B Architect 29 Kasım 2026 Pazar günü verdi.
 - Bu belgede cevabı bekleyen sözleşme sorusu kalmadı.
 - Karar belgesi ile bu belge çelişirse UX Developer işi durdurur. UX Developer çelişkiyi Team B PO'ya yazar.
@@ -1352,3 +1469,4 @@ Arayüz sözleşmesi, ekran ile backend arasındaki anlaşmadır. Sözleşme uç
 | Soru sayacı ve uzun soru | 6.5 ve 6.8 bölümü |
 | Sözlük ucu ve grup adları | 7.1 ve 7.5 bölümü |
 | Ajan listesi ucu | 8. bölüm |
+| Bağlantı basışının kaydı ve kayıt uyarısı | 2.5 ve 2.6 bölümü |
