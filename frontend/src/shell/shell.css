@@ -55,3 +55,9 @@ html.kbd a:focus-visible { background-image: none; text-decoration: underline; t
   html.kbd a:focus-visible { text-decoration: none; }
   .stack span, .track span, .dot, .st { forced-color-adjust: none; }
 }
+
+.offline { max-width: var(--sb-content-max); margin: var(--sb-space-3) auto 0; padding-inline: var(--sb-space-4); }
+.offline[hidden] { display: none; }
+.offline p { background: var(--sb-warn-bg); color: var(--sb-ink); font-size: var(--sb-fs-md); line-height: var(--sb-lh-body); padding: var(--sb-space-3) var(--sb-space-4); border-radius: var(--sb-radius-inner); }
+.offline strong { color: var(--sb-warn); font-weight: 650; }
+@media (forced-colors: active) { .offline p { border: 1px solid CanvasText; } }
