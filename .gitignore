@@ -14,3 +14,5 @@ sprint.json
 .env
 .env.*
 safeboard.local.toml
+frontend/test-results/
+frontend/playwright-report/
