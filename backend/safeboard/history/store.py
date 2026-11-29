@@ -88,6 +88,7 @@ def write_snapshot(conn, at, issues=(), agents=(), prs=(), paperclip_version=Non
             _insert(conn, "pr_snapshot", PR_COLUMNS, sid, p)
         conn.execute("COMMIT")
     except BaseException:
-        conn.execute("ROLLBACK")
+        if conn.in_transaction:  # SQLite may already have rolled back (disk full, I/O error)
+            conn.execute("ROLLBACK")
         raise
     return True, _existing(conn, day)

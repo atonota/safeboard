@@ -71,10 +71,11 @@ def demo():
 
     print("2) Değişmeyen tablolar:")
     first = conn.execute("SELECT id, day, taken_at FROM snapshot ORDER BY id LIMIT 1").fetchone()
-    ok &= _try(conn, "UPDATE snapshot SET day = '1999-01-01' WHERE id = 1", "UPDATE snapshot")
-    ok &= _try(conn, "DELETE FROM snapshot WHERE id = 1", "DELETE snapshot")
+    fid = int(first["id"])
+    ok &= _try(conn, f"UPDATE snapshot SET day = '1999-01-01' WHERE id = {fid}", "UPDATE snapshot")
+    ok &= _try(conn, f"DELETE FROM snapshot WHERE id = {fid}", "DELETE snapshot")
     ok &= _try(conn, "DELETE FROM issue_snapshot", "DELETE issue_snapshot")
-    ok &= _try(conn, "INSERT OR REPLACE INTO snapshot (id, day, taken_at) VALUES (1, '1999-01-01', 'x')",
+    ok &= _try(conn, f"INSERT OR REPLACE INTO snapshot (id, day, taken_at) VALUES ({fid}, '1999-01-01', 'x')",
                "INSERT OR REPLACE snapshot")
     still = conn.execute("SELECT id, day, taken_at FROM snapshot ORDER BY id LIMIT 1").fetchone()
     print(f"   ilk satır değişmedi: {tuple(first) == tuple(still)} {tuple(still)}")
@@ -95,17 +96,21 @@ def demo():
     ok &= n == 34
     conn.close()
 
-    print("2b) Tetikleyicisi silinmiş veritabanı:")
-    raw = sqlite3.connect(str(history.db_path()))
-    raw.execute("DROP TRIGGER snapshot_no_delete")
-    raw.commit()
-    raw.close()
-    try:
-        history.init()
-        print("   açıldı (hata)")
-        ok = False
-    except HistoryError as e:
-        print(f"   açılmadı: {e}")
+    print("2b) Tetikleyicisi bozulmuş veritabanı:")
+    for label, sql in (
+        ("silinmiş", "DROP TRIGGER snapshot_no_delete"),
+        ("içi boşaltılmış", "CREATE TRIGGER snapshot_no_delete BEFORE DELETE ON snapshot BEGIN SELECT 1; END"),
+    ):
+        raw = sqlite3.connect(str(history.db_path()))
+        raw.execute(sql)
+        raw.commit()
+        raw.close()
+        try:
+            history.init().close()
+            print(f"   {label}: açıldı (hata)")
+            ok = False
+        except HistoryError as e:
+            print(f"   {label}: açılmadı ({e})")
 
     print("SONUÇ: " + ("GEÇTİ" if ok else "KALDI"))
     return 0 if ok else 1

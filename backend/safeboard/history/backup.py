@@ -34,8 +34,10 @@ def backup(conn, data_dir, day, keep_days=KEEP_DAYS):
         os.replace(tmp, folder / name)  # a half-written file never carries the final name
         prune(folder, day, keep_days)
     except Exception as e:
-        if tmp.exists():
+        try:
             tmp.unlink()
+        except OSError:
+            pass
         return {"ok": False, "error": str(e)}
     return {"ok": True, "file": f"backups/{name}"}
 

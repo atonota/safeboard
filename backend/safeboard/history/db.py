@@ -46,9 +46,37 @@ def connect(path=None):
     return conn
 
 
+def _norm(sql):
+    return " ".join((sql or "").replace("IF NOT EXISTS ", "").split())
+
+
 def missing_triggers(conn):
-    have = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type = 'trigger'")}
-    return [n for t in IMMUTABLE_TABLES for n in trigger_names(t) if n not in have]
+    """Names of triggers that are absent or whose text differs from the schema.
+
+    The text is compared too: a trigger recreated under the same name with an
+    empty body must not pass.
+    """
+    have = {r[0]: _norm(r[1]) for r in conn.execute("SELECT name, sql FROM sqlite_master WHERE type = 'trigger'")}
+    want = expected_triggers()
+    return [n for t in IMMUTABLE_TABLES for n in trigger_names(t) if have.get(n) != want[n]]
+
+
+def expected_triggers():
+    out = {}
+    for stmt in triggers_sql().split("END;"):
+        stmt = stmt.strip()
+        if stmt:
+            name = stmt.split()[5]  # CREATE TRIGGER IF NOT EXISTS <name>
+            out[name] = _norm(stmt + " END")
+    return out
+
+
+def database_dir(conn):
+    """The folder of the file this connection really uses."""
+    for row in conn.execute("PRAGMA database_list"):
+        if row[1] == "main" and row[2]:
+            return Path(row[2]).resolve().parent
+    raise HistoryError("history database has no file")
 
 
 def verify(conn):
@@ -65,8 +93,18 @@ def init(path=None):
     trigger that was dropped later is not recreated: the check fails instead.
     """
     conn = connect(path)
-    fresh = conn.execute("SELECT count(*) FROM sqlite_master WHERE name = 'snapshot'").fetchone()[0] == 0
-    if fresh:
-        conn.executescript("BEGIN;" + TABLES + triggers_sql() + "COMMIT;")
-    verify(conn)
+    try:
+        fresh = conn.execute("SELECT count(*) FROM sqlite_master WHERE name = 'snapshot'").fetchone()[0] == 0
+        if fresh:
+            conn.executescript("BEGIN;" + TABLES + triggers_sql() + "COMMIT;")
+        have = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
+        absent = [t for t in IMMUTABLE_TABLES if t not in have]
+        if absent:
+            raise HistoryError("missing history tables: " + ", ".join(absent))
+        verify(conn)
+    except BaseException:
+        if conn.in_transaction:
+            conn.execute("ROLLBACK")
+        conn.close()
+        raise
     return conn
