@@ -34,12 +34,10 @@ def calculate_umbrella_runs(issues, runs, activity):
             continue
         issue_id = entry["entityId"]
         action = entry["action"]
+        details = entry.get("details") or {}
         if action == "issue.created":
             result_issues_by_run[run_id].add(parent_by_child.get(issue_id))
-        elif action in {"issue.document_created", "issue.document_updated"} or (
-            action == "issue.updated"
-            and "status" in ((entry.get("details") or {}).get("changes") or {})
-        ):
+        elif action in {"issue.document_created", "issue.document_updated"} or _status_changed(action, details):
             result_issues_by_run[run_id].add(issue_id)
 
     for run in runs:
@@ -78,3 +76,13 @@ def calculate_umbrella_runs(issues, runs, activity):
             summary["ratePercent"] = whole + int(2 * remainder >= total)
 
     return list(summaries.values())
+
+
+def _status_changed(action, details):
+    if action == "issue.updated":
+        return "status" in (details.get("changes") or {})
+    if action in {"issue.checked_out", "issue.released"}:
+        before = (details.get("_previous") or {}).get("status")
+        after = details.get("status")
+        return bool(before and after and before != after)
+    return False
