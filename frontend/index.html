@@ -182,13 +182,14 @@ html.kbd a:focus-visible { box-shadow: none; text-decoration: underline; text-de
 
 /* Umbrella run counts */
 :root { --run-issue-min: 16ch; --run-measure-min: 12ch; }
+#umbrella { grid-template-columns: minmax(0, 1fr); }
 .umbrella-items, .umbrella-details { display: grid; gap: var(--sp-3); }
 .umbrella-list { list-style: none; margin: 0; padding: 0; }
 .umbrella-list > li + li { border-block-start: 1px solid var(--grid); padding-block-start: var(--sp-3); }
 .umbrella-toggle { width: 100%; min-height: var(--hit); padding: var(--sp-2); display: flex; align-items: center; gap: var(--sp-2); text-align: start; border: 0; border-radius: var(--r-ctl); color: var(--ink); background: var(--surface-2); font: inherit; cursor: pointer; }
 .umbrella-toggle:hover, .umbrella-toggle[aria-expanded="true"] { background: var(--surface-3); }
 .umbrella-toggle .identifier { white-space: nowrap; font-weight: 650; }
-.umbrella-toggle .issue-title { overflow-wrap: break-word; }
+.umbrella-toggle .issue-title { min-width: 0; overflow-x: auto; }
 .umbrella-chevron { margin-inline-start: auto; flex: none; transition: transform var(--dur) var(--ease); }
 .umbrella-toggle[aria-expanded="true"] .umbrella-chevron { transform: rotate(180deg); }
 .umbrella-measures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2) var(--sp-3); margin: var(--sp-2) 0 0; }

@@ -103,8 +103,8 @@ test("contains scrolling and keeps details on wide screens", async ({ page }, in
   await expect(section.getByText("yüzde 18", { exact: true })).toBeVisible();
   for (const width of [360, 375, 390, 768, 1280]) {
     await page.setViewportSize({ width, height: 800 });
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     await expect(section.getByRole("table")).toHaveCount(width < 768 ? 0 : 1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     await expectReadable(section);
     if (width === 768) {
       const region = section.getByRole("region", { name: "Şemsiye işlerin koşu tablosu" });
