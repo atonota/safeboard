@@ -206,6 +206,19 @@ html.kbd a:focus-visible { box-shadow: none; text-decoration: underline; text-de
 @media (min-width: 768px) {
   .umbrella-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Issues stopped by a shared cause */
+:root { --stopped-measure-min: 14ch; --stopped-issue-min: 30ch; }
+#stopped { grid-template-columns: minmax(0, 1fr); }
+.stopped-list { display: grid; gap: var(--sp-3); }
+.stopped-code-box { display: grid; gap: var(--sp-1); min-width: 0; }
+.stopped-code { overflow-x: auto; white-space: nowrap; font-weight: 650; }
+.stopped-measures { grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--stopped-measure-min)), 1fr)); }
+.stopped-details { padding: var(--sp-3) var(--sp-2); }
+.stopped-details[hidden] { display: none; }
+.stopped-issues { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-3) var(--sp-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--stopped-issue-min)), 1fr)); }
+.stopped-issues li { display: grid; gap: var(--sp-1); min-width: 0; }
+.stopped-issues .identifier { white-space: nowrap; font-weight: 650; }
 </style>
 </head>
 <body>
@@ -219,6 +232,7 @@ html.kbd a:focus-visible { box-shadow: none; text-decoration: underline; text-de
       <a href="#engeller" data-sec="engeller">Engeller</a>
       <a href="#yuk" data-sec="yuk">İş yükü</a>
       <a href="#umbrella" data-sec="umbrella">Şemsiye işler</a>
+      <a href="#stopped" data-sec="stopped">Duran işler</a>
     </nav>
     <div class="ctl">
       <span class="live" id="live"><span class="dot" aria-hidden="true"></span><span id="ago">Yükleniyor</span></span>
@@ -311,6 +325,15 @@ html.kbd a:focus-visible { box-shadow: none; text-decoration: underline; text-de
     <footer class="sub">
       <p id="umbrella-period" hidden></p>
       <p>Gün sınırı UTC saatine göredir.</p>
+    </footer>
+  </section>
+  <section class="card" aria-labelledby="h-stopped" id="stopped">
+    <div class="card-head"><div><h2 id="h-stopped">Ortak nedenle duran işler</h2><p class="sub">Her kayıt, aynı hata koduyla duran işleri toplar. Kayda basınca işler görünür.</p></div></div>
+    <p class="sub" id="stopped-status" role="status">Pano duran işleri okuyor.</p>
+    <div id="stopped-results"></div>
+    <footer class="sub">
+      <p id="stopped-period" hidden></p>
+      <p>Aynı hata koduyla 10 dakika içinde duran işler tek kayıtta toplanır.</p>
     </footer>
   </section>
 </main>
@@ -614,7 +637,7 @@ function readSnap() { try { return JSON.parse(sessionStorage.getItem(SNAP) || lo
 function writeSnap(v) { const t = JSON.stringify(v); try { sessionStorage.setItem(SNAP, t); } catch {} try { localStorage.setItem("safeboard." + SNAP, t); } catch {} }
 async function load(manual = false) {
   $("refresh").disabled = true;
-  const umbrella = loadUmbrellaRuns();
+  const umbrella = Promise.all([loadUmbrellaRuns(), loadStoppedGroups()]);
   try {
     const [main, bd] = await Promise.all([
       fetch("/api/data", { cache: "no-store" }).then((r) => r.json()),
@@ -913,6 +936,99 @@ async function loadUmbrellaRuns() {
     renderUmbrellaRuns();
     status.hidden = false;
     status.textContent = "Pano koşu bilgilerini alamadı.";
+  }
+}
+
+// Issues stopped by a shared cause. The section only reads; it changes nothing.
+const stoppedOpen = new Set();
+let stoppedData = null;
+let stoppedRequest = 0;
+
+function stoppedTimeText(value) {
+  if (!value) return "Durma anı kayıtlı değil";
+  return `${umbrellaDateText(value).replace(/ (\S+)$/, " $1,")} ${umbrellaTime.format(new Date(value))} UTC`;
+}
+
+const stoppedKey = (record) => [record.errorCode ?? "", record.firstStoppedAt ?? "", record.issues[0].identifier].join("|");
+
+function stoppedRow(record, index) {
+  const key = stoppedKey(record);
+  const open = stoppedOpen.has(key);
+  const detailId = `stopped-detail-${index}`;
+  const measures = [
+    ["Duran iş sayısı", record.count], ["İlk durma", stoppedTimeText(record.firstStoppedAt)],
+    ["Son durma", stoppedTimeText(record.lastStoppedAt)],
+  ].map(([label, value]) => `<div><dt>${label}</dt><dd class="num">${esc(value)}</dd></div>`).join("");
+  const issues = record.issues.map((issue) => `<li><span class="identifier">${esc(issue.identifier)}</span>
+    <span>${esc(issue.title)}</span>
+    <span class="sub">Durma anı: <span class="num">${esc(stoppedTimeText(issue.stoppedAt))}</span></span></li>`).join("");
+  return `<li><button type="button" class="umbrella-toggle" data-stopped-key="${esc(key)}"
+      aria-controls="${detailId}" aria-expanded="${open}">
+      <span class="stopped-code-box"><span class="sub">Hata kodu</span>
+        <span class="stopped-code">${esc(record.errorCode || "Hata kodu yok")}</span></span>
+      <span class="umbrella-chevron" aria-hidden="true">⌄</span></button>
+    <dl class="umbrella-measures stopped-measures">${measures}</dl>
+    <div class="stopped-details" id="${detailId}" ${open ? "" : "hidden"}>
+      <ul class="stopped-issues" role="list">${issues}</ul></div></li>`;
+}
+
+function renderStoppedGroups() {
+  const container = $("stopped-results");
+  const period = $("stopped-period");
+  period.hidden = !stoppedData;
+  period.textContent = "";
+  if (stoppedData) {
+    const { firstRunAt, lastRunAt } = stoppedData;
+    period.textContent = firstRunAt && lastRunAt
+      ? `Okunan dönem ${stoppedTimeText(firstRunAt)} ile ${stoppedTimeText(lastRunAt)} arasıdır.`
+      : "Okunan dönemde koşu kaydı yok.";
+  }
+  if (!stoppedData?.items.length) {
+    container.replaceChildren();
+    return;
+  }
+  const focusedKey = container.contains(document.activeElement) ? document.activeElement.dataset.stoppedKey : null;
+  const rows = stoppedData.items.map(stoppedRow).join("");
+  container.innerHTML = `<ul class="umbrella-list stopped-list" role="list">${rows}</ul>`;
+  if (focusedKey) {
+    const button = [...container.querySelectorAll("[data-stopped-key]")].find((element) => element.dataset.stoppedKey === focusedKey);
+    (button ?? container.querySelector("[data-stopped-key]")).focus({ preventScroll: true });
+  }
+}
+
+$("stopped-results").addEventListener("click", (event) => {
+  const button = event.target.closest("[data-stopped-key]");
+  if (!button) return;
+  const key = button.dataset.stoppedKey;
+  const open = !stoppedOpen.has(key);
+  if (open) stoppedOpen.add(key);
+  else stoppedOpen.delete(key);
+  button.setAttribute("aria-expanded", String(open));
+  $(button.getAttribute("aria-controls")).hidden = !open;
+});
+
+const isStoppedRecord = (record) => Number.isInteger(record?.count) && Array.isArray(record.issues) && record.issues.length > 0
+  && record.issues.every((issue) => typeof issue?.identifier === "string" && typeof issue.title === "string");
+
+async function loadStoppedGroups() {
+  const request = ++stoppedRequest;
+  const status = $("stopped-status");
+  try {
+    const response = await fetch("/api/stopped-groups", { cache: "no-store" });
+    if (!response.ok) throw new Error("Stopped groups request failed");
+    const data = await response.json();
+    if (request !== stoppedRequest) return;
+    if (!Array.isArray(data.items) || !data.items.every(isStoppedRecord)) throw new Error("Invalid stopped groups response");
+    stoppedData = data;
+    renderStoppedGroups();
+    status.hidden = Boolean(data.items.length);
+    status.textContent = "Duran iş yok.";
+  } catch {
+    if (request !== stoppedRequest) return;
+    stoppedData = null;
+    renderStoppedGroups();
+    status.hidden = false;
+    status.textContent = "Pano duran işleri okuyamadı. Bu yüzden liste boş görünür.";
   }
 }
 
