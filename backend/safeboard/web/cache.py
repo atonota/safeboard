@@ -75,11 +75,3 @@ def drop(prefix):
     with _lock:
         for k in [k for k in _cache if k.startswith(prefix)]:
             del _cache[k]
-
-
-def drop_expired(prefix, ttl):
-    cutoff = time.monotonic() - ttl
-    with _lock:
-        for key in [key for key, entry in _cache.items()
-                    if key.startswith(prefix) and entry[0] <= cutoff]:
-            del _cache[key]

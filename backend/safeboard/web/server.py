@@ -15,10 +15,10 @@ from safeboard.flow.burndown import burndown as burndown_calc
 from safeboard.pi import sprint
 from safeboard.timeutil import ts
 from safeboard.umbrella_runs import ACTIVITY_ACTIONS, calculate_umbrella_runs
-from safeboard.web.cache import cached, drop, drop_expired
+from safeboard.web.cache import cached, drop
 
 LOCAL = dt.datetime.now().astimezone().tzinfo
-_ACTIVITY_TTL = 300
+_ACTIVITY_TTL = float("inf")
 _ACTIVITY_PREFIX = "umbrella-runs:activity:"
 
 
@@ -39,15 +39,14 @@ def burndown(team="Hepsi"):
     return burndown_calc(issues, agents, sprint.sprint_conf(), team, dt.datetime.now(LOCAL).date(), LOCAL)
 
 
-def _umbrella_activity(issue_id):
+def _umbrella_activity(issue_id, actions):
     return [
         event for event in pc.issue_activity(issue_id)
-        if event["entityType"] == "issue" and event["action"] in ACTIVITY_ACTIONS
+        if event["entityType"] == "issue" and event["action"] in actions
     ]
 
 
 def umbrella_runs():
-    drop_expired(_ACTIVITY_PREFIX, _ACTIVITY_TTL)
     issues, issues_complete = pc.read_all_issues()
     project = {issue["id"]: issue for issue in pc.project_issues(issues)}
     children = Counter(issue.get("parentId") for issue in issues)
@@ -62,13 +61,23 @@ def umbrella_runs():
     activity = []
     for issue in issues:
         issue_id = issue["id"]
-        run_ids = successful_runs.get(issue_id, set()) | successful_runs.get(issue.get("parentId"), set())
-        if run_ids:
+        own_runs = successful_runs.get(issue_id)
+        if own_runs:
+            # Only an umbrella's own successful runs can change its calculation history.
             events = cached(
                 f"{_ACTIVITY_PREFIX}{issue_id}", _ACTIVITY_TTL,
-                lambda: _umbrella_activity(issue_id), allow_stale=False, version=frozenset(run_ids),
+                lambda: _umbrella_activity(issue_id, ACTIVITY_ACTIONS),
+                allow_stale=False, version=frozenset(own_runs),
             )
-            activity.extend(events)
+        elif issue.get("parentId") in successful_runs:
+            # A child's creation event can count towards a parent's run and is immutable.
+            events = cached(
+                f"{_ACTIVITY_PREFIX}{issue_id}", _ACTIVITY_TTL,
+                lambda: _umbrella_activity(issue_id, {"issue.created"}), allow_stale=False,
+            )
+        else:
+            continue
+        activity.extend(events)
     relevant_issues = [
         issue for issue in issues if issue["id"] in project or issue.get("parentId") in project
     ]
