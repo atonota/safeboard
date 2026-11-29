@@ -1,0 +1,698 @@
+{
+  "fake": true,
+  "cases": [
+    {
+      "id": 1,
+      "title": "2. sürüm zarfla yazılmış satırlar",
+      "rows": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "calls": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "expected": "Sekiz satır 2. sürümle yazılır. Her zarf alanı en az bir satırda doludur."
+    },
+    {
+      "id": 2,
+      "title": "1. sürüm satırları zincirin başında",
+      "rows": [
+        1,
+        2
+      ],
+      "expected": "İki satır 13 anahtarlı özet metniyle doğrulanır. Bu satırların bağı yoktur."
+    },
+    {
+      "id": 3,
+      "title": "Bir koşunun üç olayı",
+      "rows": [
+        3,
+        4,
+        5
+      ],
+      "calls": [
+        1,
+        2,
+        3
+      ],
+      "expected": "Üç satır yazılır. Üç satırın source_ref değeri aynıdır. Üç satırın event_uid değeri farklıdır."
+    },
+    {
+      "id": 4,
+      "title": "Aynı event_uid iki kez gelir",
+      "rows": [
+        5
+      ],
+      "calls": [
+        3,
+        4
+      ],
+      "expected": "Tek satır yazılır. İkinci çağrı satır yazmaz ve ilk satırın id değerini döner."
+    },
+    {
+      "id": 5,
+      "title": "Bir olay işe, PR'a ve gereksinime bağlıdır",
+      "rows": [
+        5
+      ],
+      "calls": [
+        3
+      ],
+      "expected": "Satırın üç bağı vardır. Gereksinim bağı inferred olur. Öteki iki bağ explicit olur."
+    },
+    {
+      "id": 6,
+      "title": "Yanlış satır ve event.corrected satırı",
+      "rows": [
+        6,
+        7
+      ],
+      "calls": [
+        5,
+        6
+      ],
+      "expected": "6. satır değişmez. 7. satır doğru değerleri taşır. Düzeltilmiş görünüm corrected_view alanındadır."
+    },
+    {
+      "id": 7,
+      "title": "Sonradan bulunan bağ için event.linked satırı",
+      "rows": [
+        8
+      ],
+      "calls": [
+        7
+      ],
+      "expected": "Yeni bağ 8. satırla yazılır. 5. satırın özeti değişmez. Bütün bağlar links_view alanındadır."
+    },
+    {
+      "id": 8,
+      "title": "payload izin listesi dışındaki anahtar",
+      "rows": [
+        6
+      ],
+      "calls": [
+        5
+      ],
+      "expected": "logText ve command anahtarları yazılmaz. Satır kalan dört anahtarla yazılır."
+    },
+    {
+      "id": 9,
+      "title": "Pano kullanıcısı ve takma ad",
+      "rows": [
+        10
+      ],
+      "calls": [
+        9
+      ],
+      "expected": "actor_id değeri kisi-3 olur. Tailscale adı deftere yazılmaz."
+    },
+    {
+      "id": 10,
+      "title": "Bozulmuş zincirin iki kopyası",
+      "rows": [
+        5,
+        6
+      ],
+      "expected": "Doğrulama iki kopyada da değişen satırda başarısız olur. Sonuçlar tampered alanındadır."
+    }
+  ],
+  "calls": [
+    {
+      "call": 1,
+      "written": true,
+      "id": 3,
+      "event_uid": "paperclip:run:kosu-0020:queued",
+      "dropped_payload_keys": []
+    },
+    {
+      "call": 2,
+      "written": true,
+      "id": 4,
+      "event_uid": "paperclip:run:kosu-0020:started",
+      "dropped_payload_keys": []
+    },
+    {
+      "call": 3,
+      "written": true,
+      "id": 5,
+      "event_uid": "paperclip:run:kosu-0020:finished",
+      "dropped_payload_keys": []
+    },
+    {
+      "call": 4,
+      "written": false,
+      "reason": "duplicate_event_uid",
+      "existing_id": 5
+    },
+    {
+      "call": 5,
+      "written": true,
+      "id": 6,
+      "event_uid": "paperclip:run:kosu-0021:finished",
+      "dropped_payload_keys": [
+        "command",
+        "logText"
+      ]
+    },
+    {
+      "call": 6,
+      "written": true,
+      "id": 7,
+      "event_uid": "safeboard:audit_event:7:corrected",
+      "dropped_payload_keys": []
+    },
+    {
+      "call": 7,
+      "written": true,
+      "id": 8,
+      "event_uid": "safeboard:audit_event:8:linked",
+      "dropped_payload_keys": []
+    },
+    {
+      "call": 8,
+      "written": true,
+      "id": 9,
+      "event_uid": "probe:quota:hesap-07:full:2026-11-28T12:10:00.000Z",
+      "dropped_payload_keys": []
+    },
+    {
+      "call": 9,
+      "written": true,
+      "id": 10,
+      "event_uid": "safeboard:action_request:12:requested",
+      "dropped_payload_keys": []
+    }
+  ],
+  "ledger": [
+    {
+      "account_certainty": null,
+      "account_ref": null,
+      "action": "issue.status_changed",
+      "actor_id": "ajan-0007",
+      "actor_kind": "agent",
+      "actor_role": null,
+      "causation_id": null,
+      "corrects_event_uid": null,
+      "correlation_id": null,
+      "event_uid": null,
+      "id": 1,
+      "issue_id": "is-0042",
+      "model": null,
+      "observed_after": null,
+      "occurred_at": "2026-11-27T08:00:00.000Z",
+      "outcome": null,
+      "payload": {
+        "from": "todo",
+        "to": "in_progress"
+      },
+      "pr_ref": null,
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "recorded_at": "2026-11-27T08:00:05.000Z",
+      "requirement_id": null,
+      "run_id": null,
+      "schema_version": 1,
+      "source": "paperclip",
+      "source_code": null,
+      "source_ref": "etkinlik-0001",
+      "team": "team_b",
+      "time_basis": null,
+      "objects": [],
+      "row_hash": "0871334d18db5bb33511878c15ae81572f36bb6846aa8616fa3eb13b85a22dca",
+      "hash_text": "{\"action\":\"issue.status_changed\",\"actor_id\":\"ajan-0007\",\"actor_kind\":\"agent\",\"id\":1,\"issue_id\":\"is-0042\",\"occurred_at\":\"2026-11-27T08:00:00.000Z\",\"payload\":{\"from\":\"todo\",\"to\":\"in_progress\"},\"prev_hash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"recorded_at\":\"2026-11-27T08:00:05.000Z\",\"schema_version\":1,\"source\":\"paperclip\",\"source_ref\":\"etkinlik-0001\",\"team\":\"team_b\"}"
+    },
+    {
+      "account_certainty": null,
+      "account_ref": null,
+      "action": "issue.status_changed",
+      "actor_id": "ajan-0007",
+      "actor_kind": "agent",
+      "actor_role": null,
+      "causation_id": null,
+      "corrects_event_uid": null,
+      "correlation_id": null,
+      "event_uid": null,
+      "id": 2,
+      "issue_id": "is-0042",
+      "model": null,
+      "observed_after": null,
+      "occurred_at": "2026-11-27T08:40:00.000Z",
+      "outcome": null,
+      "payload": {
+        "from": "in_progress",
+        "to": "in_review"
+      },
+      "pr_ref": null,
+      "prev_hash": "0871334d18db5bb33511878c15ae81572f36bb6846aa8616fa3eb13b85a22dca",
+      "recorded_at": "2026-11-27T08:40:05.000Z",
+      "requirement_id": null,
+      "run_id": null,
+      "schema_version": 1,
+      "source": "paperclip",
+      "source_code": null,
+      "source_ref": "etkinlik-0002",
+      "team": "team_b",
+      "time_basis": null,
+      "objects": [],
+      "row_hash": "723eb69cb1fc711ac33f6a94a1f19f0cf6672b2d8ccad9cf303a0b9b93034e5a",
+      "hash_text": "{\"action\":\"issue.status_changed\",\"actor_id\":\"ajan-0007\",\"actor_kind\":\"agent\",\"id\":2,\"issue_id\":\"is-0042\",\"occurred_at\":\"2026-11-27T08:40:00.000Z\",\"payload\":{\"from\":\"in_progress\",\"to\":\"in_review\"},\"prev_hash\":\"0871334d18db5bb33511878c15ae81572f36bb6846aa8616fa3eb13b85a22dca\",\"recorded_at\":\"2026-11-27T08:40:05.000Z\",\"schema_version\":1,\"source\":\"paperclip\",\"source_ref\":\"etkinlik-0002\",\"team\":\"team_b\"}"
+    },
+    {
+      "account_certainty": "pool_order",
+      "account_ref": "hesap-03",
+      "action": "run.queued",
+      "actor_id": "ajan-0007",
+      "actor_kind": "agent",
+      "actor_role": "developer",
+      "causation_id": null,
+      "corrects_event_uid": null,
+      "correlation_id": "is-0001",
+      "event_uid": "paperclip:run:kosu-0020:queued",
+      "issue_id": "is-0042",
+      "model": "ornek-model-1",
+      "observed_after": null,
+      "occurred_at": "2026-11-28T09:00:00.000Z",
+      "outcome": null,
+      "payload": {},
+      "pr_ref": null,
+      "requirement_id": null,
+      "run_id": "kosu-0020",
+      "source": "paperclip",
+      "source_code": null,
+      "source_ref": "kosu-0020",
+      "team": "team_b",
+      "time_basis": "source",
+      "id": 3,
+      "schema_version": 2,
+      "recorded_at": "2026-11-28T09:01:10.000Z",
+      "objects": [],
+      "prev_hash": "723eb69cb1fc711ac33f6a94a1f19f0cf6672b2d8ccad9cf303a0b9b93034e5a",
+      "row_hash": "f303173e4319cd78a28f9893332f42ea202ac5df2ef08082a45fd209f4d5eabe",
+      "hash_text": "{\"account_certainty\":\"pool_order\",\"account_ref\":\"hesap-03\",\"action\":\"run.queued\",\"actor_id\":\"ajan-0007\",\"actor_kind\":\"agent\",\"actor_role\":\"developer\",\"causation_id\":null,\"corrects_event_uid\":null,\"correlation_id\":\"is-0001\",\"event_uid\":\"paperclip:run:kosu-0020:queued\",\"id\":3,\"issue_id\":\"is-0042\",\"model\":\"ornek-model-1\",\"objects\":[],\"observed_after\":null,\"occurred_at\":\"2026-11-28T09:00:00.000Z\",\"outcome\":null,\"payload\":{},\"pr_ref\":null,\"prev_hash\":\"723eb69cb1fc711ac33f6a94a1f19f0cf6672b2d8ccad9cf303a0b9b93034e5a\",\"recorded_at\":\"2026-11-28T09:01:10.000Z\",\"requirement_id\":null,\"run_id\":\"kosu-0020\",\"schema_version\":2,\"source\":\"paperclip\",\"source_code\":null,\"source_ref\":\"kosu-0020\",\"team\":\"team_b\",\"time_basis\":\"source\"}"
+    },
+    {
+      "account_certainty": "pool_order",
+      "account_ref": "hesap-03",
+      "action": "run.started",
+      "actor_id": "ajan-0007",
+      "actor_kind": "agent",
+      "actor_role": "developer",
+      "causation_id": null,
+      "corrects_event_uid": null,
+      "correlation_id": "is-0001",
+      "event_uid": "paperclip:run:kosu-0020:started",
+      "issue_id": "is-0042",
+      "model": "ornek-model-1",
+      "observed_after": null,
+      "occurred_at": "2026-11-28T09:00:30.000Z",
+      "outcome": null,
+      "payload": {},
+      "pr_ref": null,
+      "requirement_id": null,
+      "run_id": "kosu-0020",
+      "source": "paperclip",
+      "source_code": null,
+      "source_ref": "kosu-0020",
+      "team": "team_b",
+      "time_basis": "source",
+      "id": 4,
+      "schema_version": 2,
+      "recorded_at": "2026-11-28T09:01:10.000Z",
+      "objects": [],
+      "prev_hash": "f303173e4319cd78a28f9893332f42ea202ac5df2ef08082a45fd209f4d5eabe",
+      "row_hash": "76278117c66c0b5d9367b2ddfe42f0816f6fc3b3e5de0a1c714bf4b6c1a68c88",
+      "hash_text": "{\"account_certainty\":\"pool_order\",\"account_ref\":\"hesap-03\",\"action\":\"run.started\",\"actor_id\":\"ajan-0007\",\"actor_kind\":\"agent\",\"actor_role\":\"developer\",\"causation_id\":null,\"corrects_event_uid\":null,\"correlation_id\":\"is-0001\",\"event_uid\":\"paperclip:run:kosu-0020:started\",\"id\":4,\"issue_id\":\"is-0042\",\"model\":\"ornek-model-1\",\"objects\":[],\"observed_after\":null,\"occurred_at\":\"2026-11-28T09:00:30.000Z\",\"outcome\":null,\"payload\":{},\"pr_ref\":null,\"prev_hash\":\"f303173e4319cd78a28f9893332f42ea202ac5df2ef08082a45fd209f4d5eabe\",\"recorded_at\":\"2026-11-28T09:01:10.000Z\",\"requirement_id\":null,\"run_id\":\"kosu-0020\",\"schema_version\":2,\"source\":\"paperclip\",\"source_code\":null,\"source_ref\":\"kosu-0020\",\"team\":\"team_b\",\"time_basis\":\"source\"}"
+    },
+    {
+      "account_certainty": "pool_order",
+      "account_ref": "hesap-03",
+      "action": "run.finished",
+      "actor_id": "ajan-0007",
+      "actor_kind": "agent",
+      "actor_role": "developer",
+      "causation_id": null,
+      "corrects_event_uid": null,
+      "correlation_id": "is-0001",
+      "event_uid": "paperclip:run:kosu-0020:finished",
+      "issue_id": "is-0042",
+      "model": "ornek-model-1",
+      "observed_after": null,
+      "occurred_at": "2026-11-28T09:14:02.000Z",
+      "outcome": "succeeded",
+      "payload": {
+        "status": "succeeded",
+        "errorCode": null,
+        "exitCode": 0,
+        "retryOfRunId": null
+      },
+      "pr_ref": "ornek/depo#42",
+      "requirement_id": "G-7",
+      "run_id": "kosu-0020",
+      "source": "paperclip",
+      "source_code": null,
+      "source_ref": "kosu-0020",
+      "team": "team_b",
+      "time_basis": "source",
+      "id": 5,
+      "schema_version": 2,
+      "recorded_at": "2026-11-28T09:15:40.000Z",
+      "objects": [
+        {
+          "object_kind": "issue",
+          "object_id": "is-0042",
+          "link_basis": "explicit",
+          "recorded_at": "2026-11-28T09:15:40.000Z"
+        },
+        {
+          "object_kind": "pr",
+          "object_id": "ornek/depo#42",
+          "link_basis": "explicit",
+          "recorded_at": "2026-11-28T09:15:40.000Z"
+        },
+        {
+          "object_kind": "requirement",
+          "object_id": "G-7",
+          "link_basis": "inferred",
+          "recorded_at": "2026-11-28T09:15:40.000Z"
+        }
+      ],
+      "prev_hash": "76278117c66c0b5d9367b2ddfe42f0816f6fc3b3e5de0a1c714bf4b6c1a68c88",
+      "row_hash": "6751a316a211d2d4fb3eaf002ed7e69ae28956af0aecd60450f46d9b0a79ae8d",
+      "hash_text": "{\"account_certainty\":\"pool_order\",\"account_ref\":\"hesap-03\",\"action\":\"run.finished\",\"actor_id\":\"ajan-0007\",\"actor_kind\":\"agent\",\"actor_role\":\"developer\",\"causation_id\":null,\"corrects_event_uid\":null,\"correlation_id\":\"is-0001\",\"event_uid\":\"paperclip:run:kosu-0020:finished\",\"id\":5,\"issue_id\":\"is-0042\",\"model\":\"ornek-model-1\",\"objects\":[{\"link_basis\":\"explicit\",\"object_id\":\"is-0042\",\"object_kind\":\"issue\",\"recorded_at\":\"2026-11-28T09:15:40.000Z\"},{\"link_basis\":\"explicit\",\"object_id\":\"ornek/depo#42\",\"object_kind\":\"pr\",\"recorded_at\":\"2026-11-28T09:15:40.000Z\"},{\"link_basis\":\"inferred\",\"object_id\":\"G-7\",\"object_kind\":\"requirement\",\"recorded_at\":\"2026-11-28T09:15:40.000Z\"}],\"observed_after\":null,\"occurred_at\":\"2026-11-28T09:14:02.000Z\",\"outcome\":\"succeeded\",\"payload\":{\"errorCode\":null,\"exitCode\":0,\"retryOfRunId\":null,\"status\":\"succeeded\"},\"pr_ref\":\"ornek/depo#42\",\"prev_hash\":\"76278117c66c0b5d9367b2ddfe42f0816f6fc3b3e5de0a1c714bf4b6c1a68c88\",\"recorded_at\":\"2026-11-28T09:15:40.000Z\",\"requirement_id\":\"G-7\",\"run_id\":\"kosu-0020\",\"schema_version\":2,\"source\":\"paperclip\",\"source_code\":null,\"source_ref\":\"kosu-0020\",\"team\":\"team_b\",\"time_basis\":\"source\"}"
+    },
+    {
+      "account_certainty": "pool_order",
+      "account_ref": "hesap-03",
+      "action": "run.finished",
+      "actor_id": "ajan-0007",
+      "actor_kind": "agent",
+      "actor_role": "developer",
+      "causation_id": "paperclip:run:kosu-0020:finished",
+      "corrects_event_uid": null,
+      "correlation_id": "is-0001",
+      "event_uid": "paperclip:run:kosu-0021:finished",
+      "issue_id": "is-0042",
+      "model": "ornek-model-1",
+      "observed_after": null,
+      "occurred_at": "2026-11-28T10:04:12.000Z",
+      "outcome": "failed",
+      "payload": {
+        "status": "failed",
+        "errorCode": "adapter_failed",
+        "exitCode": 1,
+        "retryOfRunId": null
+      },
+      "pr_ref": null,
+      "requirement_id": null,
+      "run_id": "kosu-0021",
+      "source": "paperclip",
+      "source_code": "adapter_failed",
+      "source_ref": "kosu-0021",
+      "team": "team_b",
+      "time_basis": "source",
+      "id": 6,
+      "schema_version": 2,
+      "recorded_at": "2026-11-28T10:05:40.000Z",
+      "objects": [
+        {
+          "object_kind": "issue",
+          "object_id": "is-0042",
+          "link_basis": "explicit",
+          "recorded_at": "2026-11-28T10:05:40.000Z"
+        }
+      ],
+      "prev_hash": "6751a316a211d2d4fb3eaf002ed7e69ae28956af0aecd60450f46d9b0a79ae8d",
+      "row_hash": "4f10608ac86148422c74708000cb452800a835c73651328592fae8160b42732c",
+      "hash_text": "{\"account_certainty\":\"pool_order\",\"account_ref\":\"hesap-03\",\"action\":\"run.finished\",\"actor_id\":\"ajan-0007\",\"actor_kind\":\"agent\",\"actor_role\":\"developer\",\"causation_id\":\"paperclip:run:kosu-0020:finished\",\"corrects_event_uid\":null,\"correlation_id\":\"is-0001\",\"event_uid\":\"paperclip:run:kosu-0021:finished\",\"id\":6,\"issue_id\":\"is-0042\",\"model\":\"ornek-model-1\",\"objects\":[{\"link_basis\":\"explicit\",\"object_id\":\"is-0042\",\"object_kind\":\"issue\",\"recorded_at\":\"2026-11-28T10:05:40.000Z\"}],\"observed_after\":null,\"occurred_at\":\"2026-11-28T10:04:12.000Z\",\"outcome\":\"failed\",\"payload\":{\"errorCode\":\"adapter_failed\",\"exitCode\":1,\"retryOfRunId\":null,\"status\":\"failed\"},\"pr_ref\":null,\"prev_hash\":\"6751a316a211d2d4fb3eaf002ed7e69ae28956af0aecd60450f46d9b0a79ae8d\",\"recorded_at\":\"2026-11-28T10:05:40.000Z\",\"requirement_id\":null,\"run_id\":\"kosu-0021\",\"schema_version\":2,\"source\":\"paperclip\",\"source_code\":\"adapter_failed\",\"source_ref\":\"kosu-0021\",\"team\":\"team_b\",\"time_basis\":\"source\"}"
+    },
+    {
+      "account_certainty": null,
+      "account_ref": null,
+      "action": "event.corrected",
+      "actor_id": "safeboard",
+      "actor_kind": "system",
+      "actor_role": null,
+      "causation_id": null,
+      "corrects_event_uid": "paperclip:run:kosu-0021:finished",
+      "correlation_id": "is-0001",
+      "event_uid": "safeboard:audit_event:7:corrected",
+      "issue_id": null,
+      "model": null,
+      "observed_after": null,
+      "occurred_at": "2026-11-28T11:00:00.000Z",
+      "outcome": null,
+      "payload": {
+        "fields": {
+          "outcome": "cancelled",
+          "payload": {
+            "errorCode": "user_cancelled",
+            "status": "cancelled"
+          },
+          "source_code": "user_cancelled"
+        }
+      },
+      "pr_ref": null,
+      "requirement_id": null,
+      "run_id": null,
+      "source": "safeboard",
+      "source_code": null,
+      "source_ref": null,
+      "team": null,
+      "time_basis": "source",
+      "id": 7,
+      "schema_version": 2,
+      "recorded_at": "2026-11-28T11:00:00.000Z",
+      "objects": [],
+      "prev_hash": "4f10608ac86148422c74708000cb452800a835c73651328592fae8160b42732c",
+      "row_hash": "118c918d9d96691cecfa13e2f64693db1bc464a619909a099107be0367a340bf",
+      "hash_text": "{\"account_certainty\":null,\"account_ref\":null,\"action\":\"event.corrected\",\"actor_id\":\"safeboard\",\"actor_kind\":\"system\",\"actor_role\":null,\"causation_id\":null,\"corrects_event_uid\":\"paperclip:run:kosu-0021:finished\",\"correlation_id\":\"is-0001\",\"event_uid\":\"safeboard:audit_event:7:corrected\",\"id\":7,\"issue_id\":null,\"model\":null,\"objects\":[],\"observed_after\":null,\"occurred_at\":\"2026-11-28T11:00:00.000Z\",\"outcome\":null,\"payload\":{\"fields\":{\"outcome\":\"cancelled\",\"payload\":{\"errorCode\":\"user_cancelled\",\"status\":\"cancelled\"},\"source_code\":\"user_cancelled\"}},\"pr_ref\":null,\"prev_hash\":\"4f10608ac86148422c74708000cb452800a835c73651328592fae8160b42732c\",\"recorded_at\":\"2026-11-28T11:00:00.000Z\",\"requirement_id\":null,\"run_id\":null,\"schema_version\":2,\"source\":\"safeboard\",\"source_code\":null,\"source_ref\":null,\"team\":null,\"time_basis\":\"source\"}"
+    },
+    {
+      "account_certainty": null,
+      "account_ref": null,
+      "action": "event.linked",
+      "actor_id": "safeboard",
+      "actor_kind": "system",
+      "actor_role": null,
+      "causation_id": null,
+      "corrects_event_uid": null,
+      "correlation_id": "is-0001",
+      "event_uid": "safeboard:audit_event:8:linked",
+      "issue_id": null,
+      "model": null,
+      "observed_after": null,
+      "occurred_at": "2026-11-28T11:30:00.000Z",
+      "outcome": null,
+      "payload": {
+        "target_event_uid": "paperclip:run:kosu-0020:finished"
+      },
+      "pr_ref": null,
+      "requirement_id": null,
+      "run_id": null,
+      "source": "safeboard",
+      "source_code": null,
+      "source_ref": null,
+      "team": null,
+      "time_basis": "source",
+      "id": 8,
+      "schema_version": 2,
+      "recorded_at": "2026-11-28T11:30:00.000Z",
+      "objects": [
+        {
+          "object_kind": "issue",
+          "object_id": "is-0050",
+          "link_basis": "inferred",
+          "recorded_at": "2026-11-28T11:30:00.000Z"
+        }
+      ],
+      "prev_hash": "118c918d9d96691cecfa13e2f64693db1bc464a619909a099107be0367a340bf",
+      "row_hash": "2b7ccbe08b0c810134f908ad049e646b5ac63a758aa84a92cc4ba5f8d561ce3b",
+      "hash_text": "{\"account_certainty\":null,\"account_ref\":null,\"action\":\"event.linked\",\"actor_id\":\"safeboard\",\"actor_kind\":\"system\",\"actor_role\":null,\"causation_id\":null,\"corrects_event_uid\":null,\"correlation_id\":\"is-0001\",\"event_uid\":\"safeboard:audit_event:8:linked\",\"id\":8,\"issue_id\":null,\"model\":null,\"objects\":[{\"link_basis\":\"inferred\",\"object_id\":\"is-0050\",\"object_kind\":\"issue\",\"recorded_at\":\"2026-11-28T11:30:00.000Z\"}],\"observed_after\":null,\"occurred_at\":\"2026-11-28T11:30:00.000Z\",\"outcome\":null,\"payload\":{\"target_event_uid\":\"paperclip:run:kosu-0020:finished\"},\"pr_ref\":null,\"prev_hash\":\"118c918d9d96691cecfa13e2f64693db1bc464a619909a099107be0367a340bf\",\"recorded_at\":\"2026-11-28T11:30:00.000Z\",\"requirement_id\":null,\"run_id\":null,\"schema_version\":2,\"source\":\"safeboard\",\"source_code\":null,\"source_ref\":null,\"team\":null,\"time_basis\":\"source\"}"
+    },
+    {
+      "account_certainty": "exact",
+      "account_ref": "hesap-07",
+      "action": "quota.account_full",
+      "actor_id": "toplayici",
+      "actor_kind": "system",
+      "actor_role": null,
+      "causation_id": null,
+      "corrects_event_uid": null,
+      "correlation_id": null,
+      "event_uid": "probe:quota:hesap-07:full:2026-11-28T12:10:00.000Z",
+      "issue_id": null,
+      "model": null,
+      "observed_after": "2026-11-28T12:05:00.000Z",
+      "occurred_at": "2026-11-28T12:10:00.000Z",
+      "outcome": null,
+      "payload": {},
+      "pr_ref": null,
+      "requirement_id": null,
+      "run_id": null,
+      "source": "probe",
+      "source_code": null,
+      "source_ref": "hesap-07",
+      "team": null,
+      "time_basis": "observed",
+      "id": 9,
+      "schema_version": 2,
+      "recorded_at": "2026-11-28T12:10:05.000Z",
+      "objects": [
+        {
+          "object_kind": "account",
+          "object_id": "hesap-07",
+          "link_basis": "explicit",
+          "recorded_at": "2026-11-28T12:10:05.000Z"
+        }
+      ],
+      "prev_hash": "2b7ccbe08b0c810134f908ad049e646b5ac63a758aa84a92cc4ba5f8d561ce3b",
+      "row_hash": "3cad53abb73c3d6184157184dde1b1fd899a53349d5ff53ccacbfc34d4eeadec",
+      "hash_text": "{\"account_certainty\":\"exact\",\"account_ref\":\"hesap-07\",\"action\":\"quota.account_full\",\"actor_id\":\"toplayici\",\"actor_kind\":\"system\",\"actor_role\":null,\"causation_id\":null,\"corrects_event_uid\":null,\"correlation_id\":null,\"event_uid\":\"probe:quota:hesap-07:full:2026-11-28T12:10:00.000Z\",\"id\":9,\"issue_id\":null,\"model\":null,\"objects\":[{\"link_basis\":\"explicit\",\"object_id\":\"hesap-07\",\"object_kind\":\"account\",\"recorded_at\":\"2026-11-28T12:10:05.000Z\"}],\"observed_after\":\"2026-11-28T12:05:00.000Z\",\"occurred_at\":\"2026-11-28T12:10:00.000Z\",\"outcome\":null,\"payload\":{},\"pr_ref\":null,\"prev_hash\":\"2b7ccbe08b0c810134f908ad049e646b5ac63a758aa84a92cc4ba5f8d561ce3b\",\"recorded_at\":\"2026-11-28T12:10:05.000Z\",\"requirement_id\":null,\"run_id\":null,\"schema_version\":2,\"source\":\"probe\",\"source_code\":null,\"source_ref\":\"hesap-07\",\"team\":null,\"time_basis\":\"observed\"}"
+    },
+    {
+      "account_certainty": null,
+      "account_ref": null,
+      "action": "action.requested",
+      "actor_id": "kisi-3",
+      "actor_kind": "board_user",
+      "actor_role": null,
+      "causation_id": null,
+      "corrects_event_uid": null,
+      "correlation_id": "is-0001",
+      "event_uid": "safeboard:action_request:12:requested",
+      "issue_id": "is-0042",
+      "model": null,
+      "observed_after": null,
+      "occurred_at": "2026-11-28T12:30:00.000Z",
+      "outcome": null,
+      "payload": {
+        "action_type": "wake_agent"
+      },
+      "pr_ref": null,
+      "requirement_id": null,
+      "run_id": null,
+      "source": "safeboard",
+      "source_code": null,
+      "source_ref": "12",
+      "team": null,
+      "time_basis": "source",
+      "id": 10,
+      "schema_version": 2,
+      "recorded_at": "2026-11-28T12:30:00.000Z",
+      "objects": [
+        {
+          "object_kind": "issue",
+          "object_id": "is-0042",
+          "link_basis": "explicit",
+          "recorded_at": "2026-11-28T12:30:00.000Z"
+        }
+      ],
+      "prev_hash": "3cad53abb73c3d6184157184dde1b1fd899a53349d5ff53ccacbfc34d4eeadec",
+      "row_hash": "d7907d494ac554ce0ec4deeae136e13a3315e4b741eaf57e87bb8c57ede909aa",
+      "hash_text": "{\"account_certainty\":null,\"account_ref\":null,\"action\":\"action.requested\",\"actor_id\":\"kisi-3\",\"actor_kind\":\"board_user\",\"actor_role\":null,\"causation_id\":null,\"corrects_event_uid\":null,\"correlation_id\":\"is-0001\",\"event_uid\":\"safeboard:action_request:12:requested\",\"id\":10,\"issue_id\":\"is-0042\",\"model\":null,\"objects\":[{\"link_basis\":\"explicit\",\"object_id\":\"is-0042\",\"object_kind\":\"issue\",\"recorded_at\":\"2026-11-28T12:30:00.000Z\"}],\"observed_after\":null,\"occurred_at\":\"2026-11-28T12:30:00.000Z\",\"outcome\":null,\"payload\":{\"action_type\":\"wake_agent\"},\"pr_ref\":null,\"prev_hash\":\"3cad53abb73c3d6184157184dde1b1fd899a53349d5ff53ccacbfc34d4eeadec\",\"recorded_at\":\"2026-11-28T12:30:00.000Z\",\"requirement_id\":null,\"run_id\":null,\"schema_version\":2,\"source\":\"safeboard\",\"source_code\":null,\"source_ref\":\"12\",\"team\":null,\"time_basis\":\"source\"}"
+    }
+  ],
+  "hash_examples": [
+    1,
+    5
+  ],
+  "note_examples": [
+    {
+      "name": "karar notu 4. karar örneği",
+      "hash_text": "{\"action\":\"issue.status_changed\",\"actor_id\":\"ajan-0007\",\"actor_kind\":\"agent\",\"id\":1,\"issue_id\":\"is-0042\",\"occurred_at\":\"2026-11-27T08:00:00.000Z\",\"payload\":{\"from\":\"todo\",\"to\":\"in_progress\"},\"prev_hash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"recorded_at\":\"2026-11-27T08:00:05.000Z\",\"schema_version\":1,\"source\":\"paperclip\",\"source_ref\":\"etkinlik-0001\",\"team\":\"team_b\"}",
+      "sha256": "0871334d18db5bb33511878c15ae81572f36bb6846aa8616fa3eb13b85a22dca"
+    },
+    {
+      "name": "karar notu tam örnek",
+      "hash_text": "{\"account_certainty\":\"pool_order\",\"account_ref\":\"claude-03\",\"action\":\"run.finished\",\"actor_id\":\"ajan-0007\",\"actor_kind\":\"agent\",\"actor_role\":\"developer\",\"causation_id\":null,\"corrects_event_uid\":null,\"correlation_id\":\"is-0001\",\"event_uid\":\"paperclip:run:kosu-0009:finished\",\"id\":2,\"issue_id\":\"is-0042\",\"model\":\"claude-opus-5-5\",\"objects\":[{\"link_basis\":\"explicit\",\"object_id\":\"ajan-0011\",\"object_kind\":\"agent\",\"recorded_at\":\"2026-11-28T09:15:40.000Z\"},{\"link_basis\":\"inferred\",\"object_id\":\"is-0050\",\"object_kind\":\"issue\",\"recorded_at\":\"2026-11-28T09:15:40.000Z\"}],\"observed_after\":null,\"occurred_at\":\"2026-11-28T09:14:02.000Z\",\"outcome\":\"failed\",\"payload\":{\"errorCode\":\"adapter_failed\",\"exitCode\":1,\"retryOfRunId\":null,\"status\":\"failed\"},\"pr_ref\":\"ornek/depo#42\",\"prev_hash\":\"0871334d18db5bb33511878c15ae81572f36bb6846aa8616fa3eb13b85a22dca\",\"recorded_at\":\"2026-11-28T09:15:40.000Z\",\"requirement_id\":null,\"run_id\":\"kosu-0009\",\"schema_version\":2,\"source\":\"paperclip\",\"source_code\":\"adapter_failed\",\"source_ref\":\"kosu-0009\",\"team\":\"team_b\",\"time_basis\":\"source\"}",
+      "sha256": "8373532f33ed00e854a2ea6329c81bbe73da1aa2953689b7e4be484859a1a35e"
+    }
+  ],
+  "corrected_view": {
+    "event_uid": "paperclip:run:kosu-0021:finished",
+    "corrected_by": [
+      "safeboard:audit_event:7:corrected"
+    ],
+    "fields": {
+      "outcome": "cancelled",
+      "payload": {
+        "errorCode": "user_cancelled",
+        "status": "cancelled"
+      },
+      "source_code": "user_cancelled"
+    }
+  },
+  "links_view": {
+    "event_uid": "paperclip:run:kosu-0020:finished",
+    "objects": [
+      {
+        "object_kind": "issue",
+        "object_id": "is-0042",
+        "link_basis": "explicit",
+        "recorded_at": "2026-11-28T09:15:40.000Z",
+        "from_event_id": 5
+      },
+      {
+        "object_kind": "pr",
+        "object_id": "ornek/depo#42",
+        "link_basis": "explicit",
+        "recorded_at": "2026-11-28T09:15:40.000Z",
+        "from_event_id": 5
+      },
+      {
+        "object_kind": "requirement",
+        "object_id": "G-7",
+        "link_basis": "inferred",
+        "recorded_at": "2026-11-28T09:15:40.000Z",
+        "from_event_id": 5
+      },
+      {
+        "object_kind": "issue",
+        "object_id": "is-0050",
+        "link_basis": "inferred",
+        "recorded_at": "2026-11-28T11:30:00.000Z",
+        "from_event_id": 8
+      }
+    ]
+  },
+  "aliases_after": [
+    {
+      "alias": "kisi-1",
+      "tailscale_name": "ornek-kisi-bir"
+    },
+    {
+      "alias": "kisi-2",
+      "tailscale_name": null
+    },
+    {
+      "alias": "kisi-3",
+      "tailscale_name": "ornek-kisi-uc"
+    }
+  ],
+  "tampered": [
+    {
+      "name": "row_field_changed",
+      "first_bad_id": 6,
+      "stored_row_hash": "4f10608ac86148422c74708000cb452800a835c73651328592fae8160b42732c",
+      "recomputed_row_hash": "d0171892f1408e11d047a86330016509707cefbdf75f2035aa7cf92842969c9d"
+    },
+    {
+      "name": "link_changed",
+      "first_bad_id": 5,
+      "stored_row_hash": "6751a316a211d2d4fb3eaf002ed7e69ae28956af0aecd60450f46d9b0a79ae8d",
+      "recomputed_row_hash": "7d5c915c571f740e60eb843cec53378b802629955eaea799c550e34740adb50f"
+    }
+  ]
+}
