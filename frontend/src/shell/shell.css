@@ -47,4 +47,8 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 :focus { outline: none; }
 html.kbd :focus-visible { background-image: linear-gradient(var(--sb-accent), var(--sb-accent)); background-repeat: no-repeat; background-position: center bottom; background-size: calc(100% - 2 * var(--sb-space-2)) var(--sb-focus-width); }
 html.kbd a:focus-visible { background-image: none; text-decoration: underline; text-decoration-thickness: var(--sb-focus-width); text-underline-offset: 4px; text-decoration-color: var(--sb-accent); }
-@media (forced-colors: active) { html.kbd :focus-visible { outline: 2px solid CanvasText; background-image: none; text-decoration: none; } .stack span, .track span, .dot, .st { forced-color-adjust: none; } }
+@media (forced-colors: active) {
+  html.kbd :focus-visible { outline: 2px solid CanvasText; background-image: none; }
+  html.kbd a:focus-visible { text-decoration: none; }
+  .stack span, .track span, .dot, .st { forced-color-adjust: none; }
+}

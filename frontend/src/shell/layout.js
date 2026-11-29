@@ -106,10 +106,17 @@ const offIO = new IntersectionObserver((entries) => entries.forEach((e) => {
 document.querySelectorAll("main .card").forEach((c) => offIO.observe(c));
 new ResizeObserver((es) => Layout.fire("bar:resize", { height: es[0].target.getBoundingClientRect().height })).observe(document.querySelector(".bar"));
 let navTimer;
-document.querySelectorAll(".nav a").forEach((a) => a.addEventListener("click", () => {
+function startSectionNavigation() {
   Layout.fire("nav:start");
   clearTimeout(navTimer);
   const done = () => { clearTimeout(navTimer); removeEventListener("scrollend", done); Layout.fire("nav:end"); };
   addEventListener("scrollend", done, { once: true });
   navTimer = setTimeout(done, 1500);
-}));
+}
+const sectionLinks = [...document.querySelectorAll(".nav a[data-sec]")];
+sectionLinks.forEach((link) => link.addEventListener("click", startSectionNavigation));
+const initialSection = sectionLinks.find((link) => link.hash === location.hash);
+if (initialSection) {
+  startSectionNavigation();
+  $(initialSection.dataset.sec).scrollIntoView({ behavior: "instant" });
+}
