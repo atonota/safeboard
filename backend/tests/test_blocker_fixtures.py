@@ -62,3 +62,49 @@ class BlockerFixtures(unittest.TestCase):
         self.assertEqual(len(common), 1)
         self.assertEqual(common[0]["blocker_key"], "propr:ornek-org/backend:access")
         self.assertEqual(common[0]["direct_waiting"], 25)
+
+    def test_qa_decisions(self):
+        scenarios = self.read_json(FIXTURES / "expected.json")["scenarios"]
+        sources = self.read_json(FIXTURES / "s2-propr" / "paperclip.json")
+        with self.subTest(decision="K8"):
+            events = [
+                event["payload"] for event in sources.get("events", [])
+                if event["action"] == "blocker.root_cause_recorded"
+                and event["blocker_key"] == "interaction:card-1978"
+            ]
+            self.assertEqual(events, [{
+                "root_cause_code": "gate.human_approval",
+                "secondary_tag": "altyapı",
+            }])
+        roots = {
+            root["blocker_key"]: root
+            for scenario in scenarios.values() for root in scenario["blockers"]
+        }
+        with self.subTest(decision="K1"):
+            self.assertEqual(roots["interaction:card-2026"]["owner_ref"], "orkestratör")
+        with self.subTest(decision="K10"):
+            self.assertIn("Kart okunamadı.", roots["issue:FIX-121"].get("warnings", []))
+
+    def test_root_teams_follow_source(self):
+        scenarios = self.read_json(FIXTURES / "expected.json")["scenarios"]
+        for name, scenario in scenarios.items():
+            source = self.read_json(FIXTURES / name / "paperclip.json")
+            teams = {issue["id"]: issue["team"] for issue in source["issues"]}
+            card_issues = {
+                card["id"]: issue_id
+                for issue_id, response in source["interactions"].items()
+                for card in (response["body"] if response["status"] == 200 else [])
+            }
+            for root in scenario["blockers"]:
+                key = root["blocker_key"]
+                with self.subTest(scenario=name, key=key):
+                    kind, ref = key.split(":", 1)
+                    if kind == "interaction":
+                        team = teams[card_issues[ref]]
+                    elif kind == "edge":
+                        team = teams[ref.split("->", 1)[0]]
+                    elif kind == "issue":
+                        team = teams[ref]
+                    else:
+                        team = root["owner_team"]
+                    self.assertEqual(root.get("root_team"), team)

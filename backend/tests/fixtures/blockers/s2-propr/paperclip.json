@@ -543,5 +543,16 @@
       ]
     }
   },
-  "runs": []
+  "runs": [],
+  "events": [
+    {
+      "action": "blocker.root_cause_recorded",
+      "issue_id": "FIX-1978",
+      "blocker_key": "interaction:card-1978",
+      "payload": {
+        "root_cause_code": "gate.human_approval",
+        "secondary_tag": "altyapı"
+      }
+    }
+  ]
 }
