@@ -3,10 +3,12 @@ import '@mantine/core/styles.layer.css';
 import './shell/tokens.css';
 import './shell/shell.css';
 import { installKeyboardFocus } from './shell/focus';
+import { registerServiceWorker } from './shell/pwa';
 import { screens } from './shell/navigation';
 import { Shell } from './shell/Shell';
 
 installKeyboardFocus();
+registerServiceWorker();
 
 function startDashboard() {
   void import('./features/overview/dashboard.js').catch(() => {

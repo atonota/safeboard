@@ -35,7 +35,16 @@ def burndown(team="Hepsi"):
     return burndown_calc(issues, agents, sprint.sprint_conf(), team, dt.datetime.now(LOCAL).date(), LOCAL)
 
 
-STATIC = {"/font.woff2": ("font.woff2", "font/woff2")}
+STATIC = {
+    "/font.woff2": ("font.woff2", "font/woff2"),
+    # PWA files: home screen manifest, icons and the service worker.
+    "/manifest.webmanifest": ("manifest.webmanifest", "application/manifest+json"),
+    "/sw.js": ("sw.js", "text/javascript; charset=utf-8"),
+    "/icons/icon-192.png": ("icons/icon-192.png", "image/png"),
+    "/icons/icon-512.png": ("icons/icon-512.png", "image/png"),
+    "/icons/icon-maskable-512.png": ("icons/icon-maskable-512.png", "image/png"),
+    "/icons/apple-touch-icon.png": ("icons/apple-touch-icon.png", "image/png"),
+}
 ASSET_PATH = re.compile(r"/assets/[A-Za-z0-9_-]+\.(js|css)")
 ASSET_TYPES = {"js": "text/javascript; charset=utf-8", "css": "text/css; charset=utf-8"}
 

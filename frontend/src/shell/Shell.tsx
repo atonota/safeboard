@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import type { ReactNode } from 'react';
 import { MantineProvider, UnstyledButton } from '@mantine/core';
 import { colorVariables, theme } from './theme';
+import { OfflineNotice } from './OfflineNotice';
 type Destination = {
   path: string;
   title: string;
@@ -36,6 +37,7 @@ export function Shell({ children, start, screens, current, filters }: ShellProps
             <UnstyledButton className="btn" id="refresh">Yenile</UnstyledButton>
           </div>
         </div>
+        <OfflineNotice />
       </header>
       <p className="sr" id="announce" role="status" />
       {filters}
