@@ -208,17 +208,18 @@ html.kbd a:focus-visible { box-shadow: none; text-decoration: underline; text-de
 }
 
 /* Issues stopped by a shared cause */
-:root { --stopped-measure-min: 14ch; --stopped-issue-min: 30ch; }
+:root { --stopped-measure-min: 14ch; --stopped-issue-min: 30ch; --fw-strong: 650; }
 #stopped { grid-template-columns: minmax(0, 1fr); }
 .stopped-list { display: grid; gap: var(--sp-3); }
 .stopped-code-box { display: grid; gap: var(--sp-1); min-width: 0; }
-.stopped-code { overflow-x: auto; white-space: nowrap; font-weight: 650; }
+.stopped-code { overflow-x: auto; white-space: nowrap; font-weight: var(--fw-strong); }
 .stopped-measures { grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--stopped-measure-min)), 1fr)); }
 .stopped-details { padding: var(--sp-3) var(--sp-2); }
 .stopped-details[hidden] { display: none; }
 .stopped-issues { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-3) var(--sp-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--stopped-issue-min)), 1fr)); }
-.stopped-issues li { display: grid; gap: var(--sp-1); min-width: 0; }
-.stopped-issues .identifier { white-space: nowrap; font-weight: 650; }
+.stopped-issues li { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-1); min-width: 0; }
+.stopped-issues .identifier { white-space: nowrap; font-weight: var(--fw-strong); }
+.stopped-issues .issue-title { overflow-x: auto; }
 </style>
 </head>
 <body>
@@ -945,7 +946,7 @@ let stoppedData = null;
 let stoppedRequest = 0;
 
 function stoppedTimeText(value) {
-  if (!value) return "Durma anı kayıtlı değil";
+  if (!value) return "Kayıtlı değil";
   return `${umbrellaDateText(value).replace(/ (\S+)$/, " $1,")} ${umbrellaTime.format(new Date(value))} UTC`;
 }
 
@@ -960,14 +961,14 @@ function stoppedRow(record, index) {
     ["Son durma", stoppedTimeText(record.lastStoppedAt)],
   ].map(([label, value]) => `<div><dt>${label}</dt><dd class="num">${esc(value)}</dd></div>`).join("");
   const issues = record.issues.map((issue) => `<li><span class="identifier">${esc(issue.identifier)}</span>
-    <span>${esc(issue.title)}</span>
+    <span class="issue-title">${esc(issue.title)}</span>
     <span class="sub">Durma anı: <span class="num">${esc(stoppedTimeText(issue.stoppedAt))}</span></span></li>`).join("");
   return `<li><button type="button" class="umbrella-toggle" data-stopped-key="${esc(key)}"
-      aria-controls="${detailId}" aria-expanded="${open}">
+      aria-controls="${detailId}" aria-describedby="${detailId}-measures" aria-expanded="${open}">
       <span class="stopped-code-box"><span class="sub">Hata kodu</span>
         <span class="stopped-code">${esc(record.errorCode || "Hata kodu yok")}</span></span>
       <span class="umbrella-chevron" aria-hidden="true">⌄</span></button>
-    <dl class="umbrella-measures stopped-measures">${measures}</dl>
+    <dl class="umbrella-measures stopped-measures" id="${detailId}-measures">${measures}</dl>
     <div class="stopped-details" id="${detailId}" ${open ? "" : "hidden"}>
       <ul class="stopped-issues" role="list">${issues}</ul></div></li>`;
 }
@@ -1005,6 +1006,15 @@ $("stopped-results").addEventListener("click", (event) => {
   else stoppedOpen.delete(key);
   button.setAttribute("aria-expanded", String(open));
   $(button.getAttribute("aria-controls")).hidden = !open;
+});
+
+// A long error code scrolls inside the button. The arrow keys move it for keyboard users.
+$("stopped-results").addEventListener("keydown", (event) => {
+  const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+  const code = event.target.closest("[data-stopped-key]")?.querySelector(".stopped-code");
+  if (!step || !code || code.scrollWidth <= code.clientWidth) return;
+  event.preventDefault();
+  code.scrollLeft += step * code.clientWidth / 2;
 });
 
 const isStoppedRecord = (record) => Number.isInteger(record?.count) && Array.isArray(record.issues) && record.issues.length > 0

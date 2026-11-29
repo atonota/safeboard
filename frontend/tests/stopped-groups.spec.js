@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 const longCode = "claude_transient_upstream_gateway_timeout_while_waiting_for_provider_response";
+const longTitle = "frontend/tests/fixtures/stopped_groups/cok-uzun-ve-bosluksuz-bir-dosya-yolu.json";
 const at = (time) => `2026-11-28T${time}.000Z`;
 const issue = (number, time) => ({
   identifier: `AJA-${number}`, title: `Uzun başlıklı örnek duran iş ${number}`, stoppedAt: at(time),
@@ -15,7 +16,7 @@ const fixture = {
   lastRunAt: "2026-11-28T19:45:00+00:00",
   items: [
     record(null, [issue(3020, "19:40:00")]),
-    record("provider_quota", [issue(3015, "19:30:00")]),
+    record("provider_quota", [{ identifier: "AJA-3015", title: longTitle, stoppedAt: at("19:30:00") }]),
     record("adapter_failed", [issue(3010, "19:24:01")]),
     record("adapter_failed", Array.from({ length: 9 }, (_, index) => issue(3001 + index, `19:${13 + index}:00`))),
     record(longCode, [issue(2990, "18:00:00")]),
@@ -98,6 +99,8 @@ test("shows one record per cause and opens it with the keyboard", async ({ page 
   await expect(first).toContainText("28 Kasım 2026 Cumartesi, 19:13 UTC");
   await expect(list.getByRole("listitem").last()).toContainText("AJA-3009");
   await expect(button.locator(".umbrella-chevron")).toHaveCSS("transition-timing-function", "cubic-bezier(0.65, 0, 0.35, 1)");
+  // The measures tell two records with the same code apart for screen readers.
+  await expect(button).toHaveAccessibleDescription(/Duran iş sayısı\s*9/);
 
   await expect(section.locator("footer")).toContainText(
     "Okunan dönem 28 Kasım 2026 Cumartesi, 00:05 UTC ile 28 Kasım 2026 Cumartesi, 19:45 UTC arasıdır.");
@@ -107,6 +110,12 @@ test("shows one record per cause and opens it with the keyboard", async ({ page 
   // A long code scrolls inside its own box. The page itself does not scroll sideways.
   const code = rows.filter({ hasText: longCode }).locator(".stopped-code");
   expect(await code.evaluate((element) => element.scrollWidth > element.clientWidth)).toBe(true);
+  await rows.filter({ hasText: longCode }).getByRole("button").focus();
+  await page.keyboard.press("ArrowRight");
+  await expect.poll(() => code.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
+  await page.keyboard.press("ArrowLeft");
+  await expect.poll(() => code.evaluate((element) => element.scrollLeft)).toBe(0);
+  await button.focus();
   await expect(code).toHaveCSS("overflow-x", "auto");
   await expect(code).toHaveCSS("white-space", "nowrap");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
@@ -127,6 +136,13 @@ test("shows one record per cause and opens it with the keyboard", async ({ page 
   await expect((await detailsOf(later)).getByRole("listitem")).toHaveCount(1);
   await expect(await detailsOf(later)).toContainText("AJA-3010");
 
+  // A long title without spaces scrolls in its own box and keeps the page narrow.
+  const quota = rows.filter({ hasText: "provider_quota" });
+  await quota.getByRole("button").click();
+  const title = (await detailsOf(quota)).getByText(longTitle, { exact: true });
+  expect(await title.evaluate((element) => element.scrollWidth > element.clientWidth)).toBe(true);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(button.locator(".umbrella-chevron")).toHaveCSS("transition-duration", "0s");
 });
@@ -140,6 +156,21 @@ test.describe("touch", () => {
     await expect(button).toHaveAttribute("aria-expanded", "true");
     await expect(await detailsOf(rows.filter({ hasText: "provider_quota" }))).toContainText("AJA-3015");
   });
+});
+
+test("writes a plain sentence when a stop time is missing", async ({ page }) => {
+  const { rows, setResponse } = await openBoard(page);
+  await expect(rows).toHaveCount(5);
+  setResponse({ json: { ...fixture, items: [{
+    errorCode: "adapter_failed", count: 1, firstStoppedAt: null, lastStoppedAt: null,
+    issues: [{ identifier: "AJA-3030", title: "Bitiş anı olmayan iş", stoppedAt: null }],
+  }] } });
+  await page.locator("#refresh").click();
+  await expect(rows).toHaveCount(1);
+  await expect(measure(rows, "İlk durma")).toHaveText("Kayıtlı değil");
+  await expect(measure(rows, "Son durma")).toHaveText("Kayıtlı değil");
+  await rows.getByRole("button").click();
+  await expect(await detailsOf(rows)).toContainText("Durma anı: Kayıtlı değil");
 });
 
 test("says so when nothing stopped", async ({ page }) => {
