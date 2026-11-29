@@ -3,7 +3,7 @@ import datetime as dt
 import json
 import os
 import threading
-from collections import Counter
+from collections import Counter, defaultdict
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
@@ -14,10 +14,12 @@ from safeboard.flow.board import summary
 from safeboard.flow.burndown import burndown as burndown_calc
 from safeboard.pi import sprint
 from safeboard.timeutil import ts
-from safeboard.umbrella_runs import calculate_umbrella_runs
-from safeboard.web.cache import cached, drop
+from safeboard.umbrella_runs import ACTIVITY_ACTIONS, calculate_umbrella_runs
+from safeboard.web.cache import cached, drop, drop_expired
 
 LOCAL = dt.datetime.now().astimezone().tzinfo
+_ACTIVITY_TTL = 300
+_ACTIVITY_PREFIX = "umbrella-runs:activity:"
 
 
 def machine():
@@ -37,23 +39,36 @@ def burndown(team="Hepsi"):
     return burndown_calc(issues, agents, sprint.sprint_conf(), team, dt.datetime.now(LOCAL).date(), LOCAL)
 
 
+def _umbrella_activity(issue_id):
+    return [
+        event for event in pc.issue_activity(issue_id)
+        if event["entityType"] == "issue" and event["action"] in ACTIVITY_ACTIONS
+    ]
+
+
 def umbrella_runs():
-    issues = pc.all_issues()
+    drop_expired(_ACTIVITY_PREFIX, _ACTIVITY_TTL)
+    issues, issues_complete = pc.read_all_issues()
     project = {issue["id"]: issue for issue in pc.project_issues(issues)}
     children = Counter(issue.get("parentId") for issue in issues)
     agents = {agent["id"]: agent["name"] for agent in pc.all_agents()}
     runs = pc.recent_runs()
-    parents_with_results = {
-        run["issueId"] for run in runs
-        if run["status"] == "succeeded" and run["issueId"] in project and children[run["issueId"]]
-    }
-    activity = [
-        event
-        for issue in issues
-        if issue["id"] in parents_with_results or issue.get("parentId") in parents_with_results
-        for event in pc.issue_activity(issue["id"])
-        if event["entityType"] == "issue"
-    ]
+    successful_runs = defaultdict(set)
+    for run in runs:
+        issue_id = run["issueId"]
+        if run["status"] == "succeeded" and issue_id in project and children[issue_id]:
+            successful_runs[issue_id].add(run["id"])
+
+    activity = []
+    for issue in issues:
+        issue_id = issue["id"]
+        run_ids = successful_runs.get(issue_id, set()) | successful_runs.get(issue.get("parentId"), set())
+        if run_ids:
+            events = cached(
+                f"{_ACTIVITY_PREFIX}{issue_id}", _ACTIVITY_TTL,
+                lambda: _umbrella_activity(issue_id), allow_stale=False, version=frozenset(run_ids),
+            )
+            activity.extend(events)
     relevant_issues = [
         issue for issue in issues if issue["id"] in project or issue.get("parentId") in project
     ]
@@ -69,6 +84,8 @@ def umbrella_runs():
     times = [ts(run.get("startedAt") or run["createdAt"]).astimezone(dt.timezone.utc) for run in runs]
     return {
         "items": items,
+        "issuesComplete": issues_complete,
+        "missingPriorStatusCount": sum(item["missingPriorStatusCount"] for item in items),
         "firstRunAt": min(times).isoformat() if times else None,
         "lastRunAt": max(times).isoformat() if times else None,
     }

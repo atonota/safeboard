@@ -62,3 +62,18 @@ class UmbrellaRunCalculation(unittest.TestCase):
         self.assertEqual(result["groups"], {"notFinished": 0, "newResult": 118, "commentOnly": 547})
         self.assertEqual(result["total"], 665)
         self.assertEqual(result["ratePercent"], 18)
+
+    def test_missing_prior_status_without_run_status_events(self):
+        run = next(run for run in self.runs if run["id"] == "run-u2-doc")
+        results = calculate_umbrella_runs(self.issues, [run], [])
+        result = next(item for item in results if item["issueId"] == run["issueId"])
+        self.assertEqual(result["missingPriorStatusCount"], 1)
+        self.assertEqual(result["groups"]["commentOnly"], 1)
+
+    def test_half_percent_rounds_up(self):
+        template = next(run for run in self.runs if run["id"] == "run-u2-doc")
+        document = next(entry for entry in self.activity if entry["id"] == "act-u2-doc-written")
+        runs = [dict(template, id=f"run-{i}") for i in range(8)]
+        results = calculate_umbrella_runs(self.issues, runs, [dict(document, runId=runs[0]["id"])])
+        result = next(item for item in results if item["issueId"] == template["issueId"])
+        self.assertEqual(result["ratePercent"], 13)
