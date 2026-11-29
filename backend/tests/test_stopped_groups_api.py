@@ -43,8 +43,10 @@ class StoppedGroupsApiTest(unittest.TestCase):
         for run in runs:
             run["contextSnapshot"] = {"issueId": run["issueId"]}
             run["error"] = "private@example.invalid fake-token"
-        # Paperclip can link a run directly even without a context snapshot.
-        next(run for run in runs if run["issueId"] == "issue-101")["contextSnapshot"] = None
+            if run["issueId"] == "issue-101":
+                run["contextSnapshot"] = None
+            else:
+                del run["issueId"]
 
         company = f"{config.API}/companies/{config.COMPANY}"
         responses = {
@@ -79,3 +81,18 @@ class StoppedGroupsApiTest(unittest.TestCase):
         clock.return_value = 126
         urlopen.side_effect = URLError("private@example.invalid fake-token")
         self.assertEqual(self.request(), (502, {"error": "Paperclip verisi okunamadı."}))
+
+    @patch("safeboard.collect.paperclip.urllib.request.urlopen")
+    def test_invalid_paperclip_payload_returns_safe_error(self, urlopen):
+        for issues, runs in [
+            ([], {"error": "private@example.invalid fake-token"}),
+            ([], [None]),
+            ([], [{"contextSnapshot": "invalid"}]),
+            ([], None),
+            ({"error": "private@example.invalid fake-token"}, []),
+            ([None], []),
+        ]:
+            with self.subTest(issues=issues, runs=runs):
+                urlopen.side_effect = [io.BytesIO(json.dumps(data).encode())
+                                       for data in (issues, runs)]
+                self.assertEqual(self.request(), (502, {"error": "Paperclip verisi okunamadı."}))
