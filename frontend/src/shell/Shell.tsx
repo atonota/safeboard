@@ -6,6 +6,7 @@ import { FilterBar } from './FilterBar';
 import type { FilterAgent } from './FilterBar';
 import { clearFilters, useAddress } from './filterState';
 import type { FilterField } from './filterState';
+import { OfflineNotice } from './OfflineNotice';
 
 type Destination = {
   path: string;
@@ -53,6 +54,7 @@ export function Shell({ children, start, screens, current }: ShellProps) {
             <UnstyledButton className="btn" id="refresh">Yenile</UnstyledButton>
           </div>
         </div>
+        <OfflineNotice />
       </header>
       <p className="sr" id="announce" role="status" />
       {current.filterFields && <FilterBar fields={current.filterFields} agents={agents} />}

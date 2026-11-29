@@ -139,7 +139,8 @@ $("q").addEventListener("blur", () => { editingSearch = false; });
 addEventListener("popstate", () => { editingSearch = false; });
 
 function render(d, source = "auto") {
-  last = d; lastAt = Date.now();
+  // Offline, the service worker returns the last data read; its age comes from the data itself.
+  last = d; lastAt = Date.parse(d.at) || Date.now();
   $("live").classList.remove("stale");
   patch($("errors"), (d.errors || []).map((e) => `<p class="err">${esc(e)}</p>`).join(""));
   const pc = d.paperclip, gh = d.github || [];

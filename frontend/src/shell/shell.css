@@ -123,3 +123,10 @@ html.kbd a:focus-visible { background-image: none; text-decoration: underline; t
   background-color: var(--sb-surface-3);
   text-decoration: underline;
 }
+
+/* Inside the sticky bar, so the notice stays on screen however far the board scrolls. */
+.offline { max-width: var(--sb-content-max); margin: 0 auto; padding: 0 var(--sb-space-4) var(--sb-space-2); }
+.offline[hidden] { display: none; }
+.offline p { background: var(--sb-warn-bg); color: var(--sb-ink); font-size: var(--sb-fs-md); line-height: var(--sb-lh-body); padding: var(--sb-space-3) var(--sb-space-4); border-radius: var(--sb-radius-inner); }
+.offline strong { color: var(--sb-warn); font-weight: 650; }
+@media (forced-colors: active) { .offline p { border: 1px solid CanvasText; } }
