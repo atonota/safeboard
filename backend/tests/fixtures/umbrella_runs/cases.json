@@ -62,14 +62,12 @@
       ],
       "runs": [
         "run-u2-newchild",
-        "run-u2-status",
         "run-u2-doc",
         "run-u2-newchild-2",
         "run-u2-status-2"
       ],
       "activity": [
         "act-u2-newchild-created",
-        "act-u2-status-changed",
         "act-u2-doc-written",
         "act-u2-doc-comment",
         "act-u2-newchild-2-created",
@@ -176,6 +174,62 @@
       ],
       "activity": [
         "act-u2-c1-own-status"
+      ]
+    },
+    {
+      "id": 14,
+      "title": "İşi almak durum değişikliği sayılmaz.",
+      "issues": [
+        "issue-u2"
+      ],
+      "runs": [
+        "run-u2-status"
+      ],
+      "activity": [
+        "act-u2-status-changed"
+      ]
+    },
+    {
+      "id": 15,
+      "title": "Koşu işi eski durumuna döndürür.",
+      "issues": [
+        "issue-u3"
+      ],
+      "runs": [
+        "run-u3-return"
+      ],
+      "activity": [
+        "act-u3-return-before",
+        "act-u3-return-after"
+      ]
+    },
+    {
+      "id": 16,
+      "title": "Koşu işi alır ve eski durumuna döndürür.",
+      "issues": [
+        "issue-u3"
+      ],
+      "runs": [
+        "run-u3-same"
+      ],
+      "activity": [
+        "act-u3-same-before",
+        "act-u3-same-after",
+        "act-u3-same-checkout"
+      ]
+    },
+    {
+      "id": 17,
+      "title": "Koşu işi done durumuna geçirir.",
+      "issues": [
+        "issue-u3"
+      ],
+      "runs": [
+        "run-u3-done"
+      ],
+      "activity": [
+        "act-u3-done-before",
+        "act-u3-done-after"
       ]
     }
   ]

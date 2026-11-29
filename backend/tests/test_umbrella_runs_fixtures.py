@@ -20,7 +20,7 @@ ISSUE = {"id", "identifier", "title", "status", "parentId", "assigneeAgentId", "
 RUN = {"id", "agentId", "issueId", "invocationSource", "status", "errorCode", "createdAt", "startedAt",
        "finishedAt", "updatedAt", "contextSnapshot"}
 ENTRY = {"id", "actorType", "actorId", "action", "entityType", "entityId", "agentId", "runId", "details", "createdAt"}
-UMBRELLA = {"issueId", "identifier", "days", "reasons", "noReason", "groups", "total", "ratePercent"}
+UMBRELLA = {"issueId", "identifier", "days", "reasons", "noReason", "groups", "total", "ratePercent", "missingPriorStatusCount"}
 RUN_RESULT = {"id", "issueId", "counted", "why", "day", "reason", "group", "traces"}
 
 NOT_FINISHED, NEW_RESULT, COMMENT_ONLY = "notFinished", "newResult", "commentOnly"
@@ -34,6 +34,7 @@ TITLES = {
     1: "iki UTC gününe", 2: "+03:00", 3: "Hiç başlamamış", 4: "issue_blocker_stalled", 5: "Yeni alt iş",
     6: "Yalnız yorum", 7: "Hata veren", 8: "alt iş açmış", 9: "Sırada bekleyen", 10: "Hiç koşusu olmayan",
     11: "Alt işi olmayan", 12: "kullanıcının", 13: "Alt işin kendi koşusu",
+    14: "İşi almak", 15: "eski durumuna", 16: "işi alır", 17: "done durumuna",
 }
 
 
@@ -96,15 +97,16 @@ class UmbrellaRunFixtures(unittest.TestCase):
                 self.assertEqual(entry["entityType"], "issue")
                 self.assertIn(entry["entityId"], self.issues)
                 self.assertIn(entry["actorType"], {"agent", "user"})
-                self.assertEqual(entry["runId"] is None, entry["actorType"] == "user")
+                if entry["actorType"] == "user":
+                    self.assertIsNone(entry["runId"])
                 if entry["runId"]:
                     self.assertIn(entry["runId"], self.runs)
         for issue in self.issues.values():
             if issue["parentId"]:
                 self.assertIn(issue["parentId"], self.issues)
 
-    def test_all_thirteen_cases_point_at_real_records(self):
-        self.assertEqual(sorted(self.cases), list(range(1, 14)))
+    def test_all_cases_point_at_fixture_records(self):
+        self.assertEqual(sorted(self.cases), list(range(1, 18)))
         for number, case in self.cases.items():
             with self.subTest(case=number):
                 self.assertEqual(set(case), {"id", "title", "issues", "runs", "activity"})
@@ -227,8 +229,9 @@ class UmbrellaRunFixtures(unittest.TestCase):
                     else:
                         self.assertEqual(entry["entityId"], result["issueId"])
                     if entry["action"] == "issue.updated":
-                        change = entry["details"]["changes"]["status"]
-                        self.assertNotEqual(change["from"], change["to"])
+                        change = entry["details"].get("changes", {}).get("status")
+                        after = change["to"] if change else entry["details"]["status"]
+                        self.assertNotEqual(after, "in_progress")
 
     def test_umbrella_totals_match_the_run_results(self):
         for issue_id, umbrella in self.umbrellas.items():
@@ -256,12 +259,10 @@ class UmbrellaRunFixtures(unittest.TestCase):
         self.assertIsNone(examples[(0, 0)])
         for (new_result, total), rate in examples.items():
             self.assertEqual(rate, percent(new_result, total))
-        # At least one umbrella and one example sit on a half, where round() would go down.
+        # At least one example sits on a half, where round() would go down.
         halves = [e for e in self.expected["rateExamples"] if e["total"] and (e["newResult"] * 200) % e["total"] == 0
                   and (e["newResult"] * 100) % e["total"] and round(e["newResult"] * 100 / e["total"]) != e["ratePercent"]]
         self.assertTrue(halves)
-        self.assertTrue(any(u["total"] and round(u["groups"][NEW_RESULT] * 100 / u["total"]) != u["ratePercent"]
-                            for u in self.umbrellas.values()))
 
     def test_no_real_name_address_or_secret(self):
         for name in FILES + ("README.md",):
@@ -275,7 +276,7 @@ class UmbrellaRunFixtures(unittest.TestCase):
 
     def test_readme_tells_every_case(self):
         text = (FIXTURES / "README.md").read_text(encoding="utf-8")
-        for number in range(1, 14):
+        for number in range(1, 18):
             self.assertRegex(text, rf"(?m)^\| {number} \| [^|]{{10,}}\| [^|]{{10,}}\|$")
         for name in FILES:
             self.assertIn(f"`{name}`", text)

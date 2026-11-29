@@ -19,7 +19,8 @@
         "commentOnly": 3
       },
       "total": 4,
-      "ratePercent": 0
+      "ratePercent": 0,
+      "missingPriorStatusCount": 0
     },
     {
       "issueId": "issue-u2",
@@ -36,33 +37,36 @@
       "noReason": 1,
       "groups": {
         "notFinished": 0,
-        "newResult": 5,
-        "commentOnly": 3
+        "newResult": 4,
+        "commentOnly": 4
       },
       "total": 8,
-      "ratePercent": 63
+      "ratePercent": 50,
+      "missingPriorStatusCount": 0
     },
     {
       "issueId": "issue-u3",
       "identifier": "ORN-300",
       "days": {
         "2026-01-20": 4,
-        "2026-01-21": 1
+        "2026-01-21": 1,
+        "2026-01-22": 3
       },
       "reasons": {
         "transient_failure_retry": 1,
         "issue_commented": 1,
         "issue_blocker_stalled": 1,
-        "issue_assigned": 1
+        "issue_assigned": 4
       },
       "noReason": 1,
       "groups": {
         "notFinished": 4,
-        "newResult": 1,
-        "commentOnly": 0
+        "newResult": 2,
+        "commentOnly": 2
       },
-      "total": 5,
-      "ratePercent": 20
+      "total": 8,
+      "ratePercent": 25,
+      "missingPriorStatusCount": 0
     },
     {
       "issueId": "issue-u4",
@@ -76,7 +80,8 @@
         "commentOnly": 0
       },
       "total": 0,
-      "ratePercent": null
+      "ratePercent": null,
+      "missingPriorStatusCount": 0
     }
   ],
   "notUmbrella": [
@@ -149,10 +154,8 @@
       "why": null,
       "day": "2026-01-15",
       "reason": "issue_blocker_stalled",
-      "group": "newResult",
-      "traces": [
-        "act-u2-status-changed"
-      ]
+      "group": "commentOnly",
+      "traces": []
     },
     {
       "id": "run-u2-doc",
@@ -311,6 +314,38 @@
       "reason": "issue_assigned",
       "group": null,
       "traces": []
+    },
+    {
+      "id": "run-u3-return",
+      "issueId": "issue-u3",
+      "counted": true,
+      "why": null,
+      "day": "2026-01-22",
+      "reason": "issue_assigned",
+      "group": "commentOnly",
+      "traces": []
+    },
+    {
+      "id": "run-u3-same",
+      "issueId": "issue-u3",
+      "counted": true,
+      "why": null,
+      "day": "2026-01-22",
+      "reason": "issue_assigned",
+      "group": "commentOnly",
+      "traces": []
+    },
+    {
+      "id": "run-u3-done",
+      "issueId": "issue-u3",
+      "counted": true,
+      "why": null,
+      "day": "2026-01-22",
+      "reason": "issue_assigned",
+      "group": "newResult",
+      "traces": [
+        "act-u3-done-after"
+      ]
     }
   ],
   "rateExamples": [
