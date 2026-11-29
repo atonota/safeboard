@@ -55,3 +55,4 @@ html.kbd a:focus-visible { background-image: none; text-decoration: underline; t
   html.kbd a:focus-visible { text-decoration: none; }
   .stack span, .track span, .dot, .st { forced-color-adjust: none; }
 }
+.lang { display: flex; gap: var(--sb-space-1); }
