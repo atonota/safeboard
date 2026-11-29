@@ -1,0 +1,250 @@
+[
+  {
+    "id": "issue-101",
+    "identifier": "ORN-101",
+    "title": "Örnek iş 101",
+    "status": "in_progress",
+    "projectId": "project-ornek",
+    "assigneeAgentId": "agent-ornek-3"
+  },
+  {
+    "id": "issue-102",
+    "identifier": "ORN-102",
+    "title": "Örnek iş 102",
+    "status": "todo",
+    "projectId": "project-ornek",
+    "assigneeAgentId": "agent-ornek-1"
+  },
+  {
+    "id": "issue-103",
+    "identifier": "ORN-103",
+    "title": "Örnek iş 103",
+    "status": "in_review",
+    "projectId": "project-ornek",
+    "assigneeAgentId": "agent-ornek-2"
+  },
+  {
+    "id": "issue-104",
+    "identifier": "ORN-104",
+    "title": "Örnek iş 104",
+    "status": "blocked",
+    "projectId": "project-ornek",
+    "assigneeAgentId": "agent-ornek-3"
+  },
+  {
+    "id": "issue-105",
+    "identifier": "ORN-105",
+    "title": "Örnek iş 105",
+    "status": "in_progress",
+    "projectId": "project-ornek",
+    "assigneeAgentId": "agent-ornek-1"
+  },
+  {
+    "id": "issue-106",
+    "identifier": "ORN-106",
+    "title": "Örnek iş 106",
+    "status": "todo",
+    "projectId": "project-ornek",
+    "assigneeAgentId": "agent-ornek-2"
+  },
+  {
+    "id": "issue-107",
+    "identifier": "ORN-107",
+    "title": "Örnek iş 107",
+    "status": "in_review",
+    "projectId": "project-ornek",
+    "assigneeAgentId": "agent-ornek-3"
+  },
+  {
+    "id": "issue-108",
+    "identifier": "ORN-108",
+    "title": "Örnek iş 108",
+    "status": "blocked",
+    "projectId": "project-ornek",
+    "assigneeAgentId": "agent-ornek-1"
+  },
+  {
+    "id": "issue-109",
+    "identifier": "ORN-109",
+    "title": "Örnek iş 109",
+    "status": "in_progress",
+    "projectId": "project-ornek",
+    "assigneeAgentId": "agent-ornek-2"
+  },
+  {
+    "id": "issue-201",
+    "identifier": "ORN-201",
+    "title": "Örnek iş 201",
+    "status": "in_progress",
+    "projectId": "project-ornek",
+    "assigneeAgentId": "agent-ornek-1"
+  },
+  {
+    "id": "issue-202",
+    "identifier": "ORN-202",
+    "title": "Örnek iş 202",
+    "status": "todo",
+    "projectId": "project-ornek",
+    "assigneeAgentId": "agent-ornek-2"
+  },
+  {
+    "id": "issue-301",
+    "identifier": "ORN-301",
+    "title": "Örnek iş 301",
+    "status": "in_progress",
+    "projectId": "project-ornek",
+    "assigneeAgentId": "agent-ornek-2"
+  },
+  {
+    "id": "issue-302",
+    "identifier": "ORN-302",
+    "title": "Örnek iş 302",
+    "status": "blocked",
+    "projectId": "project-ornek",
+    "assigneeAgentId": "agent-ornek-3"
+  },
+  {
+    "id": "issue-401",
+    "identifier": "ORN-401",
+    "title": "Örnek iş 401",
+    "status": "in_progress",
+    "projectId": "project-ornek",
+    "assigneeAgentId": "agent-ornek-3"
+  },
+  {
+    "id": "issue-402",
+    "identifier": "ORN-402",
+    "title": "Örnek iş 402",
+    "status": "todo",
+    "projectId": "project-ornek",
+    "assigneeAgentId": "agent-ornek-1"
+  },
+  {
+    "id": "issue-403",
+    "identifier": "ORN-403",
+    "title": "Örnek iş 403",
+    "status": "in_review",
+    "projectId": "project-ornek",
+    "assigneeAgentId": "agent-ornek-2"
+  },
+  {
+    "id": "issue-501",
+    "identifier": "ORN-501",
+    "title": "Örnek iş 501",
+    "status": "in_progress",
+    "projectId": "project-ornek",
+    "assigneeAgentId": "agent-ornek-1"
+  },
+  {
+    "id": "issue-601",
+    "identifier": "ORN-601",
+    "title": "Örnek iş 601",
+    "status": "in_progress",
+    "projectId": "project-ornek",
+    "assigneeAgentId": "agent-ornek-2"
+  },
+  {
+    "id": "issue-602",
+    "identifier": "ORN-602",
+    "title": "Örnek iş 602",
+    "status": "todo",
+    "projectId": "project-ornek",
+    "assigneeAgentId": "agent-ornek-3"
+  },
+  {
+    "id": "issue-701",
+    "identifier": "ORN-701",
+    "title": "Örnek iş 701",
+    "status": "in_progress",
+    "projectId": "project-ornek",
+    "assigneeAgentId": "agent-ornek-3"
+  },
+  {
+    "id": "issue-801",
+    "identifier": "ORN-801",
+    "title": "Örnek iş 801",
+    "status": "blocked",
+    "projectId": "project-ornek",
+    "assigneeAgentId": "agent-ornek-1"
+  },
+  {
+    "id": "issue-901",
+    "identifier": "ORN-901",
+    "title": "Örnek iş 901",
+    "status": "in_progress",
+    "projectId": "project-ornek",
+    "assigneeAgentId": "agent-ornek-2"
+  },
+  {
+    "id": "issue-1001",
+    "identifier": "ORN-1001",
+    "title": "Örnek iş 1001",
+    "status": "in_progress",
+    "projectId": "project-ornek",
+    "assigneeAgentId": "agent-ornek-3"
+  },
+  {
+    "id": "issue-1101",
+    "identifier": "ORN-1101",
+    "title": "Örnek iş 1101",
+    "status": "todo",
+    "projectId": "project-ornek",
+    "assigneeAgentId": "agent-ornek-1"
+  },
+  {
+    "id": "issue-1201",
+    "identifier": "ORN-1201",
+    "title": "Örnek iş 1201",
+    "status": "done",
+    "projectId": "project-ornek",
+    "assigneeAgentId": "agent-ornek-2"
+  },
+  {
+    "id": "issue-1301",
+    "identifier": "ORN-1301",
+    "title": "Örnek iş 1301",
+    "status": "todo",
+    "projectId": "project-ornek",
+    "assigneeAgentId": "agent-ornek-3"
+  },
+  {
+    "id": "issue-1401",
+    "identifier": "ORN-1401",
+    "title": "Örnek iş 1401",
+    "status": "in_progress",
+    "projectId": "project-ornek",
+    "assigneeAgentId": "agent-ornek-1"
+  },
+  {
+    "id": "issue-1501",
+    "identifier": "ORN-1501",
+    "title": "Örnek iş 1501",
+    "status": "in_progress",
+    "projectId": "project-ornek",
+    "assigneeAgentId": "agent-ornek-2"
+  },
+  {
+    "id": "issue-1601",
+    "identifier": "ORN-1601",
+    "title": "Örnek iş 1601",
+    "status": "in_progress",
+    "projectId": "project-ornek",
+    "assigneeAgentId": "agent-ornek-3"
+  },
+  {
+    "id": "issue-1602",
+    "identifier": "ORN-1602",
+    "title": "Örnek iş 1602",
+    "status": "todo",
+    "projectId": "project-ornek",
+    "assigneeAgentId": "agent-ornek-1"
+  },
+  {
+    "id": "issue-1701",
+    "identifier": "ORN-1701",
+    "title": "Örnek iş 1701",
+    "status": "in_progress",
+    "projectId": "project-ornek",
+    "assigneeAgentId": "agent-ornek-1"
+  }
+]

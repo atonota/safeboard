@@ -1,0 +1,135 @@
+[
+  {
+    "no": 1,
+    "name": "Dokuz iş aynı hata koduyla aynı 10 dakikada durur.",
+    "issues": [
+      "ORN-101",
+      "ORN-102",
+      "ORN-103",
+      "ORN-104",
+      "ORN-105",
+      "ORN-106",
+      "ORN-107",
+      "ORN-108",
+      "ORN-109"
+    ]
+  },
+  {
+    "no": 2,
+    "name": "Bir iş aynı kodla ilk durmadan tam 600 saniye sonra durur.",
+    "issues": [
+      "ORN-201",
+      "ORN-202"
+    ]
+  },
+  {
+    "no": 3,
+    "name": "Bir iş aynı kodla ilk durmadan 601 saniye sonra durur.",
+    "issues": [
+      "ORN-301",
+      "ORN-302"
+    ]
+  },
+  {
+    "no": 4,
+    "name": "Üç iş aynı kodla 0., 8. ve 12. dakikada durur.",
+    "issues": [
+      "ORN-401",
+      "ORN-402",
+      "ORN-403"
+    ]
+  },
+  {
+    "no": 5,
+    "name": "Bir iş 1. durumla aynı 10 dakikada başka bir hata koduyla durur.",
+    "issues": [
+      "ORN-501"
+    ]
+  },
+  {
+    "no": 6,
+    "name": "Hata kodu olmayan iki iş aynı dakikada durur.",
+    "issues": [
+      "ORN-601",
+      "ORN-602"
+    ]
+  },
+  {
+    "no": 7,
+    "name": "Bir işin hata kodu boş metindir.",
+    "issues": [
+      "ORN-701"
+    ]
+  },
+  {
+    "no": 8,
+    "name": "Hata kodu olan bir iş pencerede yalnız kalır.",
+    "issues": [
+      "ORN-801"
+    ]
+  },
+  {
+    "no": 9,
+    "name": "Bir işin son biten koşusu zaman aşımına uğrar.",
+    "issues": [
+      "ORN-901"
+    ]
+  },
+  {
+    "no": 10,
+    "name": "Bir işin önceki koşusu hatalı, son biten koşusu başarılıdır.",
+    "issues": [
+      "ORN-1001"
+    ]
+  },
+  {
+    "no": 11,
+    "name": "Bir işin son biten koşusu iptal olur.",
+    "issues": [
+      "ORN-1101"
+    ]
+  },
+  {
+    "no": 12,
+    "name": "Bir işin son biten koşusu hatalıdır ama işin durumu \"done\" değeridir.",
+    "issues": [
+      "ORN-1201"
+    ]
+  },
+  {
+    "no": 13,
+    "name": "Bir işin hiç koşusu yoktur.",
+    "issues": [
+      "ORN-1301"
+    ]
+  },
+  {
+    "no": 14,
+    "name": "Bir işin aynı kodla iki hatalı koşusu vardır.",
+    "issues": [
+      "ORN-1401"
+    ]
+  },
+  {
+    "no": 15,
+    "name": "Bir işin son biten koşusu hatalıdır ve yeni bir koşusu hâlâ çalışır.",
+    "issues": [
+      "ORN-1501"
+    ]
+  },
+  {
+    "no": 16,
+    "name": "Bir işin durma anı \"+03:00\" saat farkıyla yazılıdır.",
+    "issues": [
+      "ORN-1601",
+      "ORN-1602"
+    ]
+  },
+  {
+    "no": 17,
+    "name": "Hatalı bir koşunun bitiş anı kayıtlı değildir.",
+    "issues": [
+      "ORN-1701"
+    ]
+  }
+]
