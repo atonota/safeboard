@@ -1,0 +1,558 @@
+{
+  "agents": [
+    {
+      "id": "agent-a-dev",
+      "name": "Team A Developer",
+      "team": "Team A"
+    },
+    {
+      "id": "agent-a-po",
+      "name": "Team A PO",
+      "team": "Team A"
+    },
+    {
+      "id": "agent-b-dev",
+      "name": "Team B Developer",
+      "team": "Team B"
+    },
+    {
+      "id": "agent-b-po",
+      "name": "Team B PO",
+      "team": "Team B"
+    },
+    {
+      "id": "agent-safe-pm",
+      "name": "Team SAFe PM",
+      "team": "Team SAFe"
+    },
+    {
+      "id": "agent-safe-rte",
+      "name": "Team SAFe RTE",
+      "team": "Team SAFe"
+    }
+  ],
+  "issues": [
+    {
+      "id": "FIX-201",
+      "identifier": "FIX-201",
+      "status": "in_review",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/backend",
+          "number": 1
+        }
+      ]
+    },
+    {
+      "id": "FIX-202",
+      "identifier": "FIX-202",
+      "status": "in_review",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/backend",
+          "number": 2
+        }
+      ]
+    },
+    {
+      "id": "FIX-203",
+      "identifier": "FIX-203",
+      "status": "in_review",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/backend",
+          "number": 3
+        }
+      ]
+    },
+    {
+      "id": "FIX-204",
+      "identifier": "FIX-204",
+      "status": "in_review",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/backend",
+          "number": 4
+        }
+      ]
+    },
+    {
+      "id": "FIX-205",
+      "identifier": "FIX-205",
+      "status": "in_review",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/backend",
+          "number": 5
+        }
+      ]
+    },
+    {
+      "id": "FIX-206",
+      "identifier": "FIX-206",
+      "status": "in_review",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/backend",
+          "number": 6
+        }
+      ]
+    },
+    {
+      "id": "FIX-207",
+      "identifier": "FIX-207",
+      "status": "in_review",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/backend",
+          "number": 7
+        }
+      ]
+    },
+    {
+      "id": "FIX-208",
+      "identifier": "FIX-208",
+      "status": "in_review",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/backend",
+          "number": 8
+        }
+      ]
+    },
+    {
+      "id": "FIX-209",
+      "identifier": "FIX-209",
+      "status": "in_review",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/backend",
+          "number": 9
+        }
+      ]
+    },
+    {
+      "id": "FIX-210",
+      "identifier": "FIX-210",
+      "status": "in_review",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/backend",
+          "number": 10
+        }
+      ]
+    },
+    {
+      "id": "FIX-211",
+      "identifier": "FIX-211",
+      "status": "in_review",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/backend",
+          "number": 11
+        }
+      ]
+    },
+    {
+      "id": "FIX-212",
+      "identifier": "FIX-212",
+      "status": "in_review",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/backend",
+          "number": 12
+        }
+      ]
+    },
+    {
+      "id": "FIX-213",
+      "identifier": "FIX-213",
+      "status": "in_review",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/backend",
+          "number": 13
+        }
+      ]
+    },
+    {
+      "id": "FIX-214",
+      "identifier": "FIX-214",
+      "status": "in_review",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/backend",
+          "number": 14
+        }
+      ]
+    },
+    {
+      "id": "FIX-215",
+      "identifier": "FIX-215",
+      "status": "in_review",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/backend",
+          "number": 15
+        }
+      ]
+    },
+    {
+      "id": "FIX-216",
+      "identifier": "FIX-216",
+      "status": "in_review",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/backend",
+          "number": 16
+        }
+      ]
+    },
+    {
+      "id": "FIX-217",
+      "identifier": "FIX-217",
+      "status": "in_review",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/backend",
+          "number": 17
+        }
+      ]
+    },
+    {
+      "id": "FIX-218",
+      "identifier": "FIX-218",
+      "status": "in_review",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/backend",
+          "number": 18
+        }
+      ]
+    },
+    {
+      "id": "FIX-219",
+      "identifier": "FIX-219",
+      "status": "in_review",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/backend",
+          "number": 19
+        }
+      ]
+    },
+    {
+      "id": "FIX-220",
+      "identifier": "FIX-220",
+      "status": "in_review",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/backend",
+          "number": 20
+        }
+      ]
+    },
+    {
+      "id": "FIX-221",
+      "identifier": "FIX-221",
+      "status": "in_review",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/backend",
+          "number": 21
+        }
+      ]
+    },
+    {
+      "id": "FIX-222",
+      "identifier": "FIX-222",
+      "status": "in_review",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/backend",
+          "number": 22
+        }
+      ]
+    },
+    {
+      "id": "FIX-223",
+      "identifier": "FIX-223",
+      "status": "in_review",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/backend",
+          "number": 23
+        }
+      ]
+    },
+    {
+      "id": "FIX-224",
+      "identifier": "FIX-224",
+      "status": "in_review",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/backend",
+          "number": 24
+        }
+      ]
+    },
+    {
+      "id": "FIX-225",
+      "identifier": "FIX-225",
+      "status": "in_review",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/backend",
+          "number": 25
+        }
+      ]
+    },
+    {
+      "id": "FIX-226",
+      "identifier": "FIX-226",
+      "status": "blocked",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": [
+        "FIX-201"
+      ],
+      "blockedAt": "2026-11-27T11:00:00Z"
+    },
+    {
+      "id": "FIX-227",
+      "identifier": "FIX-227",
+      "status": "blocked",
+      "team": "Team SAFe",
+      "assigneeAgentId": "agent-safe-pm",
+      "blockedBy": [
+        "FIX-226"
+      ],
+      "blockedAt": "2026-11-27T11:00:00Z"
+    },
+    {
+      "id": "FIX-2026",
+      "identifier": "FIX-2026",
+      "status": "blocked",
+      "team": "Team SAFe",
+      "assigneeAgentId": "agent-safe-pm",
+      "blockedBy": [
+        "FIX-2110"
+      ],
+      "blockerAttention": {
+        "terminalBlocker": {
+          "id": "FIX-2110",
+          "identifier": "FIX-2110"
+        }
+      },
+      "blockedAt": "2026-11-27T09:30:00Z"
+    },
+    {
+      "id": "FIX-2110",
+      "identifier": "FIX-2110",
+      "status": "in_progress",
+      "team": "Team SAFe",
+      "assigneeAgentId": "agent-safe-pm",
+      "blockedBy": []
+    },
+    {
+      "id": "FIX-2049",
+      "identifier": "FIX-2049",
+      "status": "in_progress",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [],
+      "comments": [
+        {
+          "body": "FIX-2026 kararını bekliyor."
+        }
+      ]
+    },
+    {
+      "id": "FIX-1978",
+      "identifier": "FIX-1978",
+      "status": "in_review",
+      "team": "Team SAFe",
+      "assigneeAgentId": "agent-safe-pm",
+      "blockedBy": []
+    },
+    {
+      "id": "FIX-1984",
+      "identifier": "FIX-1984",
+      "status": "blocked",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": [
+        "FIX-1978"
+      ]
+    },
+    {
+      "id": "FIX-2037",
+      "identifier": "FIX-2037",
+      "status": "blocked",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [
+        "FIX-1528"
+      ],
+      "blockedAt": "2026-11-27T11:00:00Z"
+    },
+    {
+      "id": "FIX-1528",
+      "identifier": "FIX-1528",
+      "status": "in_progress",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": []
+    },
+    {
+      "id": "FIX-2057",
+      "identifier": "FIX-2057",
+      "status": "done",
+      "team": "Team SAFe",
+      "assigneeAgentId": "agent-safe-pm",
+      "blockedBy": []
+    }
+  ],
+  "interactions": {
+    "FIX-2026": {
+      "status": 200,
+      "body": [
+        {
+          "id": "card-2026",
+          "issueId": "FIX-2026",
+          "type": "ask_user_questions",
+          "state": "pending",
+          "resolverPolicy": "human_only",
+          "recipientUserId": null,
+          "createdAt": "2026-11-27T09:00:00Z"
+        }
+      ]
+    },
+    "FIX-1978": {
+      "status": 200,
+      "body": [
+        {
+          "id": "card-1978",
+          "issueId": "FIX-1978",
+          "type": "request_confirmation",
+          "state": "pending",
+          "resolverPolicy": "human_only",
+          "recipientUserId": "user-musteri",
+          "createdAt": "2026-11-27T08:00:00Z"
+        }
+      ]
+    }
+  },
+  "runs": [],
+  "events": [
+    {
+      "action": "blocker.root_cause_recorded",
+      "issue_id": "FIX-1978",
+      "blocker_key": "interaction:card-1978",
+      "payload": {
+        "root_cause_code": "gate.human_approval",
+        "secondary_tag": "altyapı"
+      }
+    }
+  ]
+}
