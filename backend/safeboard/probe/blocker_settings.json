@@ -1,0 +1,10 @@
+{
+  "blockerDetection": {
+    "readyPrMergeStall": {
+      "afterMinutes": null
+    }
+  },
+  "propr": {
+    "appSlug": null
+  }
+}

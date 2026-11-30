@@ -4,6 +4,7 @@ import json
 import subprocess
 
 from safeboard import config
+from safeboard.collect.errors import SourceError
 from safeboard.timeutil import ts
 
 
@@ -52,3 +53,51 @@ def github():
         run = gh("run", "list", "-R", repo, "--branch", "main", "--limit", "1", "--json", "conclusion,status")
         out.append(repo_summary(repo, prs, run, now))
     return out
+
+
+def gh_strict(*args):
+    """Like `gh`, but an unreadable answer raises. A 404 answer returns None."""
+    try:
+        r = subprocess.run(["gh", *args], capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.SubprocessError) as e:
+        raise SourceError(f"gh çalışmadı: {type(e).__name__}")
+    if r.returncode != 0:
+        if "HTTP 404" in r.stderr:
+            return None
+        raise SourceError((r.stderr.strip().splitlines() or ["gh hata verdi"])[-1][:200])
+    try:
+        return json.loads(r.stdout) if r.stdout.strip() else None
+    except ValueError:
+        raise SourceError("gh yanıtı JSON değil")
+
+
+class BlockerReader:
+    """Read-only GitHub reader handed to `collect.blockers`."""
+
+    def workflow_file(self, repo):
+        return gh_strict("api", f"repos/{repo}/contents/.propr/workflow.yml?ref=main") is not None
+
+    def app_installations(self, org):
+        answer = gh_strict("api", f"orgs/{org}/installations?per_page=100")
+        if answer is None:
+            raise SourceError("HTTP 404")
+        return answer.get("installations") or []
+
+    def pull_requests(self, repo):
+        prs = gh_strict("pr", "list", "-R", repo, "--state", "open", "--limit", "300", "--json", "number,state,mergeable,reviewDecision,baseRefName,statusCheckRollup,labels")
+        if prs is None:
+            raise SourceError("HTTP 404")
+        return [dict(pr, repository=repo) for pr in prs]
+
+    def label_events(self, repo, number):
+        events = gh_strict("api", "--paginate", "--slurp", f"repos/{repo}/issues/{number}/events?per_page=100") or []
+        return [
+            {"label": (e.get("label") or {}).get("name"), "createdAt": e.get("created_at")}
+            for page in events for e in page if e.get("event") == "labeled"
+        ]
+
+    def main_runs(self, repo):
+        runs = gh_strict("run", "list", "-R", repo, "--branch", "main", "--limit", "20", "--json", "conclusion,status,createdAt")
+        if runs is None:
+            raise SourceError("HTTP 404")
+        return runs
