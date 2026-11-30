@@ -12,6 +12,22 @@ class BlockerReportFixtures(unittest.TestCase):
         self.assertIsNone(PRIVATE_DATA.search(content))
         return json.loads(content)
 
+    def test_common_root_matches_legacy_scenario(self):
+        source = self.load_fixture("report_input.json")
+        report = self.load_fixture("expected_report.json")
+        key = "propr:ornek-org/backend:access"
+        legacy = self.load_fixture("expected.json")["scenarios"]["s2-propr"]["blockers"]
+        legacy_root = next(row for row in legacy if row["blocker_key"] == key)
+        report_root = next(row for row in source["blockers"] if row["blocker_key"] == key)
+
+        # The report adds fields for cause evidence, stage, and project filtering.
+        report_fields = {"root_cause_basis", "stage", "escalation_step", "project_ids"}
+        self.assertEqual(
+            {field: value for field, value in report_root.items() if field not in report_fields},
+            legacy_root,
+        )
+        self.assertEqual(report["backlog_totals"][key], 27)
+
     def test_report_input_and_expected_rows(self):
         source = self.load_fixture("report_input.json")
         report = self.load_fixture("expected_report.json")

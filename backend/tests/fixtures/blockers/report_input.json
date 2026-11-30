@@ -9,16 +9,29 @@
       "primary_class": "altyapı",
       "root_cause_code": "gate.propr_access",
       "owner_kind": "role",
-      "owner_ref": "fixture-operator",
+      "owner_ref": "Team SAFe RTE",
       "root_team": "Team SAFe",
       "stage": "escalated",
       "escalation_step": 4,
       "age_hours": 26,
       "direct_waiting": 25,
-      "indirect_waiting": 0,
+      "indirect_waiting": 2,
       "backlog_waiting": 0,
       "project_ids": [
         "fixture-safeboard"
+      ],
+      "example": 4,
+      "tags": [],
+      "owner_team": "Team SAFe",
+      "assumptions": [
+        "V5",
+        "V7",
+        "V11"
+      ],
+      "waiting_teams": [
+        "Team A",
+        "Team B",
+        "Team SAFe"
       ]
     },
     {
