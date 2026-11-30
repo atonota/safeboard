@@ -46,7 +46,7 @@ Environment variables override the defaults:
 | `SAFEBOARD_PAPERCLIP_API` | `http://127.0.0.1:3100/api` |
 | `SAFEBOARD_COMPANY_ID` | the Paperclip company of the MVP |
 | `SAFEBOARD_PROJECT_ID` | the Paperclip project of the MVP |
-| `SAFEBOARD_REPOS` | `metafrappe/backend,metafrappe/frontend` |
+| `SAFEBOARD_REPOS` | `atonota/corecore,atonota/corecore-web` |
 | `SAFEBOARD_DATA_DIR` | `~/Library/Application Support/safeboard` |
 | `SAFEBOARD_STATIC_DIR` | `frontend/dist` |
 
