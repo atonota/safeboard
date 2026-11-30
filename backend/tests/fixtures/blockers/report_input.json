@@ -1,0 +1,206 @@
+{
+  "as_of": "2026-01-20T12:00:00Z",
+  "shared_root_scenario": "s2-propr",
+  "blockers": [
+    {
+      "blocker_key": "propr:ornek-org/backend:access",
+      "level": "common",
+      "root_cause_basis": "rule",
+      "primary_class": "altyapı",
+      "root_cause_code": "gate.propr_access",
+      "owner_kind": "role",
+      "owner_ref": "fixture-operator",
+      "root_team": "Team SAFe",
+      "stage": "escalated",
+      "escalation_step": 4,
+      "age_hours": 26,
+      "direct_waiting": 25,
+      "indirect_waiting": 0,
+      "backlog_waiting": 0,
+      "project_ids": [
+        "fixture-safeboard"
+      ]
+    },
+    {
+      "blocker_key": "issue:FIX-901",
+      "level": "issue",
+      "root_cause_basis": "rule",
+      "primary_class": "karar",
+      "root_cause_code": "gate.human_approval",
+      "owner_kind": "human",
+      "owner_ref": "fixture-reviewer",
+      "root_team": "Team B",
+      "stage": "owned",
+      "escalation_step": 0,
+      "age_hours": 48,
+      "direct_waiting": 2,
+      "indirect_waiting": 1,
+      "backlog_waiting": 0,
+      "project_ids": [
+        "fixture-safeboard"
+      ]
+    },
+    {
+      "blocker_key": "issue:FIX-902",
+      "level": "issue",
+      "root_cause_basis": "rule",
+      "primary_class": "kota",
+      "root_cause_code": "quota.pool_exhausted",
+      "owner_kind": "role",
+      "owner_ref": "fixture-coordinator",
+      "root_team": "Team SAFe",
+      "stage": "escalated",
+      "escalation_step": 2,
+      "age_hours": 12,
+      "direct_waiting": 3,
+      "indirect_waiting": 0,
+      "backlog_waiting": 0,
+      "project_ids": [
+        "fixture-relay"
+      ]
+    },
+    {
+      "blocker_key": "issue:FIX-903",
+      "level": "issue",
+      "root_cause_basis": "recorded",
+      "primary_class": "test",
+      "root_cause_code": "qual.ci_failed",
+      "owner_kind": "agent",
+      "owner_ref": "fixture-tester",
+      "root_team": "Team A",
+      "stage": "escalated",
+      "escalation_step": 2,
+      "age_hours": 36,
+      "direct_waiting": 4,
+      "indirect_waiting": 1,
+      "backlog_waiting": 0,
+      "project_ids": [
+        "fixture-relay"
+      ],
+      "recurrence_count": 3,
+      "warnings": [
+        "Kök, Paperclip özetinden farklı."
+      ]
+    },
+    {
+      "blocker_key": "issue:FIX-904",
+      "level": "issue",
+      "root_cause_basis": "rule",
+      "primary_class": "bağımlılık",
+      "root_cause_code": "dep.cross_team",
+      "owner_kind": "agent",
+      "owner_ref": "fixture-builder",
+      "root_team": "Team B",
+      "stage": "opened",
+      "escalation_step": 0,
+      "age_hours": 72,
+      "direct_waiting": 1,
+      "indirect_waiting": 1,
+      "backlog_waiting": 4,
+      "project_ids": [
+        "fixture-safeboard",
+        "fixture-catalog"
+      ]
+    },
+    {
+      "blocker_key": "issue:FIX-905",
+      "level": "issue",
+      "root_cause_basis": "rule",
+      "primary_class": "belirsiz tanım",
+      "root_cause_code": "proc.missing_criteria",
+      "owner_kind": "human",
+      "owner_ref": "fixture-planner",
+      "root_team": "Team B",
+      "stage": "owned",
+      "escalation_step": 0,
+      "age_hours": 24,
+      "direct_waiting": 1,
+      "indirect_waiting": 0,
+      "backlog_waiting": 0,
+      "project_ids": [
+        "fixture-catalog"
+      ]
+    },
+    {
+      "blocker_key": "issue:FIX-906",
+      "level": "issue",
+      "root_cause_basis": "rule",
+      "primary_class": "kapasite",
+      "root_cause_code": "cap.agent_paused",
+      "owner_kind": "role",
+      "owner_ref": "fixture-coordinator",
+      "root_team": "Team SAFe",
+      "stage": "escalated",
+      "escalation_step": 4,
+      "age_hours": 6,
+      "direct_waiting": 2,
+      "indirect_waiting": 0,
+      "backlog_waiting": 0,
+      "project_ids": [
+        "fixture-catalog"
+      ]
+    },
+    {
+      "blocker_key": "issue:FIX-907",
+      "level": "issue",
+      "root_cause_basis": "rule",
+      "primary_class": "süreç",
+      "root_cause_code": "proc.unassigned",
+      "owner_kind": "none",
+      "owner_ref": null,
+      "root_team": "Team A",
+      "stage": "opened",
+      "escalation_step": 0,
+      "age_hours": 60,
+      "direct_waiting": 1,
+      "indirect_waiting": 0,
+      "backlog_waiting": 1,
+      "project_ids": [
+        "fixture-relay"
+      ]
+    }
+  ],
+  "recurrence_openings": [
+    "2026-01-05T00:00:00Z",
+    "2026-01-14T08:00:00Z",
+    "2026-01-19T00:00:00Z"
+  ],
+  "detail_signals": {
+    "issue:FIX-903": {
+      "waiting": {
+        "direct": [
+          "FIX-920",
+          "FIX-921",
+          "FIX-922",
+          "FIX-923"
+        ],
+        "indirect": [
+          "FIX-924"
+        ]
+      },
+      "stage_history": [
+        {
+          "stage": "opened",
+          "at": "2026-01-19T00:00:00Z",
+          "actor": "fixture-rule"
+        },
+        {
+          "stage": "owned",
+          "at": "2026-01-19T02:00:00Z",
+          "actor": "fixture-tester"
+        },
+        {
+          "stage": "escalated",
+          "at": "2026-01-19T12:00:00Z",
+          "actor": "fixture-coordinator"
+        }
+      ],
+      "root_cause": {
+        "code": "qual.ci_failed",
+        "basis": "recorded",
+        "previous_rule_code": "unknown.unclassified",
+        "actor": "fixture-reviewer"
+      }
+    }
+  }
+}

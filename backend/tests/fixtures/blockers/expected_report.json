@@ -1,0 +1,255 @@
+{
+  "default": {
+    "sort": "most_blocked",
+    "rows": [
+      "propr:ornek-org/backend:access",
+      "issue:FIX-903",
+      "issue:FIX-902",
+      "issue:FIX-901",
+      "issue:FIX-906",
+      "issue:FIX-904",
+      "issue:FIX-907",
+      "issue:FIX-905"
+    ]
+  },
+  "expanded_rows": {
+    "propr:ornek-org/backend:access": [
+      "issue:FIX-201",
+      "issue:FIX-202",
+      "issue:FIX-203",
+      "issue:FIX-204",
+      "issue:FIX-205",
+      "issue:FIX-206",
+      "issue:FIX-207",
+      "issue:FIX-208",
+      "issue:FIX-209",
+      "issue:FIX-210",
+      "issue:FIX-211",
+      "issue:FIX-212",
+      "issue:FIX-213",
+      "issue:FIX-214",
+      "issue:FIX-215",
+      "issue:FIX-216",
+      "issue:FIX-217",
+      "issue:FIX-218",
+      "issue:FIX-219",
+      "issue:FIX-220",
+      "issue:FIX-221",
+      "issue:FIX-222",
+      "issue:FIX-223",
+      "issue:FIX-224",
+      "issue:FIX-225"
+    ]
+  },
+  "filters": {
+    "primary_class": {
+      "altyapı": [
+        "propr:ornek-org/backend:access"
+      ],
+      "test": [
+        "issue:FIX-903"
+      ],
+      "kota": [
+        "issue:FIX-902"
+      ],
+      "karar": [
+        "issue:FIX-901"
+      ],
+      "kapasite": [
+        "issue:FIX-906"
+      ],
+      "bağımlılık": [
+        "issue:FIX-904"
+      ],
+      "süreç": [
+        "issue:FIX-907"
+      ],
+      "belirsiz tanım": [
+        "issue:FIX-905"
+      ]
+    },
+    "team": {
+      "Team SAFe": [
+        "propr:ornek-org/backend:access",
+        "issue:FIX-902",
+        "issue:FIX-906"
+      ],
+      "Team A": [
+        "issue:FIX-903",
+        "issue:FIX-907"
+      ],
+      "Team B": [
+        "issue:FIX-901",
+        "issue:FIX-904",
+        "issue:FIX-905"
+      ]
+    },
+    "stage": {
+      "escalated": [
+        "propr:ornek-org/backend:access",
+        "issue:FIX-903",
+        "issue:FIX-902",
+        "issue:FIX-906"
+      ],
+      "owned": [
+        "issue:FIX-901",
+        "issue:FIX-905"
+      ],
+      "opened": [
+        "issue:FIX-904",
+        "issue:FIX-907"
+      ]
+    },
+    "owner_kind": {
+      "role": [
+        "propr:ornek-org/backend:access",
+        "issue:FIX-902",
+        "issue:FIX-906"
+      ],
+      "agent": [
+        "issue:FIX-903",
+        "issue:FIX-904"
+      ],
+      "human": [
+        "issue:FIX-901",
+        "issue:FIX-905"
+      ],
+      "none": [
+        "issue:FIX-907"
+      ]
+    },
+    "project": {
+      "fixture-safeboard": [
+        "propr:ornek-org/backend:access",
+        "issue:FIX-901",
+        "issue:FIX-904"
+      ],
+      "fixture-relay": [
+        "issue:FIX-903",
+        "issue:FIX-902",
+        "issue:FIX-907"
+      ],
+      "fixture-catalog": [
+        "issue:FIX-906",
+        "issue:FIX-904",
+        "issue:FIX-905"
+      ]
+    },
+    "common_only": {
+      "true": [
+        "propr:ornek-org/backend:access"
+      ],
+      "false": [
+        "propr:ornek-org/backend:access",
+        "issue:FIX-903",
+        "issue:FIX-902",
+        "issue:FIX-901",
+        "issue:FIX-906",
+        "issue:FIX-904",
+        "issue:FIX-907",
+        "issue:FIX-905"
+      ]
+    },
+    "include_backlog": {
+      "true": [
+        "propr:ornek-org/backend:access",
+        "issue:FIX-904",
+        "issue:FIX-903",
+        "issue:FIX-902",
+        "issue:FIX-901",
+        "issue:FIX-906",
+        "issue:FIX-907",
+        "issue:FIX-905"
+      ],
+      "false": [
+        "propr:ornek-org/backend:access",
+        "issue:FIX-903",
+        "issue:FIX-902",
+        "issue:FIX-901",
+        "issue:FIX-906",
+        "issue:FIX-904",
+        "issue:FIX-907",
+        "issue:FIX-905"
+      ]
+    }
+  },
+  "backlog_totals": {
+    "propr:ornek-org/backend:access": 25,
+    "issue:FIX-903": 5,
+    "issue:FIX-902": 3,
+    "issue:FIX-901": 3,
+    "issue:FIX-906": 2,
+    "issue:FIX-904": 6,
+    "issue:FIX-907": 2,
+    "issue:FIX-905": 1
+  },
+  "sorts": {
+    "age": [
+      "issue:FIX-904",
+      "issue:FIX-907",
+      "issue:FIX-901",
+      "issue:FIX-903",
+      "propr:ornek-org/backend:access",
+      "issue:FIX-905",
+      "issue:FIX-902",
+      "issue:FIX-906"
+    ],
+    "escalation_step": [
+      "propr:ornek-org/backend:access",
+      "issue:FIX-906",
+      "issue:FIX-903",
+      "issue:FIX-902",
+      "issue:FIX-901",
+      "issue:FIX-904",
+      "issue:FIX-907",
+      "issue:FIX-905"
+    ]
+  },
+  "details": {
+    "issue:FIX-903": {
+      "waiting": {
+        "direct": [
+          "FIX-920",
+          "FIX-921",
+          "FIX-922",
+          "FIX-923"
+        ],
+        "indirect": [
+          "FIX-924"
+        ]
+      },
+      "stage_history": [
+        {
+          "stage": "opened",
+          "at": "2026-01-19T00:00:00Z",
+          "actor": "fixture-rule"
+        },
+        {
+          "stage": "owned",
+          "at": "2026-01-19T02:00:00Z",
+          "actor": "fixture-tester"
+        },
+        {
+          "stage": "escalated",
+          "at": "2026-01-19T12:00:00Z",
+          "actor": "fixture-coordinator"
+        }
+      ],
+      "root_cause": {
+        "code": "qual.ci_failed",
+        "basis": "recorded",
+        "previous_rule_code": "unknown.unclassified",
+        "actor": "fixture-reviewer"
+      },
+      "actions": [
+        "escalate_next",
+        "assign_agent",
+        "wake_agent",
+        "customer_question",
+        "kaizen_candidate",
+        "root_cause_record",
+        "open_link"
+      ]
+    }
+  }
+}
