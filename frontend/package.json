@@ -11,10 +11,12 @@
     "dev": "vite",
     "prebuild": "npm run font",
     "build": "vite build",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test",
+    "test:quick": "playwright test --project=chromium-320"
   },
   "devDependencies": {
-    "@playwright/test": "1.58.2",
+    "@playwright/test": "1.65.1",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "typescript": "7.0.2",

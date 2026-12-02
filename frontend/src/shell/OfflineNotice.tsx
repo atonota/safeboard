@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { flushSync } from 'react-dom';
 
 const MESSAGES = {
   tr: { title: 'Çevrimdışısınız.', body: 'İnternet bağlantısı yok. Pano son okunan veriyi gösteriyor.' },
@@ -6,11 +7,23 @@ const MESSAGES = {
 } as const;
 
 function subscribe(onChange: () => void) {
-  addEventListener('online', onChange);
-  addEventListener('offline', onChange);
+  const updateNotice = () => {
+    const notice = document.querySelector('.offline');
+    const before = notice?.getBoundingClientRect().height ?? 0;
+    const scrollTop = window.scrollY;
+
+    // Keep the same content in view even at scroll position zero.
+    flushSync(onChange);
+    const delta = (notice?.getBoundingClientRect().height ?? 0) - before;
+    if (delta !== 0) {
+      window.scrollTo({ top: scrollTop + delta, behavior: 'instant' });
+    }
+  };
+  addEventListener('online', updateNotice);
+  addEventListener('offline', updateNotice);
   return () => {
-    removeEventListener('online', onChange);
-    removeEventListener('offline', onChange);
+    removeEventListener('online', updateNotice);
+    removeEventListener('offline', updateNotice);
   };
 }
 

@@ -833,6 +833,84 @@
     }
    ],
    "rte_reports": []
+  },
+  {
+   "id": 16,
+   "title": "Uzun soru reddedilir",
+   "design_sections": [
+    "4.4"
+   ],
+   "first_request_id": 1601,
+   "blocker": {
+    "blocker_id": "issue:DEMO-1601@2026-03-17T08:00:00Z",
+    "blocker_key": "issue:DEMO-1601",
+    "root_issue_id": "DEMO-1601",
+    "root_issue_team": "team_x",
+    "owner_kind": "human",
+    "owner_ref": "kisi-demo-1",
+    "owner_team": "team_x",
+    "escalation_step": 0,
+    "root_cause_code": "gate.human_question"
+   },
+   "kaizen_items": [],
+   "resolved_interaction_ids": [],
+   "presses": [
+    {
+     "step": 1,
+     "at": "2026-03-17T09:00:00Z",
+     "user": {
+      "kind": "local",
+      "login": "local"
+     },
+     "origin": "http://127.0.0.1:3195",
+     "button": "Müşteriye sor",
+     "action_type": "customer_question",
+     "blocker_id": "issue:DEMO-1601@2026-03-17T08:00:00Z",
+     "body": {
+      "question_text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     }
+    }
+   ],
+   "rte_reports": []
+  },
+  {
+   "id": 17,
+   "title": "Boş soru reddedilir",
+   "design_sections": [
+    "4.4"
+   ],
+   "first_request_id": 1701,
+   "blocker": {
+    "blocker_id": "issue:DEMO-1701@2026-03-18T08:00:00Z",
+    "blocker_key": "issue:DEMO-1701",
+    "root_issue_id": "DEMO-1701",
+    "root_issue_team": "team_x",
+    "owner_kind": "human",
+    "owner_ref": "kisi-demo-1",
+    "owner_team": "team_x",
+    "escalation_step": 0,
+    "root_cause_code": "gate.human_question"
+   },
+   "kaizen_items": [],
+   "resolved_interaction_ids": [],
+   "presses": [
+    {
+     "step": 1,
+     "at": "2026-03-18T09:00:00Z",
+     "user": {
+      "kind": "local",
+      "login": "local"
+     },
+     "origin": "http://127.0.0.1:3195",
+     "button": "Müşteriye sor",
+     "action_type": "customer_question",
+     "blocker_id": "issue:DEMO-1701@2026-03-18T08:00:00Z",
+     "body": {
+      "question_text": ""
+     }
+    }
+   ],
+   "rte_reports": []
   }
  ]
 }

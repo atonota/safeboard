@@ -130,3 +130,7 @@ main { max-width: var(--sb-content-max); margin: 0 auto; padding: var(--sb-space
 @media (min-width: 768px) {
   .umbrella-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+.groups { display: grid; gap: var(--sb-space-3); }
+@media (min-width: 640px) { .groups { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+#iptal-not:empty, #iptal-ozet:empty { display: none; }
+.groups .l { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sb-space-1) var(--sb-space-2); }

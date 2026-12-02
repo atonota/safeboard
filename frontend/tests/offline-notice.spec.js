@@ -54,3 +54,15 @@ test('320 px: offline notice is fully visible when the connection drops', async 
   await expectNoticeVisible(page);
   await context.setOffline(false);
 });
+
+test('320 px: the third card stays in place when the connection drops at the top', async ({ page, context }) => {
+  await page.goto('/');
+  await expect(page.locator('#ago')).not.toHaveText('Yükleniyor');
+  await page.waitForFunction(() => document.documentElement.style.getPropertyValue('--sb-sticky-h'));
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  const card = page.locator('main .card').nth(2);
+  const before = (await card.boundingBox()).y;
+  await context.setOffline(true);
+  await expectNoticeVisible(page);
+  expect(Math.abs((await card.boundingBox()).y - before), 'content moved at the top').toBeLessThanOrEqual(1);
+});
