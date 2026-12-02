@@ -96,3 +96,11 @@ class StoppedGroupsApiTest(unittest.TestCase):
                 urlopen.side_effect = [io.BytesIO(json.dumps(data).encode())
                                        for data in (issues, runs)]
                 self.assertEqual(self.request(), (502, {"error": "Paperclip verisi okunamadı."}))
+
+    def test_umbrella_runs_route_is_not_part_of_this_change(self):
+        # The umbrella-runs endpoint belongs to PR #16. This branch only adds stopped groups.
+        handler = Mock()
+        handler.path = "/api/umbrella-runs"
+        server.H.do_GET(handler)
+        self.assertEqual(handler.send.call_args.args[0], 404)
+        self.assertFalse(hasattr(server, "umbrella_runs"))

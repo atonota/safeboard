@@ -98,7 +98,7 @@ test("shows one record per cause and opens it with the keyboard", async ({ page 
   await expect(first).toContainText("Uzun başlıklı örnek duran iş 3001");
   await expect(first).toContainText("28 Kasım 2026 Cumartesi, 19:13 UTC");
   await expect(list.getByRole("listitem").last()).toContainText("AJA-3009");
-  await expect(button.locator(".umbrella-chevron")).toHaveCSS("transition-timing-function", "cubic-bezier(0.65, 0, 0.35, 1)");
+  await expect(button.locator(".stopped-chevron")).toHaveCSS("transition-timing-function", "cubic-bezier(0.65, 0, 0.35, 1)");
   // The measures tell two records with the same code apart for screen readers.
   await expect(button).toHaveAccessibleDescription(/Duran iş sayısı\s*9/);
 
@@ -144,7 +144,7 @@ test("shows one record per cause and opens it with the keyboard", async ({ page 
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(button.locator(".umbrella-chevron")).toHaveCSS("transition-duration", "0s");
+  await expect(button.locator(".stopped-chevron")).toHaveCSS("transition-duration", "0s");
 });
 
 test.describe("touch", () => {
@@ -171,6 +171,12 @@ test("writes a plain sentence when a stop time is missing", async ({ page }) => 
   await expect(measure(rows, "Son durma")).toHaveText("Kayıtlı değil");
   await rows.getByRole("button").click();
   await expect(await detailsOf(rows)).toContainText("Durma anı: Kayıtlı değil");
+});
+
+test("shows no umbrella run section in this change", async ({ page }) => {
+  await openBoard(page);
+  await expect(page.locator("#umbrella")).toHaveCount(0);
+  await expect(page.locator(".umbrella-toggle")).toHaveCount(0);
 });
 
 test("says so when nothing stopped", async ({ page }) => {
