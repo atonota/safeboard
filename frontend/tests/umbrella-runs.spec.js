@@ -72,9 +72,10 @@ test("shows the seven measures and opens details with the keyboard", async ({ pa
   await expect(section.getByText("Gün sınırı UTC saatine göredir.")).toBeVisible();
   await expect(section.locator("footer")).toContainText("28 Kasım 2026 Cumartesi");
   await expect(section.locator("footer")).toContainText("23:59");
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  const { width } = page.viewportSize();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   await expectReadable(section);
-  await section.screenshot({ path: info.outputPath("umbrella-runs-320.png") });
+  await section.screenshot({ path: info.outputPath(`umbrella-runs-${width}.png`) });
   await page.keyboard.press("Space");
   await expect(button).toHaveAttribute("aria-expanded", "false");
   await page.emulateMedia({ reducedMotion: "reduce" });
