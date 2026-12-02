@@ -1,0 +1,62 @@
+{
+ "path": "/api/blockers/issue:DEMO-901@2026-03-10T08:00:00Z/assignable-agents",
+ "agents": [
+  {
+   "id": "agent-demo-dev-9",
+   "name": "Team Y Demo Dev 9",
+   "status": "running"
+  },
+  {
+   "id": "agent-demo-dev-1",
+   "name": "Team X Demo Dev 1",
+   "status": "idle"
+  },
+  {
+   "id": "agent-demo-dev-5",
+   "name": "Team X Demo Dev 5",
+   "status": "paused"
+  },
+  {
+   "id": "agent-demo-po-y",
+   "name": "Team Y Demo PO",
+   "status": "error"
+  },
+  {
+   "id": "agent-demo-po-x",
+   "name": "Team X Demo PO",
+   "status": "idle"
+  }
+ ],
+ "response": {
+  "status": 200,
+  "body": {
+   "blocker_id": "issue:DEMO-901@2026-03-10T08:00:00Z",
+   "groups": [
+    {
+     "team": "Team X",
+     "is_root_team": true,
+     "agents": [
+      {
+       "agent_id": "agent-demo-po-x",
+       "name": "Team X Demo PO"
+      }
+     ]
+    },
+    {
+     "team": "Team Y",
+     "is_root_team": false,
+     "agents": [
+      {
+       "agent_id": "agent-demo-dev-9",
+       "name": "Team Y Demo Dev 9"
+      },
+      {
+       "agent_id": "agent-demo-po-y",
+       "name": "Team Y Demo PO"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
