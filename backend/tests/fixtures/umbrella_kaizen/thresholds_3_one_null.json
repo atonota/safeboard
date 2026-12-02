@@ -1,0 +1,13 @@
+{
+  "note": "Sahte ayar dosyası. Koşu eşiği doludur, oran eşiği boştur. Sayı yalnız test içindir.",
+  "fake": true,
+  "version": 0,
+  "kaizenRules": {
+    "rules": {
+      "umbrella_overrun": {
+        "runsPerDayOver": 20,
+        "newResultRatePercentUnder": null
+      }
+    }
+  }
+}

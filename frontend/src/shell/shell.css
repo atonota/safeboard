@@ -21,7 +21,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .nav a { color: var(--sb-ink-2); font-size: var(--sb-fs-sm); white-space: nowrap; padding: 0 var(--sb-space-3); min-height: var(--sb-control-h); display: inline-flex; align-items: center; border-radius: var(--sb-radius-control); }
 .nav a:hover { background: var(--sb-surface-2); color: var(--sb-ink); text-decoration: none; }
 .nav a[aria-current="true"] { background: var(--sb-surface-3); color: var(--sb-ink); font-weight: 600; }
-.ctl { display: flex; align-items: center; gap: var(--sb-space-2); margin-left: auto; }
+.ctl { display: flex; flex-wrap: wrap; min-width: 0; align-items: center; gap: var(--sb-space-2); margin-left: auto; }
 .live { display: inline-flex; align-items: center; gap: var(--sb-space-2); font-size: var(--sb-fs-sm); color: var(--sb-ink-2); min-width: 0; }
 #ago { display: inline-block; overflow-wrap: break-word; font-variant-numeric: tabular-nums; }
 .dot { width: var(--sb-space-2); height: var(--sb-space-2); border-radius: 50%; background: var(--sb-good); flex: none; }

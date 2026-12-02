@@ -4,6 +4,7 @@ import json
 import os
 import re
 import threading
+from collections import Counter, defaultdict
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
@@ -13,9 +14,14 @@ from safeboard.collect import paperclip as pc
 from safeboard.flow.board import summary
 from safeboard.flow.burndown import burndown as burndown_calc
 from safeboard.pi import sprint
+from safeboard.timeutil import ts
+from safeboard.umbrella_runs import ACTIVITY_ACTIONS, calculate_umbrella_runs
 from safeboard.web.cache import cached, drop
 
 LOCAL = dt.datetime.now().astimezone().tzinfo
+_ACTIVITY_TTL = float("inf")
+_MISSING_CREATION_TTL_SECONDS = 5 * 60
+_ACTIVITY_PREFIX = "umbrella-runs:activity:"
 
 
 def machine():
@@ -33,6 +39,75 @@ def burndown(team="Hepsi"):
     issues = pc.project_issues(cached("raw:issues", 20, pc.all_issues))
     agents = {a["id"]: a["name"] for a in cached("raw:agents", 60, pc.all_agents)}
     return burndown_calc(issues, agents, sprint.sprint_conf(), team, dt.datetime.now(LOCAL).date(), LOCAL)
+
+
+def _umbrella_activity(issue_id, actions):
+    return [
+        event for event in pc.issue_activity(issue_id)
+        if event["entityType"] == "issue" and event["action"] in actions
+    ]
+
+
+def _child_creation_ttl(events):
+    if any(event["action"] == "issue.created" for event in events):
+        return _ACTIVITY_TTL
+    return _MISSING_CREATION_TTL_SECONDS
+
+
+def umbrella_runs():
+    issues, issues_complete = pc.read_all_issues()
+    project = {issue["id"]: issue for issue in pc.project_issues(issues)}
+    children = Counter(issue.get("parentId") for issue in issues)
+    agents = {agent["id"]: agent["name"] for agent in pc.all_agents()}
+    runs = pc.recent_runs()
+    successful_runs = defaultdict(set)
+    for run in runs:
+        issue_id = run["issueId"]
+        if run["status"] == "succeeded" and issue_id in project and children[issue_id]:
+            successful_runs[issue_id].add(run["id"])
+
+    activity = []
+    for issue in issues:
+        issue_id = issue["id"]
+        own_runs = successful_runs.get(issue_id)
+        parent_has_runs = issue.get("parentId") in successful_runs
+        if own_runs:
+            # Only an umbrella's own successful runs can change its calculation history.
+            events = cached(
+                f"{_ACTIVITY_PREFIX}{issue_id}",
+                _child_creation_ttl if parent_has_runs else _ACTIVITY_TTL,
+                lambda: _umbrella_activity(issue_id, ACTIVITY_ACTIONS),
+                allow_stale=False, version=frozenset(own_runs),
+            )
+        elif parent_has_runs:
+            # A creation event is immutable once it becomes visible.
+            events = cached(
+                f"{_ACTIVITY_PREFIX}{issue_id}", _child_creation_ttl,
+                lambda: _umbrella_activity(issue_id, {"issue.created"}), allow_stale=False,
+            )
+        else:
+            continue
+        activity.extend(events)
+    relevant_issues = [
+        issue for issue in issues if issue["id"] in project or issue.get("parentId") in project
+    ]
+    items = []
+    for item in calculate_umbrella_runs(relevant_issues, runs, activity):
+        issue_id = item["issueId"]
+        if issue_id in project:
+            issue = project[issue_id]
+            item.update(title=issue["title"], ownerName=agents.get(issue.get("assigneeAgentId")),
+                        childCount=children[issue_id])
+            items.append({key: value for key, value in item.items() if key != "dailyGroups"})
+    items.sort(key=lambda item: -item["total"])
+    times = [ts(run.get("startedAt") or run["createdAt"]).astimezone(dt.timezone.utc) for run in runs]
+    return {
+        "items": items,
+        "issuesComplete": issues_complete,
+        "missingPriorStatusCount": sum(item["missingPriorStatusCount"] for item in items),
+        "firstRunAt": min(times).isoformat() if times else None,
+        "lastRunAt": max(times).isoformat() if times else None,
+    }
 
 
 STATIC = {
@@ -96,6 +171,13 @@ class H(BaseHTTPRequestHandler):
                 data = cached("bd:" + team, 25, lambda: burndown(team))
             except Exception as e:
                 data = {"error": f"Burndown hesaplanamadı: {e}"}
+            return self.send(200, json.dumps(data, ensure_ascii=False).encode(), "application/json")
+        if urlparse(self.path).path == "/api/umbrella-runs":
+            try:
+                data = cached("umbrella-runs", 25, umbrella_runs, allow_stale=False)
+            except (OSError, ValueError, KeyError, TypeError):
+                data = {"error": "Paperclip verisi okunamadı."}
+                return self.send(502, json.dumps(data, ensure_ascii=False).encode(), "application/json")
             return self.send(200, json.dumps(data, ensure_ascii=False).encode(), "application/json")
         self.send(404, b"not found", "text/plain")
 
