@@ -1,0 +1,291 @@
+[
+  {
+    "id": "act-u1-2359-comment",
+    "actorType": "agent",
+    "actorId": "agent-ornek-1",
+    "action": "issue.comment_added",
+    "entityType": "issue",
+    "entityId": "issue-u1",
+    "agentId": "agent-ornek-1",
+    "runId": "run-u1-2359",
+    "details": {
+      "identifier": "ORN-100",
+      "commentId": "comment-ornek-1",
+      "bodySnippet": "Örnek yorum."
+    },
+    "createdAt": "2026-01-11T00:03:00.000Z"
+  },
+  {
+    "id": "act-u2-newchild-created",
+    "actorType": "agent",
+    "actorId": "agent-ornek-1",
+    "action": "issue.created",
+    "entityType": "issue",
+    "entityId": "issue-u2-c2",
+    "agentId": "agent-ornek-1",
+    "runId": "run-u2-newchild",
+    "details": {
+      "identifier": "ORN-202",
+      "title": "Örnek alt iş 3",
+      "status": "todo"
+    },
+    "createdAt": "2026-01-15T09:03:00.000Z"
+  },
+  {
+    "id": "act-u2-status-changed",
+    "actorType": "agent",
+    "actorId": "agent-ornek-1",
+    "action": "issue.updated",
+    "entityType": "issue",
+    "entityId": "issue-u2",
+    "agentId": "agent-ornek-1",
+    "runId": "run-u2-status",
+    "details": {
+      "identifier": "ORN-200",
+      "status": "in_progress",
+      "changes": {
+        "status": {
+          "from": "blocked",
+          "to": "in_progress"
+        }
+      },
+      "_previous": {
+        "status": "blocked"
+      }
+    },
+    "createdAt": "2026-01-15T10:03:00.000Z"
+  },
+  {
+    "id": "act-u2-doc-written",
+    "actorType": "agent",
+    "actorId": "agent-ornek-1",
+    "action": "issue.document_created",
+    "entityType": "issue",
+    "entityId": "issue-u2",
+    "agentId": "agent-ornek-1",
+    "runId": "run-u2-doc",
+    "details": {
+      "key": "ornek-belge",
+      "title": "Örnek belge",
+      "format": "markdown",
+      "documentId": "document-ornek-1",
+      "revisionNumber": 1
+    },
+    "createdAt": "2026-01-15T11:03:00.000Z"
+  },
+  {
+    "id": "act-u2-doc-comment",
+    "actorType": "agent",
+    "actorId": "agent-ornek-1",
+    "action": "issue.comment_added",
+    "entityType": "issue",
+    "entityId": "issue-u2",
+    "agentId": "agent-ornek-1",
+    "runId": "run-u2-doc",
+    "details": {
+      "identifier": "ORN-200",
+      "commentId": "comment-ornek-2",
+      "bodySnippet": "Örnek yorum."
+    },
+    "createdAt": "2026-01-15T11:04:00.000Z"
+  },
+  {
+    "id": "act-u2-newchild-2-created",
+    "actorType": "agent",
+    "actorId": "agent-ornek-1",
+    "action": "issue.created",
+    "entityType": "issue",
+    "entityId": "issue-u2-c3",
+    "agentId": "agent-ornek-1",
+    "runId": "run-u2-newchild-2",
+    "details": {
+      "identifier": "ORN-203",
+      "title": "Örnek alt iş 4",
+      "status": "todo"
+    },
+    "createdAt": "2026-01-15T12:03:00.000Z"
+  },
+  {
+    "id": "act-u2-status-2-changed",
+    "actorType": "agent",
+    "actorId": "agent-ornek-1",
+    "action": "issue.updated",
+    "entityType": "issue",
+    "entityId": "issue-u2",
+    "agentId": "agent-ornek-1",
+    "runId": "run-u2-status-2",
+    "details": {
+      "identifier": "ORN-200",
+      "status": "in_review",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "in_review"
+        }
+      },
+      "_previous": {
+        "status": "in_progress"
+      }
+    },
+    "createdAt": "2026-01-16T08:03:00.000Z"
+  },
+  {
+    "id": "act-u2-comment-checkout",
+    "actorType": "agent",
+    "actorId": "agent-ornek-1",
+    "action": "issue.updated",
+    "entityType": "issue",
+    "entityId": "issue-u2",
+    "agentId": "agent-ornek-1",
+    "runId": "run-u2-comment",
+    "details": {
+      "identifier": "ORN-200",
+      "changes": {
+        "checkoutRunId": {
+          "from": null,
+          "to": "run-u2-comment"
+        }
+      },
+      "_previous": {
+        "checkoutRunId": null
+      }
+    },
+    "createdAt": "2026-01-16T09:02:06.000Z"
+  },
+  {
+    "id": "act-u2-comment-comment",
+    "actorType": "agent",
+    "actorId": "agent-ornek-1",
+    "action": "issue.comment_added",
+    "entityType": "issue",
+    "entityId": "issue-u2",
+    "agentId": "agent-ornek-1",
+    "runId": "run-u2-comment",
+    "details": {
+      "identifier": "ORN-200",
+      "commentId": "comment-ornek-3",
+      "bodySnippet": "Örnek yorum."
+    },
+    "createdAt": "2026-01-16T09:02:40.000Z"
+  },
+  {
+    "id": "act-u2-user-status",
+    "actorType": "user",
+    "actorId": "user-ornek-1",
+    "action": "issue.updated",
+    "entityType": "issue",
+    "entityId": "issue-u2",
+    "agentId": null,
+    "runId": null,
+    "details": {
+      "identifier": "ORN-200",
+      "status": "in_progress",
+      "changes": {
+        "status": {
+          "from": "in_review",
+          "to": "in_progress"
+        }
+      },
+      "_previous": {
+        "status": "in_review"
+      }
+    },
+    "createdAt": "2026-01-16T09:02:30.000Z"
+  },
+  {
+    "id": "act-u2-c1-own-status",
+    "actorType": "agent",
+    "actorId": "agent-ornek-1",
+    "action": "issue.updated",
+    "entityType": "issue",
+    "entityId": "issue-u2-c1",
+    "agentId": "agent-ornek-1",
+    "runId": "run-u2-c1-own",
+    "details": {
+      "identifier": "ORN-201",
+      "status": "done",
+      "changes": {
+        "status": {
+          "from": "todo",
+          "to": "done"
+        }
+      },
+      "_previous": {
+        "status": "todo"
+      }
+    },
+    "createdAt": "2026-01-16T09:02:50.000Z"
+  },
+  {
+    "id": "act-u2-noreason-comment",
+    "actorType": "agent",
+    "actorId": "agent-ornek-1",
+    "action": "issue.comment_added",
+    "entityType": "issue",
+    "entityId": "issue-u2",
+    "agentId": "agent-ornek-1",
+    "runId": "run-u2-noreason",
+    "details": {
+      "identifier": "ORN-200",
+      "commentId": "comment-ornek-4",
+      "bodySnippet": "Örnek yorum."
+    },
+    "createdAt": "2026-01-16T11:03:00.000Z"
+  },
+  {
+    "id": "act-u3-failed-child-created",
+    "actorType": "agent",
+    "actorId": "agent-ornek-1",
+    "action": "issue.created",
+    "entityType": "issue",
+    "entityId": "issue-u3-c2",
+    "agentId": "agent-ornek-1",
+    "runId": "run-u3-failed-child",
+    "details": {
+      "identifier": "ORN-302",
+      "title": "Örnek alt iş 6",
+      "status": "todo"
+    },
+    "createdAt": "2026-01-20T12:03:00.000Z"
+  },
+  {
+    "id": "act-u3-ok-status",
+    "actorType": "agent",
+    "actorId": "agent-ornek-1",
+    "action": "issue.updated",
+    "entityType": "issue",
+    "entityId": "issue-u3",
+    "agentId": "agent-ornek-1",
+    "runId": "run-u3-ok",
+    "details": {
+      "identifier": "ORN-300",
+      "status": "in_progress",
+      "changes": {
+        "status": {
+          "from": "todo",
+          "to": "in_progress"
+        }
+      },
+      "_previous": {
+        "status": "todo"
+      }
+    },
+    "createdAt": "2026-01-21T09:03:00.000Z"
+  },
+  {
+    "id": "act-n1-own-comment",
+    "actorType": "agent",
+    "actorId": "agent-ornek-1",
+    "action": "issue.comment_added",
+    "entityType": "issue",
+    "entityId": "issue-n1",
+    "agentId": "agent-ornek-1",
+    "runId": "run-n1-own",
+    "details": {
+      "identifier": "ORN-500",
+      "commentId": "comment-ornek-5",
+      "bodySnippet": "Örnek yorum."
+    },
+    "createdAt": "2026-01-22T09:03:00.000Z"
+  }
+]
