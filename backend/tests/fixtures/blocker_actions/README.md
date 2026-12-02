@@ -8,13 +8,14 @@ Bu veri sahtedir. Veri gerçek kayıttan alınmadı. Veride gerçek ajan adı, g
 
 | Dosya | İçinde ne var? |
 | --- | --- |
-| `cases.json` | On beş durumun girdisi. |
+| `cases.json` | On yedi durumun girdisi. |
 | `fake_paperclip.json` | Sahte Paperclip yanıtları. |
-| `expected_events.json` | On beş durumun beklenen sonucu ve defter olayları. |
+| `expected_events.json` | Beklenen sonuçlar, ayrıntı yanıtları ve defter olayları. |
+| `assignable_agents.json` | Sahte ajan listesi ve beklenen yanıt. |
 
 Testi `backend/tests/test_blocker_actions_fixtures.py` dosyası koşar.
 
-## On beş durum
+## On yedi durum
 
 | No | Durum | Beklenen sonuç |
 | --- | --- | --- |
@@ -33,6 +34,10 @@ Testi `backend/tests/test_blocker_actions_fixtures.py` dosyası koşar.
 | 13 | Açık Kaizen adayı varken "Kaizen adayı yap" basılır. | Yalnız kanıt eklenir. |
 | 14 | "Kök nedeni kaydet" sözlükte olmayan kodla basılır. | Yanıt `400` olur. Satır ve olay açılmaz. |
 | 15 | "Paperclip'te aç" ve "GitHub'da aç" basılır. | Backend'e istek gitmez. Deftere olay yazılmaz. |
+| 16 | Kullanıcı 1001 karakterlik soru gönderir. | Yanıt `422` ve `question_too_long` olur. |
+| 17 | Kullanıcı boş soru gönderir. | Yanıt `422` ve `question_empty` olur. |
+
+16. ve 17. durumlarda istek satırı ve olay açılmaz.
 
 12. durumda ikinci basış RTE sonucu bildirmeden önce gelir. Üçüncü basış kart açıldıktan sonra gelir. İki basışta da backend ilk isteği döner.
 

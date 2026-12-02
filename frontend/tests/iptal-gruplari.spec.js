@@ -2,6 +2,8 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
+test.use({ serviceWorkers: "block" });
+
 const DATA = JSON.parse(readFileSync(new URL("./fixtures/data.json", import.meta.url), "utf8"));
 
 async function open(page, data = DATA) {

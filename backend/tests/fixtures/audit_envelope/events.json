@@ -1,0 +1,537 @@
+{
+  "fake": true,
+  "note": "Bu veri sahtedir. Kimlikler ve adlar uydurmadır.",
+  "allowlists": {
+    "run.queued": [],
+    "run.started": [],
+    "run.finished": [
+      "status",
+      "errorCode",
+      "exitCode",
+      "retryOfRunId"
+    ],
+    "event.corrected": [
+      "fields"
+    ],
+    "event.linked": [
+      "target_event_uid"
+    ],
+    "quota.account_full": [],
+    "action.requested": [
+      "action_type"
+    ]
+  },
+  "aliases_before": [
+    {
+      "alias": "kisi-1",
+      "tailscale_name": "ornek-kisi-bir"
+    },
+    {
+      "alias": "kisi-2",
+      "tailscale_name": null
+    }
+  ],
+  "legacy_rows": [
+    {
+      "account_certainty": null,
+      "account_ref": null,
+      "action": "issue.status_changed",
+      "actor_id": "ajan-0007",
+      "actor_kind": "agent",
+      "actor_role": null,
+      "causation_id": null,
+      "corrects_event_uid": null,
+      "correlation_id": null,
+      "event_uid": null,
+      "id": 1,
+      "issue_id": "is-0042",
+      "model": null,
+      "observed_after": null,
+      "occurred_at": "2026-11-27T08:00:00.000Z",
+      "outcome": null,
+      "payload": {
+        "from": "todo",
+        "to": "in_progress"
+      },
+      "pr_ref": null,
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "recorded_at": "2026-11-27T08:00:05.000Z",
+      "requirement_id": null,
+      "run_id": null,
+      "schema_version": 1,
+      "source": "paperclip",
+      "source_code": null,
+      "source_ref": "etkinlik-0001",
+      "team": "team_b",
+      "time_basis": null,
+      "objects": [],
+      "row_hash": "0871334d18db5bb33511878c15ae81572f36bb6846aa8616fa3eb13b85a22dca"
+    },
+    {
+      "account_certainty": null,
+      "account_ref": null,
+      "action": "issue.status_changed",
+      "actor_id": "ajan-0007",
+      "actor_kind": "agent",
+      "actor_role": null,
+      "causation_id": null,
+      "corrects_event_uid": null,
+      "correlation_id": null,
+      "event_uid": null,
+      "id": 2,
+      "issue_id": "is-0042",
+      "model": null,
+      "observed_after": null,
+      "occurred_at": "2026-11-27T08:40:00.000Z",
+      "outcome": null,
+      "payload": {
+        "from": "in_progress",
+        "to": "in_review"
+      },
+      "pr_ref": null,
+      "prev_hash": "0871334d18db5bb33511878c15ae81572f36bb6846aa8616fa3eb13b85a22dca",
+      "recorded_at": "2026-11-27T08:40:05.000Z",
+      "requirement_id": null,
+      "run_id": null,
+      "schema_version": 1,
+      "source": "paperclip",
+      "source_code": null,
+      "source_ref": "etkinlik-0002",
+      "team": "team_b",
+      "time_basis": null,
+      "objects": [],
+      "row_hash": "723eb69cb1fc711ac33f6a94a1f19f0cf6672b2d8ccad9cf303a0b9b93034e5a"
+    }
+  ],
+  "calls": [
+    {
+      "call": 1,
+      "cases": [
+        1,
+        3
+      ],
+      "recorded_at": "2026-11-28T09:01:10.000Z",
+      "board_user": null,
+      "objects": [],
+      "event": {
+        "account_certainty": "pool_order",
+        "account_ref": "hesap-03",
+        "action": "run.queued",
+        "actor_id": "ajan-0007",
+        "actor_kind": "agent",
+        "actor_role": "developer",
+        "causation_id": null,
+        "corrects_event_uid": null,
+        "correlation_id": "is-0001",
+        "event_uid": "paperclip:run:kosu-0020:queued",
+        "issue_id": "is-0042",
+        "model": "ornek-model-1",
+        "observed_after": null,
+        "occurred_at": "2026-11-28T09:00:00.000Z",
+        "outcome": null,
+        "payload": {},
+        "pr_ref": null,
+        "requirement_id": null,
+        "run_id": "kosu-0020",
+        "source": "paperclip",
+        "source_code": null,
+        "source_ref": "kosu-0020",
+        "team": "team_b",
+        "time_basis": "source"
+      }
+    },
+    {
+      "call": 2,
+      "cases": [
+        1,
+        3
+      ],
+      "recorded_at": "2026-11-28T09:01:10.000Z",
+      "board_user": null,
+      "objects": [],
+      "event": {
+        "account_certainty": "pool_order",
+        "account_ref": "hesap-03",
+        "action": "run.started",
+        "actor_id": "ajan-0007",
+        "actor_kind": "agent",
+        "actor_role": "developer",
+        "causation_id": null,
+        "corrects_event_uid": null,
+        "correlation_id": "is-0001",
+        "event_uid": "paperclip:run:kosu-0020:started",
+        "issue_id": "is-0042",
+        "model": "ornek-model-1",
+        "observed_after": null,
+        "occurred_at": "2026-11-28T09:00:30.000Z",
+        "outcome": null,
+        "payload": {},
+        "pr_ref": null,
+        "requirement_id": null,
+        "run_id": "kosu-0020",
+        "source": "paperclip",
+        "source_code": null,
+        "source_ref": "kosu-0020",
+        "team": "team_b",
+        "time_basis": "source"
+      }
+    },
+    {
+      "call": 3,
+      "cases": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "recorded_at": "2026-11-28T09:15:40.000Z",
+      "board_user": null,
+      "objects": [
+        {
+          "object_kind": "issue",
+          "object_id": "is-0042",
+          "link_basis": "explicit"
+        },
+        {
+          "object_kind": "pr",
+          "object_id": "ornek/depo#42",
+          "link_basis": "explicit"
+        },
+        {
+          "object_kind": "requirement",
+          "object_id": "G-7",
+          "link_basis": "inferred"
+        }
+      ],
+      "event": {
+        "account_certainty": "pool_order",
+        "account_ref": "hesap-03",
+        "action": "run.finished",
+        "actor_id": "ajan-0007",
+        "actor_kind": "agent",
+        "actor_role": "developer",
+        "causation_id": null,
+        "corrects_event_uid": null,
+        "correlation_id": "is-0001",
+        "event_uid": "paperclip:run:kosu-0020:finished",
+        "issue_id": "is-0042",
+        "model": "ornek-model-1",
+        "observed_after": null,
+        "occurred_at": "2026-11-28T09:14:02.000Z",
+        "outcome": "succeeded",
+        "payload": {
+          "status": "succeeded",
+          "errorCode": null,
+          "exitCode": 0,
+          "retryOfRunId": null
+        },
+        "pr_ref": "ornek/depo#42",
+        "requirement_id": "G-7",
+        "run_id": "kosu-0020",
+        "source": "paperclip",
+        "source_code": null,
+        "source_ref": "kosu-0020",
+        "team": "team_b",
+        "time_basis": "source"
+      }
+    },
+    {
+      "call": 4,
+      "cases": [
+        4
+      ],
+      "recorded_at": "2026-11-28T09:20:40.000Z",
+      "board_user": null,
+      "objects": [
+        {
+          "object_kind": "issue",
+          "object_id": "is-0042",
+          "link_basis": "explicit"
+        },
+        {
+          "object_kind": "pr",
+          "object_id": "ornek/depo#42",
+          "link_basis": "explicit"
+        },
+        {
+          "object_kind": "requirement",
+          "object_id": "G-7",
+          "link_basis": "inferred"
+        }
+      ],
+      "event": {
+        "account_certainty": "pool_order",
+        "account_ref": "hesap-03",
+        "action": "run.finished",
+        "actor_id": "ajan-0007",
+        "actor_kind": "agent",
+        "actor_role": "developer",
+        "causation_id": null,
+        "corrects_event_uid": null,
+        "correlation_id": "is-0001",
+        "event_uid": "paperclip:run:kosu-0020:finished",
+        "issue_id": "is-0042",
+        "model": "ornek-model-1",
+        "observed_after": null,
+        "occurred_at": "2026-11-28T09:14:02.000Z",
+        "outcome": "succeeded",
+        "payload": {
+          "status": "succeeded",
+          "errorCode": null,
+          "exitCode": 0,
+          "retryOfRunId": null
+        },
+        "pr_ref": "ornek/depo#42",
+        "requirement_id": "G-7",
+        "run_id": "kosu-0020",
+        "source": "paperclip",
+        "source_code": null,
+        "source_ref": "kosu-0020",
+        "team": "team_b",
+        "time_basis": "source"
+      }
+    },
+    {
+      "call": 5,
+      "cases": [
+        1,
+        6,
+        8
+      ],
+      "recorded_at": "2026-11-28T10:05:40.000Z",
+      "board_user": null,
+      "objects": [
+        {
+          "object_kind": "issue",
+          "object_id": "is-0042",
+          "link_basis": "explicit"
+        }
+      ],
+      "event": {
+        "account_certainty": "pool_order",
+        "account_ref": "hesap-03",
+        "action": "run.finished",
+        "actor_id": "ajan-0007",
+        "actor_kind": "agent",
+        "actor_role": "developer",
+        "causation_id": "paperclip:run:kosu-0020:finished",
+        "corrects_event_uid": null,
+        "correlation_id": "is-0001",
+        "event_uid": "paperclip:run:kosu-0021:finished",
+        "issue_id": "is-0042",
+        "model": "ornek-model-1",
+        "observed_after": null,
+        "occurred_at": "2026-11-28T10:04:12.000Z",
+        "outcome": "failed",
+        "payload": {
+          "status": "failed",
+          "errorCode": "adapter_failed",
+          "exitCode": 1,
+          "retryOfRunId": null,
+          "logText": "sahte günlük satırı: adım 3 durdu",
+          "command": "sahte-komut --model ornek-model-1 --gizli-ayar"
+        },
+        "pr_ref": null,
+        "requirement_id": null,
+        "run_id": "kosu-0021",
+        "source": "paperclip",
+        "source_code": "adapter_failed",
+        "source_ref": "kosu-0021",
+        "team": "team_b",
+        "time_basis": "source"
+      }
+    },
+    {
+      "call": 6,
+      "cases": [
+        1,
+        6
+      ],
+      "recorded_at": "2026-11-28T11:00:00.000Z",
+      "board_user": null,
+      "objects": [],
+      "event": {
+        "account_certainty": null,
+        "account_ref": null,
+        "action": "event.corrected",
+        "actor_id": "safeboard",
+        "actor_kind": "system",
+        "actor_role": null,
+        "causation_id": null,
+        "corrects_event_uid": "paperclip:run:kosu-0021:finished",
+        "correlation_id": "is-0001",
+        "event_uid": null,
+        "issue_id": null,
+        "model": null,
+        "observed_after": null,
+        "occurred_at": "2026-11-28T11:00:00.000Z",
+        "outcome": null,
+        "payload": {
+          "fields": {
+            "outcome": "cancelled",
+            "payload": {
+              "errorCode": "user_cancelled",
+              "status": "cancelled"
+            },
+            "source_code": "user_cancelled"
+          }
+        },
+        "pr_ref": null,
+        "requirement_id": null,
+        "run_id": null,
+        "source": "safeboard",
+        "source_code": null,
+        "source_ref": null,
+        "team": null,
+        "time_basis": "source"
+      }
+    },
+    {
+      "call": 7,
+      "cases": [
+        1,
+        7
+      ],
+      "recorded_at": "2026-11-28T11:30:00.000Z",
+      "board_user": null,
+      "objects": [
+        {
+          "object_kind": "issue",
+          "object_id": "is-0050",
+          "link_basis": "inferred"
+        }
+      ],
+      "event": {
+        "account_certainty": null,
+        "account_ref": null,
+        "action": "event.linked",
+        "actor_id": "safeboard",
+        "actor_kind": "system",
+        "actor_role": null,
+        "causation_id": null,
+        "corrects_event_uid": null,
+        "correlation_id": "is-0001",
+        "event_uid": null,
+        "issue_id": null,
+        "model": null,
+        "observed_after": null,
+        "occurred_at": "2026-11-28T11:30:00.000Z",
+        "outcome": null,
+        "payload": {
+          "target_event_uid": "paperclip:run:kosu-0020:finished"
+        },
+        "pr_ref": null,
+        "requirement_id": null,
+        "run_id": null,
+        "source": "safeboard",
+        "source_code": null,
+        "source_ref": null,
+        "team": null,
+        "time_basis": "source"
+      }
+    },
+    {
+      "call": 8,
+      "cases": [
+        1
+      ],
+      "recorded_at": "2026-11-28T12:10:05.000Z",
+      "board_user": null,
+      "objects": [
+        {
+          "object_kind": "account",
+          "object_id": "hesap-07",
+          "link_basis": "explicit"
+        }
+      ],
+      "event": {
+        "account_certainty": "exact",
+        "account_ref": "hesap-07",
+        "action": "quota.account_full",
+        "actor_id": "toplayici",
+        "actor_kind": "system",
+        "actor_role": null,
+        "causation_id": null,
+        "corrects_event_uid": null,
+        "correlation_id": null,
+        "event_uid": "probe:quota:hesap-07:full:2026-11-28T12:10:00.000Z",
+        "issue_id": null,
+        "model": null,
+        "observed_after": "2026-11-28T12:05:00.000Z",
+        "occurred_at": "2026-11-28T12:10:00.000Z",
+        "outcome": null,
+        "payload": {},
+        "pr_ref": null,
+        "requirement_id": null,
+        "run_id": null,
+        "source": "probe",
+        "source_code": null,
+        "source_ref": "hesap-07",
+        "team": null,
+        "time_basis": "observed"
+      }
+    },
+    {
+      "call": 9,
+      "cases": [
+        1,
+        9
+      ],
+      "recorded_at": "2026-11-28T12:30:00.000Z",
+      "board_user": {
+        "tailscale_name": "  Ornek-Kisi-Uc "
+      },
+      "objects": [
+        {
+          "object_kind": "issue",
+          "object_id": "is-0042",
+          "link_basis": "explicit"
+        }
+      ],
+      "event": {
+        "account_certainty": null,
+        "account_ref": null,
+        "action": "action.requested",
+        "actor_id": null,
+        "actor_kind": "board_user",
+        "actor_role": null,
+        "causation_id": null,
+        "corrects_event_uid": null,
+        "correlation_id": "is-0001",
+        "event_uid": "safeboard:action_request:12:requested",
+        "issue_id": "is-0042",
+        "model": null,
+        "observed_after": null,
+        "occurred_at": "2026-11-28T12:30:00.000Z",
+        "outcome": null,
+        "payload": {
+          "action_type": "wake_agent"
+        },
+        "pr_ref": null,
+        "requirement_id": null,
+        "run_id": null,
+        "source": "safeboard",
+        "source_code": null,
+        "source_ref": "12",
+        "team": null,
+        "time_basis": "source"
+      }
+    }
+  ],
+  "tampered_copies": [
+    {
+      "name": "row_field_changed",
+      "row_id": 6,
+      "field": "outcome",
+      "value": "succeeded"
+    },
+    {
+      "name": "link_changed",
+      "row_id": 5,
+      "object_kind": "requirement",
+      "object_id": "G-7",
+      "field": "link_basis",
+      "value": "explicit"
+    }
+  ]
+}
