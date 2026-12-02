@@ -790,9 +790,10 @@
   },
   {
    "id": 15,
-   "title": "İki bağlantı düğmesi deftere hiçbir şey yazmaz.",
+   "title": "Paperclip bağlantısı",
    "design_sections": [
-    "4.2"
+    "4.5",
+    "4.6"
    ],
    "first_request_id": 1501,
    "blocker": {
@@ -804,7 +805,10 @@
     "owner_ref": "agent-demo-dev-1",
     "owner_team": "team_x",
     "escalation_step": 0,
-    "root_cause_code": "qual.ci_failed"
+    "root_cause_code": "qual.ci_failed",
+    "link_targets": {
+     "paperclip": "DEMO-1501"
+    }
    },
    "kaizen_items": [],
    "resolved_interaction_ids": [],
@@ -816,20 +820,266 @@
       "kind": "local",
       "login": "local"
      },
+     "origin": "http://127.0.0.1:3195",
      "button": "Paperclip'te aç",
      "link": true,
-     "href": "/DEMO/issues/DEMO-1501"
-    },
+     "blocker_id": "pr:example-org/demo-backend#15:gate:qual.ci_failed@2026-03-16T08:00:00Z",
+     "body": {
+      "link_kind": "paperclip",
+      "client_request_id": "00000000-0000-4000-8000-000000001501"
+     }
+    }
+   ],
+   "rte_reports": []
+  },
+  {
+   "id": 16,
+   "title": "GitHub bağlantısı",
+   "design_sections": [
+    "4.5",
+    "4.6"
+   ],
+   "first_request_id": 1601,
+   "blocker": {
+    "blocker_id": "pr:example-org/demo-backend#16:gate:qual.ci_failed@2026-03-17T08:00:00Z",
+    "blocker_key": "pr:example-org/demo-backend#16:gate:qual.ci_failed",
+    "root_issue_id": "DEMO-1601",
+    "root_issue_team": "team_x",
+    "owner_kind": "agent",
+    "owner_ref": "agent-demo-dev-1",
+    "owner_team": "team_x",
+    "escalation_step": 0,
+    "root_cause_code": "qual.ci_failed",
+    "link_targets": {
+     "github": "https://github.example.test/example-org/demo-backend/pull/16"
+    }
+   },
+   "kaizen_items": [],
+   "resolved_interaction_ids": [],
+   "presses": [
     {
-     "step": 2,
-     "at": "2026-03-16T09:01:00Z",
+     "step": 1,
+     "at": "2026-03-17T09:00:00Z",
      "user": {
       "kind": "local",
       "login": "local"
      },
+     "origin": "http://127.0.0.1:3195",
      "button": "GitHub'da aç",
      "link": true,
-     "href": "https://github.example.test/example-org/demo-backend/pull/15"
+     "blocker_id": "pr:example-org/demo-backend#16:gate:qual.ci_failed@2026-03-17T08:00:00Z",
+     "body": {
+      "link_kind": "github",
+      "client_request_id": "00000000-0000-4000-8000-000000001601"
+     }
+    }
+   ],
+   "rte_reports": []
+  },
+  {
+   "id": 17,
+   "title": "Bağlantıya iki ayrı basış",
+   "design_sections": [
+    "4.5",
+    "4.6"
+   ],
+   "first_request_id": 1701,
+   "blocker": {
+    "blocker_id": "pr:example-org/demo-backend#17:gate:qual.ci_failed@2026-03-18T08:00:00Z",
+    "blocker_key": "pr:example-org/demo-backend#17:gate:qual.ci_failed",
+    "root_issue_id": "DEMO-1701",
+    "root_issue_team": "team_x",
+    "owner_kind": "agent",
+    "owner_ref": "agent-demo-dev-1",
+    "owner_team": "team_x",
+    "escalation_step": 0,
+    "root_cause_code": "qual.ci_failed",
+    "link_targets": {
+     "github": "https://github.example.test/example-org/demo-backend/pull/17"
+    }
+   },
+   "kaizen_items": [],
+   "resolved_interaction_ids": [],
+   "presses": [
+    {
+     "step": 1,
+     "at": "2026-03-18T09:00:00Z",
+     "user": {
+      "kind": "local",
+      "login": "local"
+     },
+     "origin": "http://127.0.0.1:3195",
+     "button": "GitHub'da aç",
+     "link": true,
+     "blocker_id": "pr:example-org/demo-backend#17:gate:qual.ci_failed@2026-03-18T08:00:00Z",
+     "body": {
+      "link_kind": "github",
+      "client_request_id": "00000000-0000-4000-8000-000000001701"
+     }
+    },
+    {
+     "step": 2,
+     "at": "2026-03-18T09:01:00Z",
+     "user": {
+      "kind": "local",
+      "login": "local"
+     },
+     "origin": "http://127.0.0.1:3195",
+     "button": "GitHub'da aç",
+     "link": true,
+     "blocker_id": "pr:example-org/demo-backend#17:gate:qual.ci_failed@2026-03-18T08:00:00Z",
+     "body": {
+      "link_kind": "github",
+      "client_request_id": "00000000-0000-4000-8000-000000001702"
+     }
+    }
+   ],
+   "rte_reports": []
+  },
+  {
+   "id": 18,
+   "title": "Bağlantı isteği yeniden gelir",
+   "design_sections": [
+    "4.5",
+    "4.6"
+   ],
+   "first_request_id": 1801,
+   "blocker": {
+    "blocker_id": "pr:example-org/demo-backend#18:gate:qual.ci_failed@2026-03-19T08:00:00Z",
+    "blocker_key": "pr:example-org/demo-backend#18:gate:qual.ci_failed",
+    "root_issue_id": "DEMO-1801",
+    "root_issue_team": "team_x",
+    "owner_kind": "agent",
+    "owner_ref": "agent-demo-dev-1",
+    "owner_team": "team_x",
+    "escalation_step": 0,
+    "root_cause_code": "qual.ci_failed",
+    "link_targets": {
+     "paperclip": "DEMO-1801"
+    }
+   },
+   "kaizen_items": [],
+   "resolved_interaction_ids": [],
+   "presses": [
+    {
+     "step": 1,
+     "at": "2026-03-19T09:00:00Z",
+     "user": {
+      "kind": "local",
+      "login": "local"
+     },
+     "origin": "http://127.0.0.1:3195",
+     "button": "Paperclip'te aç",
+     "link": true,
+     "blocker_id": "pr:example-org/demo-backend#18:gate:qual.ci_failed@2026-03-19T08:00:00Z",
+     "body": {
+      "link_kind": "paperclip",
+      "client_request_id": "00000000-0000-4000-8000-000000001801"
+     }
+    },
+    {
+     "step": 2,
+     "at": "2026-03-19T09:01:00Z",
+     "user": {
+      "kind": "local",
+      "login": "local"
+     },
+     "origin": "http://127.0.0.1:3195",
+     "button": "Paperclip'te aç",
+     "link": true,
+     "blocker_id": "pr:example-org/demo-backend#18:gate:qual.ci_failed@2026-03-19T08:00:00Z",
+     "body": {
+      "link_kind": "paperclip",
+      "client_request_id": "00000000-0000-4000-8000-000000001801"
+     }
+    }
+   ],
+   "rte_reports": []
+  },
+  {
+   "id": 19,
+   "title": "Tailscale kullanıcısı bağlantıya basar",
+   "design_sections": [
+    "4.5",
+    "4.6"
+   ],
+   "first_request_id": 1901,
+   "blocker": {
+    "blocker_id": "pr:example-org/demo-backend#19:gate:qual.ci_failed@2026-03-20T08:00:00Z",
+    "blocker_key": "pr:example-org/demo-backend#19:gate:qual.ci_failed",
+    "root_issue_id": "DEMO-1901",
+    "root_issue_team": "team_x",
+    "owner_kind": "agent",
+    "owner_ref": "agent-demo-dev-1",
+    "owner_team": "team_x",
+    "escalation_step": 0,
+    "root_cause_code": "qual.ci_failed",
+    "link_targets": {
+     "github": "https://github.example.test/example-org/demo-backend/pull/19"
+    }
+   },
+   "kaizen_items": [],
+   "resolved_interaction_ids": [],
+   "presses": [
+    {
+     "step": 1,
+     "at": "2026-03-20T09:00:00Z",
+     "user": {
+      "kind": "tailscale",
+      "login": "demo.kisi@example.test"
+     },
+     "origin": "http://127.0.0.1:3195",
+     "button": "GitHub'da aç",
+     "link": true,
+     "blocker_id": "pr:example-org/demo-backend#19:gate:qual.ci_failed@2026-03-20T08:00:00Z",
+     "body": {
+      "link_kind": "github",
+      "client_request_id": "00000000-0000-4000-8000-000000001901"
+     }
+    }
+   ],
+   "rte_reports": []
+  },
+  {
+   "id": 20,
+   "title": "Bağlantı isteği farklı Origin ile gelir",
+   "design_sections": [
+    "4.5",
+    "4.6"
+   ],
+   "first_request_id": 2001,
+   "blocker": {
+    "blocker_id": "pr:example-org/demo-backend#20:gate:qual.ci_failed@2026-03-21T08:00:00Z",
+    "blocker_key": "pr:example-org/demo-backend#20:gate:qual.ci_failed",
+    "root_issue_id": "DEMO-2001",
+    "root_issue_team": "team_x",
+    "owner_kind": "agent",
+    "owner_ref": "agent-demo-dev-1",
+    "owner_team": "team_x",
+    "escalation_step": 0,
+    "root_cause_code": "qual.ci_failed",
+    "link_targets": {
+     "paperclip": "DEMO-2001"
+    }
+   },
+   "kaizen_items": [],
+   "resolved_interaction_ids": [],
+   "presses": [
+    {
+     "step": 1,
+     "at": "2026-03-21T09:00:00Z",
+     "user": {
+      "kind": "local",
+      "login": "local"
+     },
+     "origin": "http://baska-kaynak.example.test",
+     "button": "Paperclip'te aç",
+     "link": true,
+     "blocker_id": "pr:example-org/demo-backend#20:gate:qual.ci_failed@2026-03-21T08:00:00Z",
+     "body": {
+      "link_kind": "paperclip",
+      "client_request_id": "00000000-0000-4000-8000-000000002001"
+     }
     }
    ],
    "rte_reports": []

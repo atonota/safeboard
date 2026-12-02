@@ -1,6 +1,6 @@
 # Engel eylemleri için sahte veri
 
-Bu klasör AJA-2312 işinde yazıldı. Kaynak AJA-2145 tasarım belgesinin 4.1, 4.3 ve 4.5 bölümüdür.
+Bu klasör AJA-2312 işinde yazıldı. Kaynak AJA-2145 tasarım belgesinin 4.1, 4.3, 4.5 ve 4.6 bölümüdür.
 
 Bu veri sahtedir. Veri gerçek kayıttan alınmadı. Veride gerçek ajan adı, gizli bilgi ve canlı adres yoktur.
 
@@ -8,13 +8,13 @@ Bu veri sahtedir. Veri gerçek kayıttan alınmadı. Veride gerçek ajan adı, g
 
 | Dosya | İçinde ne var? |
 | --- | --- |
-| `cases.json` | On beş durumun girdisi. |
+| `cases.json` | Yirmi durumun girdisi. |
 | `fake_paperclip.json` | Sahte Paperclip yanıtları. |
-| `expected_events.json` | On beş durumun beklenen sonucu ve defter olayları. |
+| `expected_events.json` | Yirmi durumun beklenen sonucu ve defter olayları. |
 
 Testi `backend/tests/test_blocker_actions_fixtures.py` dosyası koşar.
 
-## On beş durum
+## Yirmi durum
 
 | No | Durum | Beklenen sonuç |
 | --- | --- | --- |
@@ -32,7 +32,12 @@ Testi `backend/tests/test_blocker_actions_fixtures.py` dosyası koşar.
 | 12 | "Müşteriye sor" düğmesine üç kez basılır. | Tek istek ve tek kart açılır. |
 | 13 | Açık Kaizen adayı varken "Kaizen adayı yap" basılır. | Yalnız kanıt eklenir. |
 | 14 | "Kök nedeni kaydet" sözlükte olmayan kodla basılır. | Yanıt `400` olur. Satır ve olay açılmaz. |
-| 15 | "Paperclip'te aç" ve "GitHub'da aç" basılır. | Backend'e istek gitmez. Deftere olay yazılmaz. |
+| 15 | Yerel kullanıcı "Paperclip'te aç" düğmesine basar. | Bir satır ve bir `link.opened` olayı yazılır. |
+| 16 | Yerel kullanıcı "GitHub'da aç" düğmesine basar. | Bir satır ve bir `link.opened` olayı yazılır. |
+| 17 | Kullanıcı aynı bağlantıya iki ayrı kez basar. | İki satır ve iki olay yazılır. |
+| 18 | Aynı istek kimliği yeniden gelir. | Backend ilk satırı döner. Yeni olay yazılmaz. |
+| 19 | Tailscale kullanıcısı bağlantıya basar. | Yanıt `201` olur. Bir satır ve bir olay yazılır. |
+| 20 | Bağlantı isteği farklı bir `Origin` başlığıyla gelir. | Yanıt `403` olur. Satır ve olay yazılmaz. |
 
 12. durumda ikinci basış RTE sonucu bildirmeden önce gelir. Üçüncü basış kart açıldıktan sonra gelir. İki basışta da backend ilk isteği döner.
 
@@ -48,7 +53,7 @@ Her durumun şu girdileri vardır.
 
 - `blocker` alanı engeli verir. Bu bilgiyi gerçekte engel tablosu hesaplar. Bu veri o hesabı denemez.
 - `presses` alanı düğme basışlarını sırayla verir. Her basışta kullanıcı, `Origin` başlığı ve istek gövdesi vardır.
-- `link` değeri `true` olan basış yalnız bağlantıdır. Bu basış backend'e istek göndermez.
+- `link` değeri `true` olan basış yalnız bağlantıdır. Pano bu basışı `/api/blockers/{blocker_id}/link-opens` adresine bildirir.
 - `rte_reports` alanı RTE'nin sonucu bildirdiği anı verir.
 - `first_request_id` alanı ilk açılan isteğin kimliğidir. Sonraki istekler birer artar.
 - `kaizen_items` alanı testten önce açık olan Kaizen adaylarını verir.
@@ -79,9 +84,13 @@ Satırdaki `dedupe` alanı tekil anahtarın dört parçasını verir. Yetkisiz i
 
 Satırdaki `listed_in_due` alanı satırın `GET /api/actions/due` listesine girip girmediğini söyler. Yetkisiz istek ve "Kök nedeni kaydet" isteği bu listeye girmez.
 
+Bağlantı basışı için satırın türü `open_link` olur. Sonuç hemen `done` olur. Satır `due` listesine girmez. RTE ve Paperclip bu basış için çalışmaz.
+
+Pano her yeni basış için ayrı bir `client_request_id` gönderir. Backend hedefi engelin `link_targets` alanından alır. Tasarım tekrar isteğinin yanıt kodunu ayrı belirtmez. Sahte veri ilk yanıt gibi `201` kullanır.
+
 ## Defter olayları
 
-Zarf AJA-2140 tasarımının 1.2 bölümündeki zarftır. Olay adları AJA-2145 tasarımının 4.5 bölümündeki dört addır.
+Zarf AJA-2140 tasarımının 1.2 bölümündeki zarftır. Olay adları AJA-2145 tasarımının 4.5 bölümündeki beş addır.
 
 | Olay | `event_uid` örneği |
 | --- | --- |
@@ -89,6 +98,7 @@ Zarf AJA-2140 tasarımının 1.2 bölümündeki zarftır. Olay adları AJA-2145 
 | `action.denied` | `safeboard:action_request:201:denied` |
 | `action.completed` | `safeboard:action_request:101:completed` |
 | `blocker.root_cause_recorded` | `safeboard:action_request:107:root_cause_recorded` |
+| `link.opened` | `safeboard:action_request:1501:opened` |
 
 - `source_ref` alanı istek kimliğidir.
 - `action.completed` olayının `causation_id` alanı aynı isteğin `action.requested` olayını gösterir.

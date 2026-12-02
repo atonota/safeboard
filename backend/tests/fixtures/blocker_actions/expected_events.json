@@ -2018,7 +2018,424 @@
   },
   {
    "id": 15,
-   "responses": [],
+   "responses": [
+    {
+     "step": 1,
+     "status": 201,
+     "request_id": 1501,
+     "created": true,
+     "body": {
+      "id": 1501,
+      "outcome": "done"
+     }
+    }
+   ],
+   "action_requests": [
+    {
+     "id": 1501,
+     "action_type": "open_link",
+     "blocker_id": "pr:example-org/demo-backend#15:gate:qual.ci_failed@2026-03-16T08:00:00Z",
+     "target": "DEMO-1501",
+     "escalation_step": null,
+     "requested_by": "local",
+     "requested_at": "2026-03-16T09:00:00Z",
+     "outcome": "done",
+     "listed_in_due": false,
+     "dedupe": null,
+     "interaction_id": null,
+     "client_request_id": "00000000-0000-4000-8000-000000001501"
+    }
+   ],
+   "rte": [],
+   "ledger_events": [
+    {
+     "event_uid": "safeboard:action_request:1501:opened",
+     "schema_version": 2,
+     "occurred_at": "2026-03-16T09:00:00Z",
+     "time_basis": "source",
+     "observed_after": null,
+     "recorded_at": "2026-03-16T09:00:00Z",
+     "source": "safeboard",
+     "source_ref": "1501",
+     "action": "link.opened",
+     "actor_kind": "board_user",
+     "actor_id": "local",
+     "issue_id": "DEMO-1501",
+     "run_id": null,
+     "pr_ref": null,
+     "causation_id": null,
+     "outcome": "done",
+     "source_code": null,
+     "payload": {
+      "action_type": "open_link",
+      "blocker_id": "pr:example-org/demo-backend#15:gate:qual.ci_failed@2026-03-16T08:00:00Z",
+      "blocker_key": "pr:example-org/demo-backend#15:gate:qual.ci_failed",
+      "link_kind": "paperclip",
+      "target": "DEMO-1501"
+     },
+     "objects": [
+      {
+       "object_kind": "blocker",
+       "object_id": "pr:example-org/demo-backend#15:gate:qual.ci_failed@2026-03-16T08:00:00Z",
+       "link_basis": "explicit"
+      }
+     ]
+    }
+   ],
+   "kaizen_events": []
+  },
+  {
+   "id": 16,
+   "responses": [
+    {
+     "step": 1,
+     "status": 201,
+     "request_id": 1601,
+     "created": true,
+     "body": {
+      "id": 1601,
+      "outcome": "done"
+     }
+    }
+   ],
+   "action_requests": [
+    {
+     "id": 1601,
+     "action_type": "open_link",
+     "blocker_id": "pr:example-org/demo-backend#16:gate:qual.ci_failed@2026-03-17T08:00:00Z",
+     "target": "https://github.example.test/example-org/demo-backend/pull/16",
+     "escalation_step": null,
+     "requested_by": "local",
+     "requested_at": "2026-03-17T09:00:00Z",
+     "outcome": "done",
+     "listed_in_due": false,
+     "dedupe": null,
+     "interaction_id": null,
+     "client_request_id": "00000000-0000-4000-8000-000000001601"
+    }
+   ],
+   "rte": [],
+   "ledger_events": [
+    {
+     "event_uid": "safeboard:action_request:1601:opened",
+     "schema_version": 2,
+     "occurred_at": "2026-03-17T09:00:00Z",
+     "time_basis": "source",
+     "observed_after": null,
+     "recorded_at": "2026-03-17T09:00:00Z",
+     "source": "safeboard",
+     "source_ref": "1601",
+     "action": "link.opened",
+     "actor_kind": "board_user",
+     "actor_id": "local",
+     "issue_id": "DEMO-1601",
+     "run_id": null,
+     "pr_ref": null,
+     "causation_id": null,
+     "outcome": "done",
+     "source_code": null,
+     "payload": {
+      "action_type": "open_link",
+      "blocker_id": "pr:example-org/demo-backend#16:gate:qual.ci_failed@2026-03-17T08:00:00Z",
+      "blocker_key": "pr:example-org/demo-backend#16:gate:qual.ci_failed",
+      "link_kind": "github",
+      "target": "https://github.example.test/example-org/demo-backend/pull/16"
+     },
+     "objects": [
+      {
+       "object_kind": "blocker",
+       "object_id": "pr:example-org/demo-backend#16:gate:qual.ci_failed@2026-03-17T08:00:00Z",
+       "link_basis": "explicit"
+      }
+     ]
+    }
+   ],
+   "kaizen_events": []
+  },
+  {
+   "id": 17,
+   "responses": [
+    {
+     "step": 1,
+     "status": 201,
+     "request_id": 1701,
+     "created": true,
+     "body": {
+      "id": 1701,
+      "outcome": "done"
+     }
+    },
+    {
+     "step": 2,
+     "status": 201,
+     "request_id": 1702,
+     "created": true,
+     "body": {
+      "id": 1702,
+      "outcome": "done"
+     }
+    }
+   ],
+   "action_requests": [
+    {
+     "id": 1701,
+     "action_type": "open_link",
+     "blocker_id": "pr:example-org/demo-backend#17:gate:qual.ci_failed@2026-03-18T08:00:00Z",
+     "target": "https://github.example.test/example-org/demo-backend/pull/17",
+     "escalation_step": null,
+     "requested_by": "local",
+     "requested_at": "2026-03-18T09:00:00Z",
+     "outcome": "done",
+     "listed_in_due": false,
+     "dedupe": null,
+     "interaction_id": null,
+     "client_request_id": "00000000-0000-4000-8000-000000001701"
+    },
+    {
+     "id": 1702,
+     "action_type": "open_link",
+     "blocker_id": "pr:example-org/demo-backend#17:gate:qual.ci_failed@2026-03-18T08:00:00Z",
+     "target": "https://github.example.test/example-org/demo-backend/pull/17",
+     "escalation_step": null,
+     "requested_by": "local",
+     "requested_at": "2026-03-18T09:01:00Z",
+     "outcome": "done",
+     "listed_in_due": false,
+     "dedupe": null,
+     "interaction_id": null,
+     "client_request_id": "00000000-0000-4000-8000-000000001702"
+    }
+   ],
+   "rte": [],
+   "ledger_events": [
+    {
+     "event_uid": "safeboard:action_request:1701:opened",
+     "schema_version": 2,
+     "occurred_at": "2026-03-18T09:00:00Z",
+     "time_basis": "source",
+     "observed_after": null,
+     "recorded_at": "2026-03-18T09:00:00Z",
+     "source": "safeboard",
+     "source_ref": "1701",
+     "action": "link.opened",
+     "actor_kind": "board_user",
+     "actor_id": "local",
+     "issue_id": "DEMO-1701",
+     "run_id": null,
+     "pr_ref": null,
+     "causation_id": null,
+     "outcome": "done",
+     "source_code": null,
+     "payload": {
+      "action_type": "open_link",
+      "blocker_id": "pr:example-org/demo-backend#17:gate:qual.ci_failed@2026-03-18T08:00:00Z",
+      "blocker_key": "pr:example-org/demo-backend#17:gate:qual.ci_failed",
+      "link_kind": "github",
+      "target": "https://github.example.test/example-org/demo-backend/pull/17"
+     },
+     "objects": [
+      {
+       "object_kind": "blocker",
+       "object_id": "pr:example-org/demo-backend#17:gate:qual.ci_failed@2026-03-18T08:00:00Z",
+       "link_basis": "explicit"
+      }
+     ]
+    },
+    {
+     "event_uid": "safeboard:action_request:1702:opened",
+     "schema_version": 2,
+     "occurred_at": "2026-03-18T09:01:00Z",
+     "time_basis": "source",
+     "observed_after": null,
+     "recorded_at": "2026-03-18T09:01:00Z",
+     "source": "safeboard",
+     "source_ref": "1702",
+     "action": "link.opened",
+     "actor_kind": "board_user",
+     "actor_id": "local",
+     "issue_id": "DEMO-1701",
+     "run_id": null,
+     "pr_ref": null,
+     "causation_id": null,
+     "outcome": "done",
+     "source_code": null,
+     "payload": {
+      "action_type": "open_link",
+      "blocker_id": "pr:example-org/demo-backend#17:gate:qual.ci_failed@2026-03-18T08:00:00Z",
+      "blocker_key": "pr:example-org/demo-backend#17:gate:qual.ci_failed",
+      "link_kind": "github",
+      "target": "https://github.example.test/example-org/demo-backend/pull/17"
+     },
+     "objects": [
+      {
+       "object_kind": "blocker",
+       "object_id": "pr:example-org/demo-backend#17:gate:qual.ci_failed@2026-03-18T08:00:00Z",
+       "link_basis": "explicit"
+      }
+     ]
+    }
+   ],
+   "kaizen_events": []
+  },
+  {
+   "id": 18,
+   "responses": [
+    {
+     "step": 1,
+     "status": 201,
+     "request_id": 1801,
+     "created": true,
+     "body": {
+      "id": 1801,
+      "outcome": "done"
+     }
+    },
+    {
+     "step": 2,
+     "status": 201,
+     "request_id": 1801,
+     "created": false,
+     "body": {
+      "id": 1801,
+      "outcome": "done"
+     }
+    }
+   ],
+   "action_requests": [
+    {
+     "id": 1801,
+     "action_type": "open_link",
+     "blocker_id": "pr:example-org/demo-backend#18:gate:qual.ci_failed@2026-03-19T08:00:00Z",
+     "target": "DEMO-1801",
+     "escalation_step": null,
+     "requested_by": "local",
+     "requested_at": "2026-03-19T09:00:00Z",
+     "outcome": "done",
+     "listed_in_due": false,
+     "dedupe": null,
+     "interaction_id": null,
+     "client_request_id": "00000000-0000-4000-8000-000000001801"
+    }
+   ],
+   "rte": [],
+   "ledger_events": [
+    {
+     "event_uid": "safeboard:action_request:1801:opened",
+     "schema_version": 2,
+     "occurred_at": "2026-03-19T09:00:00Z",
+     "time_basis": "source",
+     "observed_after": null,
+     "recorded_at": "2026-03-19T09:00:00Z",
+     "source": "safeboard",
+     "source_ref": "1801",
+     "action": "link.opened",
+     "actor_kind": "board_user",
+     "actor_id": "local",
+     "issue_id": "DEMO-1801",
+     "run_id": null,
+     "pr_ref": null,
+     "causation_id": null,
+     "outcome": "done",
+     "source_code": null,
+     "payload": {
+      "action_type": "open_link",
+      "blocker_id": "pr:example-org/demo-backend#18:gate:qual.ci_failed@2026-03-19T08:00:00Z",
+      "blocker_key": "pr:example-org/demo-backend#18:gate:qual.ci_failed",
+      "link_kind": "paperclip",
+      "target": "DEMO-1801"
+     },
+     "objects": [
+      {
+       "object_kind": "blocker",
+       "object_id": "pr:example-org/demo-backend#18:gate:qual.ci_failed@2026-03-19T08:00:00Z",
+       "link_basis": "explicit"
+      }
+     ]
+    }
+   ],
+   "kaizen_events": []
+  },
+  {
+   "id": 19,
+   "responses": [
+    {
+     "step": 1,
+     "status": 201,
+     "request_id": 1901,
+     "created": true,
+     "body": {
+      "id": 1901,
+      "outcome": "done"
+     }
+    }
+   ],
+   "action_requests": [
+    {
+     "id": 1901,
+     "action_type": "open_link",
+     "blocker_id": "pr:example-org/demo-backend#19:gate:qual.ci_failed@2026-03-20T08:00:00Z",
+     "target": "https://github.example.test/example-org/demo-backend/pull/19",
+     "escalation_step": null,
+     "requested_by": "demo.kisi@example.test",
+     "requested_at": "2026-03-20T09:00:00Z",
+     "outcome": "done",
+     "listed_in_due": false,
+     "dedupe": null,
+     "interaction_id": null,
+     "client_request_id": "00000000-0000-4000-8000-000000001901"
+    }
+   ],
+   "rte": [],
+   "ledger_events": [
+    {
+     "event_uid": "safeboard:action_request:1901:opened",
+     "schema_version": 2,
+     "occurred_at": "2026-03-20T09:00:00Z",
+     "time_basis": "source",
+     "observed_after": null,
+     "recorded_at": "2026-03-20T09:00:00Z",
+     "source": "safeboard",
+     "source_ref": "1901",
+     "action": "link.opened",
+     "actor_kind": "board_user",
+     "actor_id": "demo.kisi@example.test",
+     "issue_id": "DEMO-1901",
+     "run_id": null,
+     "pr_ref": null,
+     "causation_id": null,
+     "outcome": "done",
+     "source_code": null,
+     "payload": {
+      "action_type": "open_link",
+      "blocker_id": "pr:example-org/demo-backend#19:gate:qual.ci_failed@2026-03-20T08:00:00Z",
+      "blocker_key": "pr:example-org/demo-backend#19:gate:qual.ci_failed",
+      "link_kind": "github",
+      "target": "https://github.example.test/example-org/demo-backend/pull/19"
+     },
+     "objects": [
+      {
+       "object_kind": "blocker",
+       "object_id": "pr:example-org/demo-backend#19:gate:qual.ci_failed@2026-03-20T08:00:00Z",
+       "link_basis": "explicit"
+      }
+     ]
+    }
+   ],
+   "kaizen_events": []
+  },
+  {
+   "id": 20,
+   "responses": [
+    {
+     "step": 1,
+     "status": 403,
+     "request_id": null,
+     "created": false,
+     "body": {
+      "error": "Origin başlığı farklı."
+     }
+    }
+   ],
    "action_requests": [],
    "rte": [],
    "ledger_events": [],
