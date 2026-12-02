@@ -105,38 +105,19 @@ main { max-width: var(--sb-content-max); margin: 0 auto; padding: var(--sb-space
 .bd-form input { font: inherit; font-size: var(--sb-fs-md); color: var(--sb-ink); background: var(--sb-surface); border: 0; box-shadow: 0 0 0 1px var(--sb-axis); border-radius: var(--sb-radius-control); min-height: var(--sb-hit); padding: 0 var(--sb-space-3); }
 .bd-form .btn { justify-self: start; min-height: var(--sb-hit); }
 
-/* Umbrella run counts */
-#umbrella { grid-template-columns: minmax(0, 1fr); }
-.umbrella-items, .umbrella-details { display: grid; gap: var(--sb-space-3); }
-.umbrella-list { list-style: none; margin: 0; padding: 0; }
-.umbrella-list > li + li { border-block-start: 1px solid var(--sb-grid); padding-block-start: var(--sb-space-3); }
-.umbrella-toggle { width: 100%; min-height: var(--sb-hit); padding: var(--sb-space-2); display: flex; align-items: center; gap: var(--sb-space-2); text-align: start; border: 0; border-radius: var(--sb-radius-control); color: var(--sb-ink); background: var(--sb-surface-2); font: inherit; cursor: pointer; }
-.umbrella-toggle:hover, .umbrella-toggle[aria-expanded="true"] { background: var(--sb-surface-3); }
-.umbrella-toggle .identifier { white-space: nowrap; font-weight: 650; }
-.umbrella-toggle .issue-title { min-width: 0; overflow-x: auto; }
-.umbrella-chevron { margin-inline-start: auto; flex: none; transition: transform var(--sb-dur) var(--sb-ease); }
-.umbrella-toggle[aria-expanded="true"] .umbrella-chevron { transform: rotate(180deg); }
-.umbrella-measures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sb-space-2) var(--sb-space-3); margin: var(--sb-space-2) 0 0; }
-.umbrella-measures dt, .umbrella-table th { color: var(--sb-ink-2); font-size: var(--sb-fs-sm); }
-.umbrella-measures dd { margin: 0; }
-.umbrella-details { padding: var(--sb-space-3) var(--sb-space-2); }
-.umbrella-details[hidden] { display: none; }
-.umbrella-details h3 { font-size: var(--sb-fs-md); }
-.umbrella-details ul { margin: 0; padding-inline-start: var(--sb-space-5); }
-.umbrella-table-region { overflow-x: auto; }
-.umbrella-table { border-collapse: collapse; width: 100%; text-align: start; }
-.umbrella-table th, .umbrella-table td { min-width: var(--sb-run-measure-min); padding: var(--sb-space-2); text-align: start; border-block-end: 1px solid var(--sb-grid); }
-.umbrella-table th:first-child { min-width: var(--sb-run-issue-min); }
-@media (min-width: 768px) {
-  .umbrella-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
 /* Issues stopped by a shared cause */
 #stopped { grid-template-columns: minmax(0, 1fr); }
-.stopped-list { display: grid; gap: var(--sb-space-3); }
+.stopped-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sb-space-3); }
+.stopped-list > li + li { border-block-start: 1px solid var(--sb-grid); padding-block-start: var(--sb-space-3); }
+.stopped-toggle { width: 100%; min-height: var(--sb-hit); padding: var(--sb-space-2); display: flex; align-items: center; gap: var(--sb-space-2); text-align: start; border: 0; border-radius: var(--sb-radius-control); color: var(--sb-ink); background: var(--sb-surface-2); font: inherit; cursor: pointer; }
+.stopped-toggle:hover, .stopped-toggle[aria-expanded="true"] { background: var(--sb-surface-3); }
+.stopped-chevron { margin-inline-start: auto; flex: none; transition: transform var(--sb-dur) var(--sb-ease); }
+.stopped-toggle[aria-expanded="true"] .stopped-chevron { transform: rotate(180deg); }
 .stopped-code-box { display: grid; gap: var(--sb-space-1); min-width: 0; }
 .stopped-code { overflow-x: auto; white-space: nowrap; font-weight: var(--sb-fw-strong); }
-.stopped-measures { grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sb-stopped-measure-min)), 1fr)); }
+.stopped-measures { display: grid; gap: var(--sb-space-2) var(--sb-space-3); margin: var(--sb-space-2) 0 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sb-stopped-measure-min)), 1fr)); }
+.stopped-measures dt { color: var(--sb-ink-2); font-size: var(--sb-fs-sm); }
+.stopped-measures dd { margin: 0; }
 .stopped-details { padding: var(--sb-space-3) var(--sb-space-2); }
 .stopped-details[hidden] { display: none; }
 .stopped-issues { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sb-space-3) var(--sb-space-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--sb-stopped-issue-min)), 1fr)); }

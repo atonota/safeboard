@@ -183,7 +183,7 @@ function readSnap() { try { return JSON.parse(sessionStorage.getItem(SNAP) || lo
 function writeSnap(v) { const t = JSON.stringify(v); try { sessionStorage.setItem(SNAP, t); } catch {} try { localStorage.setItem("safeboard." + SNAP, t); } catch {} }
 async function load(manual = false) {
   $("refresh").disabled = true;
-  const umbrella = Promise.all([loadUmbrellaRuns(), loadStoppedGroups()]);
+  const stopped = loadStoppedGroups();
   try {
     const [main, bd] = await Promise.all([
       fetch("/api/data", { cache: "no-store" }).then((r) => r.json()),
@@ -195,7 +195,7 @@ async function load(manual = false) {
     if (manual) $("announce").textContent = "Pano yenilendi.";
   } catch {
     $("live").classList.add("stale"); $("ago").textContent = "Sunucuya ulaşılamadı";
-  } finally { await umbrella; $("refresh").disabled = false; tickAgo(); }
+  } finally { await stopped; $("refresh").disabled = false; tickAgo(); }
 }
 function schedule() { clearInterval(timer); if (!paused) timer = setInterval(() => { if (!document.hidden) load(); }, REFRESH_MS); }
 $("refresh").addEventListener("click", () => load(true));
@@ -348,140 +348,17 @@ $("bd-form").addEventListener("submit", async (e) => {
 });
 new ResizeObserver(() => { if (bdData && !bdData.error) { shown.delete("bd-chart"); bdChart($("bd-chart"), bdModel(bdData), "resize"); } }).observe($("bd-chart"));
 
-const umbrellaMetrics = [
-  ["Bugünkü koşu", (item, today) => item.days[today] ?? 0],
-  ["Toplam koşu", (item) => item.total],
-  ["Bağlı iş durdu uyarısı", (item) => item.reasons.issue_blocker_stalled ?? 0],
-  ["Yeni sonuç üretti", (item) => item.groups.newResult],
-  ["Yalnız yorum yazdı", (item) => item.groups.commentOnly],
-  ["Koşu bitmedi", (item) => item.groups.notFinished],
-  ["Yeni sonuç oranı", (item) => item.ratePercent == null ? "Koşu yok" : `yüzde ${item.ratePercent}`],
-];
-const umbrellaReasons = new Map([
-  ["issue_blocker_stalled", "Bağlı iş durdu"],
-  ["issue_commented", "Yeni yorum"],
-  ["heartbeat_timer", "Zamanlı uyanma"],
-  ["issue_disposition_repair", "İş durumu onarımı"],
-  ["issue_blockers_resolved", "Engel kalktı"],
-  ["issue_assigned", "İş atandı"],
-]);
-const umbrellaDate = new Intl.DateTimeFormat("tr-TR", {
+// Dates are written in UTC: "28 Kasım 2026 Cumartesi, 19:40 UTC".
+const stoppedDate = new Intl.DateTimeFormat("tr-TR", {
   timeZone: "UTC", day: "numeric", month: "long", year: "numeric", weekday: "long",
 });
-const umbrellaTime = new Intl.DateTimeFormat("tr-TR", {
+const stoppedClock = new Intl.DateTimeFormat("tr-TR", {
   timeZone: "UTC", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
 });
-const umbrellaWide = matchMedia("(min-width: 768px)");
-const umbrellaOpen = new Set();
-let umbrellaData = null;
-let umbrellaRequest = 0;
 
-function umbrellaDateText(value) {
-  const parts = Object.fromEntries(umbrellaDate.formatToParts(new Date(value)).map(({ type, value }) => [type, value]));
+function stoppedDateText(value) {
+  const parts = Object.fromEntries(stoppedDate.formatToParts(new Date(value)).map(({ type, value }) => [type, value]));
   return `${parts.day} ${parts.month} ${parts.year} ${parts.weekday}`;
-}
-
-function umbrellaDetailList(title, entries) {
-  return `<div><h3>${title}</h3>${entries.length
-    ? `<ul>${entries.map(([label, count]) => `<li>${esc(label)}: <span class="num">${esc(count)}</span></li>`).join("")}</ul>`
-    : '<p class="sub">Bu listede koşu yok.</p>'}</div>`;
-}
-
-function umbrellaRow(item, index, today) {
-  const key = esc(item.issueId);
-  const open = umbrellaOpen.has(item.issueId);
-  const detailId = `umbrella-detail-${index}`;
-  const reasonCounts = new Map();
-  for (const [reason, count] of Object.entries(item.reasons)) {
-    const label = umbrellaReasons.get(reason) ?? "Diğer neden";
-    reasonCounts.set(label, (reasonCounts.get(label) ?? 0) + count);
-  }
-  if (item.noReason) reasonCounts.set("Neden kaydı yok", item.noReason);
-  const button = `<button type="button" class="umbrella-toggle" data-run-key="${key}"
-    aria-controls="${detailId}" aria-expanded="${open}">
-    <span class="identifier">${esc(item.identifier)}</span><span class="issue-title">${esc(item.title)}</span>
-    <span class="umbrella-chevron" aria-hidden="true">⌄</span></button>`;
-  const details = `<div class="umbrella-details" id="${detailId}" ${open ? "" : "hidden"}>
-    ${umbrellaDetailList("Günlere göre koşu sayısı", Object.entries(item.days).sort().map(([day, count]) => [umbrellaDateText(day), count]))}
-    ${umbrellaDetailList("Nedenlere göre koşu sayısı", [...reasonCounts])}</div>`;
-  if (umbrellaWide.matches) {
-    const cells = umbrellaMetrics.map(([, value]) => `<td class="num">${esc(value(item, today))}</td>`).join("");
-    return `<tr><th scope="row">${button}</th>${cells}</tr>
-      <tr ${open ? "" : "hidden"}><td colspan="${umbrellaMetrics.length + 1}">${details}</td></tr>`;
-  }
-  const measures = umbrellaMetrics.map(([label, value]) => `<div><dt>${label}</dt><dd class="num">${esc(value(item, today))}</dd></div>`).join("");
-  return `<li>${button}<dl class="umbrella-measures">${measures}</dl>${details}</li>`;
-}
-
-function renderUmbrellaRuns() {
-  const container = $("umbrella-results");
-  const period = $("umbrella-period");
-  period.hidden = !umbrellaData;
-  if (umbrellaData) {
-    const { firstRunAt, lastRunAt } = umbrellaData;
-    period.textContent = firstRunAt && lastRunAt
-      ? `Okunan dönem ${umbrellaDateText(firstRunAt)} ${umbrellaTime.format(new Date(firstRunAt))} ile ${umbrellaDateText(lastRunAt)} ${umbrellaTime.format(new Date(lastRunAt))} arasıdır.`
-      : "Okunan dönemde koşu kaydı yok.";
-  }
-  if (!umbrellaData?.items.length) {
-    container.replaceChildren();
-    return;
-  }
-  const focused = container.contains(document.activeElement) ? document.activeElement : null;
-  const region = container.querySelector(".umbrella-table-region");
-  const scroll = region?.scrollLeft ?? 0;
-  const today = new Date().toISOString().slice(0, 10);
-  const rows = umbrellaData.items.map((item, index) => umbrellaRow(item, index, today)).join("");
-  if (umbrellaWide.matches) {
-    const headings = umbrellaMetrics.map(([label]) => `<th scope="col">${label}</th>`).join("");
-    container.innerHTML = `<div class="umbrella-table-region" role="region" aria-label="Şemsiye işlerin koşu tablosu" tabindex="0">
-      <table class="umbrella-table"><thead><tr><th scope="col">Şemsiye iş</th>${headings}</tr></thead><tbody>${rows}</tbody></table></div>`;
-    container.firstElementChild.scrollLeft = scroll;
-  } else {
-    container.innerHTML = `<ul class="umbrella-items umbrella-list" role="list">${rows}</ul>`;
-  }
-  if (focused?.dataset.runKey) {
-    container.querySelector(`[data-run-key="${CSS.escape(focused.dataset.runKey)}"]`)?.focus({ preventScroll: true });
-  } else if (focused === region && region) {
-    const fallback = umbrellaWide.matches ? container.firstElementChild : container.querySelector(".umbrella-toggle");
-    fallback?.focus({ preventScroll: true });
-  }
-}
-
-$("umbrella-results").addEventListener("click", (event) => {
-  const button = event.target.closest(".umbrella-toggle");
-  if (!button) return;
-  const key = button.dataset.runKey;
-  const open = !umbrellaOpen.has(key);
-  if (open) umbrellaOpen.add(key);
-  else umbrellaOpen.delete(key);
-  button.setAttribute("aria-expanded", String(open));
-  const details = $(button.getAttribute("aria-controls"));
-  details.hidden = !open;
-  if (umbrellaWide.matches) details.closest("tr").hidden = !open;
-});
-umbrellaWide.addEventListener("change", renderUmbrellaRuns);
-
-async function loadUmbrellaRuns() {
-  const request = ++umbrellaRequest;
-  const status = $("umbrella-status");
-  try {
-    const response = await fetch("/api/umbrella-runs", { cache: "no-store" });
-    if (!response.ok) throw new Error("Umbrella runs request failed");
-    const data = await response.json();
-    if (request !== umbrellaRequest) return;
-    if (!Array.isArray(data.items)) throw new Error("Invalid umbrella runs response");
-    umbrellaData = data;
-    renderUmbrellaRuns();
-    status.hidden = Boolean(data.items.length);
-    status.textContent = "Pano şemsiye iş bulamadı.";
-  } catch {
-    if (request !== umbrellaRequest) return;
-    umbrellaData = null;
-    renderUmbrellaRuns();
-    status.hidden = false;
-    status.textContent = "Pano koşu bilgilerini alamadı.";
-  }
 }
 
 // Issues stopped by a shared cause. The section only reads; it changes nothing.
@@ -491,7 +368,7 @@ let stoppedRequest = 0;
 
 function stoppedTimeText(value) {
   if (!value) return "Kayıtlı değil";
-  return `${umbrellaDateText(value).replace(/ (\S+)$/, " $1,")} ${umbrellaTime.format(new Date(value))} UTC`;
+  return `${stoppedDateText(value)}, ${stoppedClock.format(new Date(value))} UTC`;
 }
 
 const stoppedKey = (record) => [record.errorCode ?? "", record.firstStoppedAt ?? "", record.issues[0].identifier].join("|");
@@ -507,12 +384,12 @@ function stoppedRow(record, index) {
   const issues = record.issues.map((issue) => `<li><span class="identifier">${esc(issue.identifier)}</span>
     <span class="issue-title">${esc(issue.title)}</span>
     <span class="sub">Durma anı: <span class="num">${esc(stoppedTimeText(issue.stoppedAt))}</span></span></li>`).join("");
-  return `<li><button type="button" class="umbrella-toggle" data-stopped-key="${esc(key)}"
+  return `<li><button type="button" class="stopped-toggle" data-stopped-key="${esc(key)}"
       aria-controls="${detailId}" aria-describedby="${detailId}-measures" aria-expanded="${open}">
       <span class="stopped-code-box"><span class="sub">Hata kodu</span>
         <span class="stopped-code">${esc(record.errorCode || "Hata kodu yok")}</span></span>
-      <span class="umbrella-chevron" aria-hidden="true">⌄</span></button>
-    <dl class="umbrella-measures stopped-measures" id="${detailId}-measures">${measures}</dl>
+      <span class="stopped-chevron" aria-hidden="true">⌄</span></button>
+    <dl class="stopped-measures" id="${detailId}-measures">${measures}</dl>
     <div class="stopped-details" id="${detailId}" ${open ? "" : "hidden"}>
       <ul class="stopped-issues" role="list">${issues}</ul></div></li>`;
 }
@@ -534,7 +411,7 @@ function renderStoppedGroups() {
   }
   const focusedKey = container.contains(document.activeElement) ? document.activeElement.dataset.stoppedKey : null;
   const rows = stoppedData.items.map(stoppedRow).join("");
-  container.innerHTML = `<ul class="umbrella-list stopped-list" role="list">${rows}</ul>`;
+  container.innerHTML = `<ul class="stopped-list" role="list">${rows}</ul>`;
   if (focusedKey) {
     const button = [...container.querySelectorAll("[data-stopped-key]")].find((element) => element.dataset.stoppedKey === focusedKey);
     (button ?? container.querySelector("[data-stopped-key]")).focus({ preventScroll: true });
@@ -585,7 +462,6 @@ async function loadStoppedGroups() {
     status.textContent = "Pano duran işleri okuyamadı. Bu yüzden liste boş görünür.";
   }
 }
-
 
 // Show the last known data at once, then replace it with fresh data.
 const snap = readSnap();

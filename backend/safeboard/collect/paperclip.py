@@ -39,7 +39,3 @@ def recent_runs():
             raise ValueError("Paperclip run context is not an object")
         run["issueId"] = (context or {}).get("issueId") or run.get("issueId")
     return runs
-
-
-def issue_activity(issue_id):
-    return get(f"/issues/{issue_id}/activity")
