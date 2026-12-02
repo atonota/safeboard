@@ -200,10 +200,147 @@ function tickAgo() {
   $("ago").textContent = paused ? "Yenileme durdu" : s < 5 ? "Az önce güncellendi" : s < 60 ? `${s} sn önce güncellendi` : `${Math.round(s / 60)} dk önce güncellendi`;
   $("live").classList.toggle("paused", paused);
 }
+const umbrellaMetrics = [
+  ["Bugünkü koşu", (item, today) => item.days[today] ?? 0],
+  ["Toplam koşu", (item) => item.total],
+  ["Bağlı iş durdu uyarısı", (item) => item.reasons.issue_blocker_stalled ?? 0],
+  ["Yeni sonuç üretti", (item) => item.groups.newResult],
+  ["Yalnız yorum yazdı", (item) => item.groups.commentOnly],
+  ["Koşu bitmedi", (item) => item.groups.notFinished],
+  ["Yeni sonuç oranı", (item) => item.ratePercent == null ? "Koşu yok" : `yüzde ${item.ratePercent}`],
+];
+const umbrellaReasons = new Map([
+  ["issue_blocker_stalled", "Bağlı iş durdu"],
+  ["issue_commented", "Yeni yorum"],
+  ["heartbeat_timer", "Zamanlı uyanma"],
+  ["issue_disposition_repair", "İş durumu onarımı"],
+  ["issue_blockers_resolved", "Engel kalktı"],
+  ["issue_assigned", "İş atandı"],
+]);
+const umbrellaDate = new Intl.DateTimeFormat("tr-TR", {
+  timeZone: "UTC", day: "numeric", month: "long", year: "numeric", weekday: "long",
+});
+const umbrellaTime = new Intl.DateTimeFormat("tr-TR", {
+  timeZone: "UTC", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+});
+const umbrellaWide = matchMedia("(min-width: 768px)");
+const umbrellaOpen = new Set();
+let umbrellaData = null;
+let umbrellaRequest = 0;
+
+function umbrellaDateText(value) {
+  const parts = Object.fromEntries(umbrellaDate.formatToParts(new Date(value)).map(({ type, value }) => [type, value]));
+  return `${parts.day} ${parts.month} ${parts.year} ${parts.weekday}`;
+}
+
+function umbrellaDetailList(title, entries) {
+  return `<div><h3>${title}</h3>${entries.length
+    ? `<ul>${entries.map(([label, count]) => `<li>${esc(label)}: <span class="num">${esc(count)}</span></li>`).join("")}</ul>`
+    : '<p class="sub">Bu listede koşu yok.</p>'}</div>`;
+}
+
+function umbrellaRow(item, index, today) {
+  const key = esc(item.issueId);
+  const open = umbrellaOpen.has(item.issueId);
+  const detailId = `umbrella-detail-${index}`;
+  const reasonCounts = new Map();
+  for (const [reason, count] of Object.entries(item.reasons)) {
+    const label = umbrellaReasons.get(reason) ?? "Diğer neden";
+    reasonCounts.set(label, (reasonCounts.get(label) ?? 0) + count);
+  }
+  if (item.noReason) reasonCounts.set("Neden kaydı yok", item.noReason);
+  const button = `<button type="button" class="umbrella-toggle" data-run-key="${key}"
+    aria-controls="${detailId}" aria-expanded="${open}">
+    <span class="identifier">${esc(item.identifier)}</span><span class="issue-title">${esc(item.title)}</span>
+    <span class="umbrella-chevron" aria-hidden="true">⌄</span></button>`;
+  const details = `<div class="umbrella-details" id="${detailId}" ${open ? "" : "hidden"}>
+    ${umbrellaDetailList("Günlere göre koşu sayısı", Object.entries(item.days).sort().map(([day, count]) => [umbrellaDateText(day), count]))}
+    ${umbrellaDetailList("Nedenlere göre koşu sayısı", [...reasonCounts])}</div>`;
+  if (umbrellaWide.matches) {
+    const cells = umbrellaMetrics.map(([, value]) => `<td class="num">${esc(value(item, today))}</td>`).join("");
+    return `<tr><th scope="row">${button}</th>${cells}</tr>
+      <tr ${open ? "" : "hidden"}><td colspan="${umbrellaMetrics.length + 1}">${details}</td></tr>`;
+  }
+  const measures = umbrellaMetrics.map(([label, value]) => `<div><dt>${label}</dt><dd class="num">${esc(value(item, today))}</dd></div>`).join("");
+  return `<li>${button}<dl class="umbrella-measures">${measures}</dl>${details}</li>`;
+}
+
+function renderUmbrellaRuns() {
+  const container = $("umbrella-results");
+  const period = $("umbrella-period");
+  period.hidden = !umbrellaData;
+  if (umbrellaData) {
+    const { firstRunAt, lastRunAt } = umbrellaData;
+    period.textContent = firstRunAt && lastRunAt
+      ? `Okunan dönem ${umbrellaDateText(firstRunAt)} ${umbrellaTime.format(new Date(firstRunAt))} ile ${umbrellaDateText(lastRunAt)} ${umbrellaTime.format(new Date(lastRunAt))} arasıdır.`
+      : "Okunan dönemde koşu kaydı yok.";
+  }
+  if (!umbrellaData?.items.length) {
+    container.replaceChildren();
+    return;
+  }
+  const focused = container.contains(document.activeElement) ? document.activeElement : null;
+  const region = container.querySelector(".umbrella-table-region");
+  const scroll = region?.scrollLeft ?? 0;
+  const today = new Date().toISOString().slice(0, 10);
+  const rows = umbrellaData.items.map((item, index) => umbrellaRow(item, index, today)).join("");
+  if (umbrellaWide.matches) {
+    const headings = umbrellaMetrics.map(([label]) => `<th scope="col">${label}</th>`).join("");
+    container.innerHTML = `<div class="umbrella-table-region" role="region" aria-label="Şemsiye işlerin koşu tablosu" tabindex="0">
+      <table class="umbrella-table"><thead><tr><th scope="col">Şemsiye iş</th>${headings}</tr></thead><tbody>${rows}</tbody></table></div>`;
+    container.firstElementChild.scrollLeft = scroll;
+  } else {
+    container.innerHTML = `<ul class="umbrella-items umbrella-list" role="list">${rows}</ul>`;
+  }
+  if (focused?.dataset.runKey) {
+    container.querySelector(`[data-run-key="${CSS.escape(focused.dataset.runKey)}"]`)?.focus({ preventScroll: true });
+  } else if (focused === region && region) {
+    const fallback = umbrellaWide.matches ? container.firstElementChild : container.querySelector(".umbrella-toggle");
+    fallback?.focus({ preventScroll: true });
+  }
+}
+
+$("umbrella-results").addEventListener("click", (event) => {
+  const button = event.target.closest(".umbrella-toggle");
+  if (!button) return;
+  const key = button.dataset.runKey;
+  const open = !umbrellaOpen.has(key);
+  if (open) umbrellaOpen.add(key);
+  else umbrellaOpen.delete(key);
+  button.setAttribute("aria-expanded", String(open));
+  const details = $(button.getAttribute("aria-controls"));
+  details.hidden = !open;
+  if (umbrellaWide.matches) details.closest("tr").hidden = !open;
+});
+umbrellaWide.addEventListener("change", renderUmbrellaRuns);
+
+async function loadUmbrellaRuns() {
+  const request = ++umbrellaRequest;
+  const status = $("umbrella-status");
+  try {
+    const response = await fetch("/api/umbrella-runs", { cache: "no-store" });
+    if (!response.ok) throw new Error("Umbrella runs request failed");
+    const data = await response.json();
+    if (request !== umbrellaRequest) return;
+    if (!Array.isArray(data.items)) throw new Error("Invalid umbrella runs response");
+    umbrellaData = data;
+    renderUmbrellaRuns();
+    status.hidden = Boolean(data.items.length);
+    status.textContent = "Pano şemsiye iş bulamadı.";
+  } catch {
+    if (request !== umbrellaRequest) return;
+    umbrellaData = null;
+    renderUmbrellaRuns();
+    status.hidden = false;
+    status.textContent = "Pano koşu bilgilerini alamadı.";
+  }
+}
+
 const SNAP = "snapshot.v1";
 function readSnap() { try { return JSON.parse(sessionStorage.getItem(SNAP) || localStorage.getItem("safeboard." + SNAP) || "null"); } catch { return null; } }
 function writeSnap(v) { const t = JSON.stringify(v); try { sessionStorage.setItem(SNAP, t); } catch {} try { localStorage.setItem("safeboard." + SNAP, t); } catch {} }
 async function load(manual = false) {
+  void loadUmbrellaRuns();
   $("refresh").disabled = true;
   try {
     const [main, bd] = await Promise.all([
