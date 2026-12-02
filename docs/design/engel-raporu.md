@@ -35,17 +35,17 @@ Tasarım önce 320 CSS px genişliğe göre kurulur. 320 CSS px en dar telefon e
 - Liste `ul`, her engel `li` öğesidir.
 - Engeller alt alta durur. Her satırda tek engel vardır.
 - Sayfa yana doğru taşmaz. Yatay kaydırmalı kart dizisi kullanılmaz.
-- Sayfanın yan boşluğu `--sp-4` olur.
-- İki engel arasındaki boşluk `--sp-3` olur.
+- Sayfanın yan boşluğu `--sb-space-4` olur.
+- İki engel arasındaki boşluk `--sb-space-3` olur.
 
 ### 1.2 Raporun başı
 
 - Başlık “Engel raporu” olur. Başlık `h1` öğesidir.
-- Başlığın yazı boyutu `--fs-xl`, kalınlığı `--fw-strong`, rengi `--ink` olur.
+- Başlığın yazı boyutu `--sb-fs-xl`, kalınlığı `--sb-fw-strong`, rengi `--sb-ink` olur.
 - Başlığın altında toplam cümlesi yazar. Örneğin “41 açık engel, 7 ortak kök.”
-- Toplam cümlesinin yazı boyutu `--fs-sm`, rengi `--ink-2` olur.
+- Toplam cümlesinin yazı boyutu `--sb-fs-sm`, rengi `--sb-ink-2` olur.
 - Toplam cümlesi renkle uyarı vermez.
-- Başlık ile süzgeç çubuğu arasındaki boşluk `--sp-4` olur.
+- Başlık ile süzgeç çubuğu arasındaki boşluk `--sb-space-4` olur.
 
 ### 1.3 Sıralama seçimi
 
@@ -60,8 +60,8 @@ Kullanıcı engelleri üç sıradan biriyle dizer.
 - Seçimin üstünde “Sırala” yazar. Bu yazı seçimin adıdır.
 - Üç seçenek yan yana durur. Seçim bir `radiogroup` öğesidir.
 - İşletim sisteminin açılır menüsü kullanılmaz.
-- Her seçeneğin dokunma yüksekliği en az `--hit` olur.
-- Seçili seçeneğin zemini `--surface-3`, kalınlığı `--fw-strong` olur.
+- Her seçeneğin dokunma yüksekliği en az `--sb-hit` olur.
+- Seçili seçeneğin zemini `--sb-surface-3`, kalınlığı `--sb-fw-strong` olur.
 - Seçili seçenek yalnız renkle anlatılmaz. Seçili seçenek `aria-checked="true"` taşır.
 - Seçeneklerin köşesi düzdür. Bunun nedeni 8. bölümdeki odak çizgisidir.
 - Seçilen sıra adres satırına yazılır. Bağlantıyı açan kişi aynı sırayı görür.
@@ -70,8 +70,8 @@ Kullanıcı engelleri üç sıradan biriyle dizer.
 ### 1.4 İndirme bağlantıları
 
 - Sıralama seçiminin altında iki bağlantı durur: “CSV indir” ve “Markdown indir”.
-- Bağlantıların yazı boyutu `--fs-sm`, rengi `--link` olur.
-- Bağlantıların dokunma yüksekliği en az `--hit` olur.
+- Bağlantıların yazı boyutu `--sb-fs-sm`, rengi `--sb-link` olur.
+- Bağlantıların dokunma yüksekliği en az `--sb-hit` olur.
 - Bağlantılar ekrandaki süzgeçle aynı raporu indirir.
 - İndirmeyi `reports` modülü yapar. Modül hazır değilse bağlantılar gösterilmez.
 
@@ -128,19 +128,19 @@ Bu çizim yalnız sırayı gösterir. Ölçüler 9. bölümdeki tokenlardan geli
 
 ### 1.6 Liste öğesinin yüzeyi
 
-- Liste öğesi tek bir yüzey tonudur. Yüzeyin rengi `--surface` olur. Sayfanın rengi `--page` olur.
+- Liste öğesi tek bir yüzey tonudur. Yüzeyin rengi `--sb-surface` olur. Sayfanın rengi `--sb-page` olur.
 - Liste öğesinin çevresinde kenarlık yoktur. Liste öğesinde gölge de yoktur.
-- Liste öğesinin köşe yuvarlaklığı `--r-card` olur.
-- Liste öğesinin iç boşluğu `--sp-4` olur.
+- Liste öğesinin köşe yuvarlaklığı `--sb-radius-card` olur.
+- Liste öğesinin iç boşluğu `--sb-space-4` olur.
 - Liste öğesinin kenarına renkli vurgu çizgisi konmaz.
-- Alanlar arasında ayırıcı çizgi yoktur. Alanları `--sp-3` boşluk ayırır.
-- Alanın adı ile değeri arasındaki boşluk `--sp-1` olur.
+- Alanlar arasında ayırıcı çizgi yoktur. Alanları `--sb-space-3` boşluk ayırır.
+- Alanın adı ile değeri arasındaki boşluk `--sb-space-1` olur.
 
 ### 1.7 Alanların listesi
 
 - Sekiz alan bir tanım listesidir. Liste `dl`, alan adı `dt`, değer `dd` öğesidir.
-- Alan adının yazı boyutu `--fs-sm`, rengi `--ink-2` olur.
-- Değerin yazı boyutu `--fs-md`, rengi `--ink` olur.
+- Alan adının yazı boyutu `--sb-fs-sm`, rengi `--sb-ink-2` olur.
+- Değerin yazı boyutu `--sb-fs-md`, rengi `--sb-ink` olur.
 - Alan adı her zaman yazar. Değer alan adı olmadan gösterilmez.
 - On alan her zaman görünür. Boş alan gizlenmez.
 - Uzun değer kelimeler arasından alt satıra iner. Değer üç noktayla kesilmez.
@@ -181,7 +181,7 @@ Rapor iki koşul birlikte tutunca tablo olur:
 - Kutu, sayfanın kullanılabilir genişliğini kaplar.
 - Kutunun köşesi düzdür. Bunun nedeni 8. bölümdeki odak çizgisidir.
 - Kutunun çevresinde kenarlık ve gölge yoktur.
-- Kutunun zemini `--page` olur.
+- Kutunun zemini `--sb-page` olur.
 - Tablonun on sütunu vardır. Sütunların sırası 3. bölümdeki sıradır.
 - Tablo sütunları sıkıştırmaz. Sütunlar sığmazsa kutu yana kayar.
 - Dar ekranda yazı küçülmez.
@@ -194,7 +194,7 @@ Rapor iki koşul birlikte tutunca tablo olur:
 - İlk sütunun hücreleri satır başlığıdır. Hücre `th` öğesidir ve `scope="row"` taşır.
 - Yapışkan hücrenin zemini saydam değildir. Zemin, satırın zeminiyle aynı tondur.
 - Tablo yana kayınca ilk sütunun sağ kenarında düz bir ayırıcı çizgi görünür.
-- Çizginin rengi `--ring`, kalınlığı `--line-w` olur.
+- Çizginin rengi `--sb-ring`, kalınlığı `--sb-line-w` olur.
 - Tablo en baştayken bu çizgi görünmez.
 - Bu çizgi süs değildir. Çizgi, kayan sütunların nerede başladığını gösterir.
 - Çizginin değdiği hücrenin köşesi düzdür.
@@ -203,27 +203,27 @@ Rapor iki koşul birlikte tutunca tablo olur:
 ### 2.4 Başlık satırı
 
 - Her sütunun başlığı `th` öğesidir ve `scope="col"` taşır.
-- Başlığın yazı boyutu `--fs-sm`, kalınlığı `--fw-medium`, rengi `--ink-2` olur.
-- Başlık satırının zemini `--page` olur.
-- Başlık hücresinin iç boşluğu `--sp-3` olur.
+- Başlığın yazı boyutu `--sb-fs-sm`, kalınlığı `--sb-fw-medium`, rengi `--sb-ink-2` olur.
+- Başlık satırının zemini `--sb-page` olur.
+- Başlık hücresinin iç boşluğu `--sb-space-3` olur.
 - Üç başlık sıralama düğmesidir: “Yaşı”, “Bekleyen iş” ve “Eskalasyon basamağı”.
-- Sıralama düğmesinin dokunma yüksekliği en az `--hit` olur.
+- Sıralama düğmesinin dokunma yüksekliği en az `--sb-hit` olur.
 - Seçili sıranın başlığı `aria-sort` değeri taşır.
 - Seçili sıranın başlığında “azalan sıra” yazısı ekran okuyucuya okunur.
-- Seçili sıranın başlığının kalınlığı `--fw-strong`, rengi `--ink` olur.
+- Seçili sıranın başlığının kalınlığı `--sb-fw-strong`, rengi `--sb-ink` olur.
 - Tabloda 1.3 bölümündeki sıralama seçimi gösterilmez. Sırayı başlıklar değiştirir.
 
 ### 2.5 Tablonun satırları
 
 - Satırlar kart ve kenarlık yığını olmaz. Ayrımı boşluk ve yüzey tonu yapar.
-- Satırın zemini `--surface` olur.
-- İki satır arasında `--sp-1` boşluk kalır. Bu boşlukta `--page` tonu görünür.
+- Satırın zemini `--sb-surface` olur.
+- İki satır arasında `--sb-space-1` boşluk kalır. Bu boşlukta `--sb-page` tonu görünür.
 - Satırlar arasında ayırıcı çizgi yoktur. Sütunlar arasında da çizgi yoktur.
-- Hücrenin iç boşluğu `--sp-3` olur.
+- Hücrenin iç boşluğu `--sb-space-3` olur.
 - Hücredeki metin üste hizalanır.
-- Hücredeki yazının boyutu `--fs-sm` olur. Kök engelin adı `--fs-md` olur.
+- Hücredeki yazının boyutu `--sb-fs-sm` olur. Kök engelin adı `--sb-fs-md` olur.
 - Satırın köşesi düzdür.
-- Fare satırın üstüne gelince satırın zemini `--surface-2` olur.
+- Fare satırın üstüne gelince satırın zemini `--sb-surface-2` olur.
 - Fareyle üstüne gelme, hiçbir bilginin tek erişim yolu değildir.
 - Sayılar eşit genişlikli rakamla yazar. Böylece sayılar alt alta hizalı durur.
 
@@ -259,11 +259,11 @@ Listede 1. ve 6. alan öğenin başında durur. Kalan sekiz alan tanım listesin
 ### 3.2 Kök engel
 
 - Kök engelin adı satırın en belirgin yazısıdır.
-- Adın yazı boyutu `--fs-md`, kalınlığı `--fw-strong` olur.
+- Adın yazı boyutu `--sb-fs-md`, kalınlığı `--sb-fw-strong` olur.
 - İş düzeyi kökün adı bir bağlantıdır. Bağlantı kökün Paperclip işini açar.
 - İş düzeyi kök şöyle yazar: “AJA-1978 ProPR kurulum kararı”.
-- Bağlantının rengi `--link` olur. Bağlantı aynı sekmede açılır.
-- Ortak kökün adı düz yazıdır. Rengi `--ink` olur.
+- Bağlantının rengi `--sb-link` olur. Bağlantı aynı sekmede açılır.
+- Ortak kökün adı düz yazıdır. Rengi `--sb-ink` olur.
 - Ortak kök şöyle yazar: “ProPR: metafrappe/backend deposuna erişim yok”.
 - Ortak kökün kaynak bağlantıları satır ayrıntısındaki düğmelerdedir.
 - Uzun ad kelimeler arasından alt satıra iner. Ad kısaltılmaz.
@@ -275,8 +275,8 @@ Listede 1. ve 6. alan öğenin başında durur. Kalan sekiz alan tanım listesin
 - Sahip insansa “İnsan” yazar. Kişinin adı ve e-posta adresi yazmaz.
 - Sahip yoksa “Kimse üstlenmedi.” yazar.
 - “Kimse üstlenmedi.” bir uyarıdır. Uyarı metinle anlatılır, yalnız renkle anlatılmaz.
-- Uyarı küçük bir ton kutusu içinde durur. Kutunun zemini `--warn-bg`, yazısı `--warn` olur.
-- Kutunun köşe yuvarlaklığı `--r-pill`, yan iç boşluğu `--sp-2` olur.
+- Uyarı küçük bir ton kutusu içinde durur. Kutunun zemini `--sb-warn-bg`, yazısı `--sb-warn` olur.
+- Kutunun köşe yuvarlaklığı `--sb-radius-pill`, yan iç boşluğu `--sb-space-2` olur.
 - Kutunun kenarlığı ve kenar çizgisi yoktur.
 
 ### 3.4 Yaşı
@@ -297,7 +297,7 @@ Listede 1. ve 6. alan öğenin başında durur. Kalan sekiz alan tanım listesin
 - Ertelenmiş iş varsa alt satırda sayısı yazar. Örneğin “33 ertelenmiş iş”.
 - Ertelenmiş iş yoksa alt satır yazmaz.
 - Bekleyen iş yoksa “Bekleyen iş yok.” yazar.
-- İlk satırın rengi `--ink`, alt satırın rengi `--ink-2` olur.
+- İlk satırın rengi `--sb-ink`, alt satırın rengi `--sb-ink-2` olur.
 - Ekran okuyucu sayıları cümleyle okur. Örneğin “12 iş doğrudan bekliyor, 19 iş dolaylı bekliyor” diye okur.
 - Kullanıcı “`backlog` işlerini sayıya kat” süzgecini açabilir.
 - Süzgeç açıkken ertelenmiş işler iki sayıya girer. Alt satır “33 ertelenmiş iş sayıya katıldı.” yazar.
@@ -323,7 +323,7 @@ Eskalasyon, çözülmeyen engelin bir üst kişiye bildirilmesidir. Dört basama
 - Kök neden kodu satırda gösterilmez.
 - Neden cümlesi kısaltılmaz ve üç noktayla kesilmez. Uzun cümle alt satıra iner.
 - Listede neden cümlesi kök engelin adının hemen altında durur.
-- Listede cümlenin yazı boyutu `--fs-md`, rengi `--ink` olur.
+- Listede cümlenin yazı boyutu `--sb-fs-md`, rengi `--sb-ink` olur.
 
 ### 3.8 Sınıfı
 
@@ -332,7 +332,7 @@ Eskalasyon, çözülmeyen engelin bir üst kişiye bildirilmesidir. Dört basama
 - İkincil etiket varsa alt satırda yazar. Örneğin “Ayrıca: karar, takımlar arası”.
 - İkincil etiket yoksa alt satır yazmaz.
 - Sınıflar renkli rozetle gösterilmez. Sınıf düz metindir.
-- İlk satırın rengi `--ink`, alt satırın rengi `--ink-2` olur.
+- İlk satırın rengi `--sb-ink`, alt satırın rengi `--sb-ink-2` olur.
 
 ### 3.9 Aşaması
 
@@ -346,8 +346,8 @@ Eskalasyon, çözülmeyen engelin bir üst kişiye bildirilmesidir. Dört basama
 
 - Engel yeniden açıldıysa şu cümle yazar: “Bu engel 30 gün içinde 3. kez açıldı.”
 - Gün sayısını ve açılış sayısını uç verir. Ekran “30” sayısını kendisi yazmaz.
-- Engel ilk kez açıldıysa “İlk kez açıldı.” yazar. Bu yazının rengi `--ink-2` olur.
-- Tekrar cümlesinin rengi `--ink` olur.
+- Engel ilk kez açıldıysa “İlk kez açıldı.” yazar. Bu yazının rengi `--sb-ink-2` olur.
+- Tekrar cümlesinin rengi `--sb-ink` olur.
 
 ### 3.11 Kaynak uyarısı
 
@@ -364,12 +364,12 @@ Kaynak uyarısı, bu engelin verisinde görülen bir tutarsızlığı anlatır.
 | Uyarı yok | “Uyarı yok.” |
 
 - Uyarının metnini uç verir. Ekran yeni uyarı metni uydurmaz.
-- Uyarı bir ton kutusu içinde durur. Kutunun zemini `--warn-bg`, yazısı `--warn` olur.
-- Kutunun köşe yuvarlaklığı `--r-inner`, iç boşluğu `--sp-2` olur.
+- Uyarı bir ton kutusu içinde durur. Kutunun zemini `--sb-warn-bg`, yazısı `--sb-warn` olur.
+- Kutunun köşe yuvarlaklığı `--sb-radius-inner`, iç boşluğu `--sb-space-2` olur.
 - Kutunun kenarlığı ve kenar çizgisi yoktur.
 - Uyarı yalnız renkle anlatılmaz. Uyarının metni her zaman yazar.
 - Birden çok uyarı varsa uyarılar alt alta yazar.
-- “Uyarı yok.” yazısı kutu içinde durmaz. Bu yazının rengi `--ink-2` olur.
+- “Uyarı yok.” yazısı kutu içinde durmaz. Bu yazının rengi `--sb-ink-2` olur.
 
 ## 4. Ortak köke göre gruplama
 
@@ -393,8 +393,8 @@ Alt kök, bir ortak köke bağlı iş köküdür.
 - Açıkken düğme “25 alt kökü gizle” yazar.
 - Sayı, o ortak köke bağlı alt köklerin sayısıdır.
 - Düğme `button` öğesidir. Düğme `aria-expanded` ve `aria-controls` taşır.
-- Düğmenin yazı boyutu `--fs-sm`, rengi `--link` olur.
-- Düğmenin dokunma yüksekliği en az `--hit` olur.
+- Düğmenin yazı boyutu `--sb-fs-sm`, rengi `--sb-link` olur.
+- Düğmenin dokunma yüksekliği en az `--sb-hit` olur.
 - Düğmenin köşesi düzdür.
 - Listede düğme “Ayrıntıyı göster” düğmesinin altında durur.
 - Tabloda düğme ilk sütunda, kökün adının altında durur.
@@ -405,8 +405,8 @@ Alt kök, bir ortak köke bağlı iş köküdür.
 - Kullanıcı düğmeye basınca alt kökler ortak kökün liste öğesinin içinde açılır.
 - Alt kökler iç içe bir listedir. Liste `ul` öğesidir.
 - Her alt kök, aynı on alanı gösteren bir liste öğesidir.
-- Alt kökün zemini `--surface-2` olur. Köşe yuvarlaklığı `--r-inner` olur.
-- Alt kökün iç boşluğu `--sp-3` olur. İki alt kök arasındaki boşluk `--sp-2` olur.
+- Alt kökün zemini `--sb-surface-2` olur. Köşe yuvarlaklığı `--sb-radius-inner` olur.
+- Alt kökün iç boşluğu `--sb-space-3` olur. İki alt kök arasındaki boşluk `--sb-space-2` olur.
 - Alt kökün kenarlığı ve kenar çizgisi yoktur.
 - Alt köklerin üstünde “25 alt kök” yazar. Bu yazı `h3` öğesidir.
 
@@ -414,9 +414,9 @@ Alt kök, bir ortak köke bağlı iş köküdür.
 
 - Kullanıcı düğmeye basınca alt kökler ortak kök satırının hemen altında açılır.
 - Her alt kök bir tablo satırıdır. Satır aynı on sütunu doldurur.
-- Alt kök satırının zemini `--surface-2` olur.
-- Alt kök satırının ilk hücresi içeriden başlar. İç boşluğu `--sp-5` olur.
-- Fare alt kök satırının üstüne gelince satırın zemini `--surface-3` olur.
+- Alt kök satırının zemini `--sb-surface-2` olur.
+- Alt kök satırının ilk hücresi içeriden başlar. İç boşluğu `--sb-space-5` olur.
+- Fare alt kök satırının üstüne gelince satırın zemini `--sb-surface-3` olur.
 - Ekran okuyucu alt kök satırını ortak kökün adıyla okur.
 
 ### 4.5 Açma ve kapama kuralları
@@ -438,8 +438,8 @@ Satır ayrıntısı, tek bir engelin bütün bilgisini gösteren açılır böl�
 - Her satırda “Ayrıntıyı göster” düğmesi vardır.
 - Açıkken düğme “Ayrıntıyı gizle” yazar.
 - Düğme `button` öğesidir. Düğme `aria-expanded` ve `aria-controls` taşır.
-- Düğmenin yazı boyutu `--fs-sm`, rengi `--link` olur.
-- Düğmenin dokunma yüksekliği en az `--hit` olur. Düğmenin köşesi düzdür.
+- Düğmenin yazı boyutu `--sb-fs-sm`, rengi `--sb-link` olur.
+- Düğmenin dokunma yüksekliği en az `--sb-hit` olur. Düğmenin köşesi düzdür.
 - Kullanıcı satırın boş yerine dokununca da ayrıntı açılır.
 - Satırdaki bağlantıya ya da başka düğmeye dokunmak ayrıntıyı açmaz.
 - Ekran okuyucu düğmeyi kökün adıyla okur. Örneğin “AJA-1978, ayrıntıyı göster” diye okur.
@@ -452,12 +452,12 @@ Satır ayrıntısı, tek bir engelin bütün bilgisini gösteren açılır böl�
 - Tabloda ayrıntı, satırın hemen altında açılır.
 - Tabloda ayrıntı, tablo kutusunun görünen genişliğini kaplar.
 - Kullanıcı tabloyu yana kaydırınca ayrıntı yerinde durur. Ayrıntı yana kaymaz.
-- Ayrıntının zemini `--surface-2` olur. İç boşluğu `--sp-4` olur.
-- Ayrıntının köşesi tabloda düzdür. Listede köşe yuvarlaklığı `--r-inner` olur.
+- Ayrıntının zemini `--sb-surface-2` olur. İç boşluğu `--sb-space-4` olur.
+- Ayrıntının köşesi tabloda düzdür. Listede köşe yuvarlaklığı `--sb-radius-inner` olur.
 - Ayrıntının kenarlığı ve kenar çizgisi yoktur.
-- Ayrıntı dört parçadan oluşur. Parçalar arasındaki boşluk `--sp-5` olur.
+- Ayrıntı dört parçadan oluşur. Parçalar arasındaki boşluk `--sb-space-5` olur.
 - Her parçanın başlığı `h3` öğesidir.
-- Parça başlığının yazı boyutu `--fs-md`, kalınlığı `--fw-strong`, rengi `--ink` olur.
+- Parça başlığının yazı boyutu `--sb-fs-md`, kalınlığı `--sb-fw-strong`, rengi `--sb-ink` olur.
 - Telefonda dört parça alt alta durur.
 - Tabloda dört parça iki sütunda durur. İlk üç parça solda, düğmeler sağda durur.
 - Ayrıntı açılınca odak “Ayrıntıyı gizle” düğmesinde kalır.
@@ -471,11 +471,11 @@ Bu parça, bu engel yüzünden bekleyen işleri gösterir.
 - İlk alt başlık “Doğrudan bekleyen işler (12)” yazar.
 - İkinci alt başlık “Dolaylı bekleyen işler (19)” yazar.
 - Ertelenmiş iş varsa üçüncü alt başlık “Ertelenmiş işler (33)” yazar.
-- Alt başlığın yazı boyutu `--fs-sm`, kalınlığı `--fw-strong`, rengi `--ink-2` olur.
+- Alt başlığın yazı boyutu `--sb-fs-sm`, kalınlığı `--sb-fw-strong`, rengi `--sb-ink-2` olur.
 - Her iş bir liste öğesidir. Öğe işin numarasını ve adını yazar.
 - Örneğin “AJA-2297 Engel raporu ekranı” yazar.
 - İşin numarası bir bağlantıdır. Bağlantı işi Paperclip'te açar.
-- İşin yazı boyutu `--fs-sm` olur. İki iş arasındaki boşluk `--sp-2` olur.
+- İşin yazı boyutu `--sb-fs-sm` olur. İki iş arasındaki boşluk `--sb-space-2` olur.
 - Bir yarıda iş yoksa o yarının altında “İş yok.” yazar.
 - Bir yarıda 10 işten çok iş olabilir. O zaman ilk 10 iş görünür.
 - Kalan işler için “Tümünü göster (19)” düğmesi görünür.
@@ -490,8 +490,8 @@ Bu parça, engelin geçtiği aşamaları zaman sırasıyla gösterir.
 - En eski aşama üstte, en yeni aşama altta durur.
 - Her satır üç bilgi yazar: aşamanın adı, saati ve yapanı.
 - Saat gün, ay adı, yıl ve gün adıyla yazar.
-- Aşamanın adı `--fw-strong`, rengi `--ink` olur. Saat ve yapan `--ink-2` olur.
-- Satırın yazı boyutu `--fs-sm` olur. İki satır arasındaki boşluk `--sp-3` olur.
+- Aşamanın adı `--sb-fw-strong`, rengi `--sb-ink` olur. Saat ve yapan `--sb-ink-2` olur.
+- Satırın yazı boyutu `--sb-fs-sm` olur. İki satır arasındaki boşluk `--sb-space-3` olur.
 - Aşamalar arasında bağlayan dikey çizgi çizilmez.
 
 Örnek geçmiş şöyledir:
@@ -527,9 +527,9 @@ Bu parça, engelin nedenini ve nedeni kimin yazdığını gösterir.
 - Örneğin “Kuralın verdiği neden: CI denetimi kırmızı kaldı.” yazar.
 - Dördüncü satırda kök neden kodu yazar. Örneğin “Kod: `gate.missing_propr_workflow`”.
 - Kod yalnız bu parçada görünür. Satırda görünmez.
-- Kodun yazı boyutu `--fs-sm`, rengi `--ink-2` olur. Kod sabit genişlikli yazı tipiyle yazar.
+- Kodun yazı boyutu `--sb-fs-sm`, rengi `--sb-ink-2` olur. Kod sabit genişlikli yazı tipiyle yazar.
 - Neden bilinmiyorsa “Kök neden kaydı eksik.” uyarısı yazar.
-- Uyarı kutusunun zemini `--warn-bg`, yazısı `--warn` olur. Köşe yuvarlaklığı `--r-inner` olur.
+- Uyarı kutusunun zemini `--sb-warn-bg`, yazısı `--sb-warn` olur. Köşe yuvarlaklığı `--sb-radius-inner` olur.
 
 ### 5.6 Düğmeler
 
@@ -541,8 +541,8 @@ Bu parça, kullanıcının bu engel için yapabileceği işleri gösterir.
 - Ekran bir düğmeyi yalnız geçerliyse gösterir. Geçerli düğmeleri uç verir.
 - Telefonda düğmeler alt alta durur. Her düğme satırın tamamını kaplar.
 - Tabloda düğmeler alt alta, sağ sütunda durur.
-- İki düğme arasındaki boşluk `--sp-2` olur.
-- Düğmenin dokunma yüksekliği en az `--hit` olur.
+- İki düğme arasındaki boşluk `--sb-space-2` olur.
+- Düğmenin dokunma yüksekliği en az `--sb-hit` olur.
 - Bu belge düğmelerin yalnız yerini verir.
 - Düğmelerin görünümü ve dört durumu `docs/design/engel-eylemleri.md` dosyasındadır.
 - O dosyayı AJA-2311 işi yazar.
@@ -562,8 +562,8 @@ Bu parça, kullanıcının bu engel için yapabileceği işleri gösterir.
 
 - Başlık yerinde durur. Toplam cümlesi “0 açık engel.” yazar.
 - Listenin ya da tablonun yerinde şu cümle yazar: “Açık engel yok.”
-- Cümlenin yazı boyutu `--fs-md`, rengi `--ink-2` olur.
-- Cümlenin üstündeki ve altındaki boşluk `--sp-6` olur.
+- Cümlenin yazı boyutu `--sb-fs-md`, rengi `--sb-ink-2` olur.
+- Cümlenin üstündeki ve altındaki boşluk `--sb-space-6` olur.
 - Cümle yeşil renkle ya da onay işaretiyle süslenmez. Düz metin yeter.
 - Boş tablo çizilmez. Başlık satırı da gösterilmez.
 - Sıralama seçimi ve indirme bağlantıları gösterilmez.
@@ -573,7 +573,7 @@ Bu parça, kullanıcının bu engel için yapabileceği işleri gösterir.
 - Listenin ya da tablonun yerinde şu cümle yazar: “Bu süzgeçlere uyan engel yok.”
 - Cümlenin altında “Süzgeçleri temizle” bağlantısı durur.
 - Bağlantı raporu süzgeçsiz açar. Bağlantının adresi `/blockers` olur.
-- Bağlantının rengi `--link`, dokunma yüksekliği en az `--hit` olur.
+- Bağlantının rengi `--sb-link`, dokunma yüksekliği en az `--sb-hit` olur.
 - Toplam cümlesi “0 açık engel.” yazar.
 - Süzgeç çubuğu yerinde durur.
 
@@ -595,11 +595,11 @@ Bir kaynak okunamazsa rapor eksik olabilir. Rapor bunu açıkça söyler.
 - Raporun başında, engellerin üstünde bir uyarı kutusu durur.
 - Kutu şu cümleyi yazar: “Veri eksik olabilir.”
 - Uç kaynağın adını verirse kutu kaynağı da yazar. Örneğin “GitHub okunamadı. Veri eksik olabilir.”
-- Kutunun zemini `--warn-bg`, yazısı `--warn` olur.
-- Kutunun köşe yuvarlaklığı `--r-inner` olur.
-- Kutunun iç boşluğu üstte ve altta `--sp-3`, yanlarda `--sp-4` olur.
+- Kutunun zemini `--sb-warn-bg`, yazısı `--sb-warn` olur.
+- Kutunun köşe yuvarlaklığı `--sb-radius-inner` olur.
+- Kutunun iç boşluğu üstte ve altta `--sb-space-3`, yanlarda `--sb-space-4` olur.
 - Kutunun kenarlığı ve kenar çizgisi yoktur.
-- Uyarının yazı boyutu `--fs-sm` olur.
+- Uyarının yazı boyutu `--sb-fs-sm` olur.
 - Uyarı yalnız renkle anlatılmaz. Uyarının metni her zaman yazar.
 - Kutu `role="status"` taşır. Ekran okuyucu uyarıyı kullanıcının işini kesmeden okur.
 - Okunabilen engeller kutunun altında görünür.
@@ -612,13 +612,13 @@ Bu uyarı bütün rapor içindir. 3.11 bölümündeki kaynak uyarısı ise tek b
 ### 6.4 Rapor hiç okunamadıysa
 
 - Listenin ya da tablonun yerinde şu cümle yazar: “Engel raporu okunamadı.”
-- Cümle bir ton kutusu içinde durur. Kutunun zemini `--bad-bg`, yazısı `--bad` olur.
-- Kutunun köşe yuvarlaklığı `--r-inner`, iç boşluğu `--sp-4` olur.
+- Cümle bir ton kutusu içinde durur. Kutunun zemini `--sb-bad-bg`, yazısı `--sb-bad` olur.
+- Kutunun köşe yuvarlaklığı `--sb-radius-inner`, iç boşluğu `--sb-space-4` olur.
 - Kutunun kenarlığı ve kenar çizgisi yoktur.
 - Kutu `role="alert"` taşır.
 - Kutunun altında “Yeniden dene” düğmesi durur.
 - “Yeniden dene” düğmesi yalnız okuma ucunu çağırır.
-- Düğmenin dokunma yüksekliği en az `--hit` olur.
+- Düğmenin dokunma yüksekliği en az `--sb-hit` olur.
 - Ekranda daha önce okunmuş engeller varsa bu engeller yerinde kalır.
 - O zaman kutu şunu yazar: “Engel raporu yenilenemedi. Ekrandaki veri eski olabilir.”
 - Toplam cümlesi yazmaz.
@@ -635,8 +635,8 @@ Yeniden dene
 
 ### 6.5 Rapor ilk kez yüklenirken
 
-- Veri gelene kadar engellerin yerinde boş ton blokları durur. Blokların rengi `--surface-2` olur.
-- Blokların köşe yuvarlaklığı listede `--r-card` olur. Tabloda bloklar düz köşelidir.
+- Veri gelene kadar engellerin yerinde boş ton blokları durur. Blokların rengi `--sb-surface-2` olur.
+- Blokların köşe yuvarlaklığı listede `--sb-radius-card` olur. Tabloda bloklar düz köşelidir.
 - Bloklar gerçek satırların yerini tutar. Veri gelince sayfa zıplamaz.
 - Bloklar hareket etmez ve yanıp sönmez.
 - Yükleme sırasında rapor `aria-busy="true"` taşır.
@@ -649,16 +649,16 @@ Her sütunun bir en küçük genişliği vardır. Sütun bu genişliğin altına
 
 | Sütun | En küçük genişlik | Kalan alanı alır mı? |
 | --- | --- | --- |
-| Kök engel | `--col-min-root` | Hayır. |
-| Sahibi | `--col-min-owner` | Hayır. |
-| Yaşı | `--col-min-age` | Hayır. |
-| Bekleyen iş | `--col-min-waiting` | Hayır. |
-| Eskalasyon basamağı | `--col-min-step` | Hayır. |
-| Nedeni | `--col-min-reason` | Evet. |
-| Sınıfı | `--col-min-class` | Hayır. |
-| Aşaması | `--col-min-stage` | Hayır. |
-| Tekrar | `--col-min-repeat` | Hayır. |
-| Kaynak uyarısı | `--col-min-source` | Evet. |
+| Kök engel | `--sb-col-min-root` | Hayır. |
+| Sahibi | `--sb-col-min-owner` | Hayır. |
+| Yaşı | `--sb-col-min-age` | Hayır. |
+| Bekleyen iş | `--sb-col-min-waiting` | Hayır. |
+| Eskalasyon basamağı | `--sb-col-min-step` | Hayır. |
+| Nedeni | `--sb-col-min-reason` | Evet. |
+| Sınıfı | `--sb-col-min-class` | Hayır. |
+| Aşaması | `--sb-col-min-stage` | Hayır. |
+| Tekrar | `--sb-col-min-repeat` | Hayır. |
+| Kaynak uyarısı | `--sb-col-min-source` | Evet. |
 
 Tokenların başlangıç değerleri 9.2 bölümündedir.
 
@@ -691,11 +691,11 @@ Klavye odağı, klavyeyle gezen kullanıcının o an üstünde durduğu öğedir
 
 - Çevreleyen odak halkası kullanılmaz. Öğenin çevresine çerçeve çizilmez.
 - Odaktaki düğmenin alt kenarında düz bir çizgi görünür.
-- Çizginin rengi `--accent`, kalınlığı `--focus-w` olur.
+- Çizginin rengi `--sb-accent`, kalınlığı `--sb-focus-width` olur.
 - Çizgi öğenin içine çizilir. Çizgi öğenin yüksekliğini değiştirmez.
 - Çizginin değdiği köşeler yuvarlak değildir. Bu yüzden düğmelerin köşesi düzdür.
 - Odaktaki bağlantının metninin altı çizilir.
-- Alt çizginin rengi `--accent`, kalınlığı `--focus-w` olur.
+- Alt çizginin rengi `--sb-accent`, kalınlığı `--sb-focus-width` olur.
 - Çizgi ile zemin arasındaki renk farkı en az 3'e 1 olur.
 - Odak, seçili durumdan ayrıdır. Seçili sıralama seçeneği odak çizgisi taşımaz.
 
@@ -716,7 +716,7 @@ Klavye odağı, klavyeyle gezen kullanıcının o an üstünde durduğu öğedir
 - Home tuşu tablonun başına gider. End tuşu tablonun sonuna gider.
 - Yukarı ok ve Aşağı ok tuşları sayfayı kaydırır. Tablo kutusu dikey kaymaz.
 - Odaktaki kutunun alt kenarında düz bir çizgi görünür.
-- Çizginin rengi `--accent`, kalınlığı `--focus-w` olur.
+- Çizginin rengi `--sb-accent`, kalınlığı `--sb-focus-width` olur.
 - Kutunun köşesi düzdür. Çünkü çizgi kutunun alt köşelerine değer.
 - Tablo kutuya sığıyorsa kutu odak almaz. O zaman kaydırılacak bir şey yoktur.
 
@@ -773,63 +773,63 @@ Bu belgede sabit renk ve sabit boşluk yazmaz. Bütün değerler aşağıdaki to
 
 ### 9.1 Var olan tokenlar
 
-Bu tokenlar `frontend/index.html` dosyasında tanımlıdır. UX Developer bu tokenları aynen kullanır.
+Bu tokenlar `frontend/src/shell/tokens.css` dosyasında tanımlıdır. UX Developer bu tokenları aynen kullanır.
 
 | Token | Ne için kullanılır? |
 | --- | --- |
-| `--page` | Sayfanın, tablo kutusunun ve başlık satırının zemini. Satırlar arası boşluğun tonu. |
-| `--surface` | Liste öğesinin ve tablo satırının zemini. |
-| `--surface-2` | Alt kökün ve ayrıntının zemini. Fare altındaki satır. Yükleme blokları. |
-| `--surface-3` | Seçili sıralama seçeneği. Fare altındaki alt kök satırı. |
-| `--ink` | Başlık, kök engelin adı, değerler ve neden cümlesi. |
-| `--ink-2` | Alan adları, sütun başlıkları, alt satırlar ve toplam cümlesi. “İlk kez açıldı.” ve “Uyarı yok.” yazıları. |
-| `--link` | Bağlantılar ve metin düğmeleri. |
-| `--accent` | Odak çizgisi. |
-| `--warn` | Uyarı yazısı. |
-| `--warn-bg` | Uyarı kutusunun zemini. |
-| `--bad` | “Engel raporu okunamadı.” yazısı. |
-| `--bad-bg` | Okunamama kutusunun zemini. |
-| `--ring` | Yapışkan sütunun ayırıcı çizgisi. |
-| `--sp-1` | Alan adı ile değerin arası. Tablo satırlarının arası. |
-| `--sp-2` | Uyarı kutusunun iç boşluğu. Düğmelerin ve işlerin arası. |
-| `--sp-3` | Alanların arası. Liste öğelerinin arası. Hücrenin iç boşluğu. |
-| `--sp-4` | Liste öğesinin ve ayrıntının iç boşluğu. Sayfanın yan boşluğu. |
-| `--sp-5` | Ayrıntı parçalarının arası. Alt kök satırının ilk hücre boşluğu. |
-| `--sp-6` | Boş rapor cümlesinin üst ve alt boşluğu. |
-| `--r-card` | Liste öğesinin köşe yuvarlaklığı. |
-| `--r-inner` | Alt kökün, uyarı kutusunun ve listedeki ayrıntının köşesi. |
-| `--r-pill` | “Kimse üstlenmedi.” kutusunun köşesi. |
-| `--hit` | Düğmenin ve bağlantının en az dokunma yüksekliği. |
-| `--fs-sm` | Alan adları, tablo hücreleri, düğmeler ve uyarılar. |
-| `--fs-md` | Kök engelin adı, listedeki değerler ve parça başlıkları. |
-| `--fs-xl` | Raporun başlığı. |
-| `--dur` | Zemin tonu ve ayrıntı geçişinin süresi. |
-| `--ease` | Zemin tonu ve ayrıntı geçişinin eğrisi. |
+| `--sb-page` | Sayfanın, tablo kutusunun ve başlık satırının zemini. Satırlar arası boşluğun tonu. |
+| `--sb-surface` | Liste öğesinin ve tablo satırının zemini. |
+| `--sb-surface-2` | Alt kökün ve ayrıntının zemini. Fare altındaki satır. Yükleme blokları. |
+| `--sb-surface-3` | Seçili sıralama seçeneği. Fare altındaki alt kök satırı. |
+| `--sb-ink` | Başlık, kök engelin adı, değerler ve neden cümlesi. |
+| `--sb-ink-2` | Alan adları, sütun başlıkları, alt satırlar ve toplam cümlesi. “İlk kez açıldı.” ve “Uyarı yok.” yazıları. |
+| `--sb-link` | Bağlantılar ve metin düğmeleri. |
+| `--sb-accent` | Odak çizgisi. |
+| `--sb-focus-width` | Odak çizgisinin ve odak alt çizgisinin kalınlığı. |
+| `--sb-warn` | Uyarı yazısı. |
+| `--sb-warn-bg` | Uyarı kutusunun zemini. |
+| `--sb-bad` | “Engel raporu okunamadı.” yazısı. |
+| `--sb-bad-bg` | Okunamama kutusunun zemini. |
+| `--sb-ring` | Yapışkan sütunun ayırıcı çizgisi. |
+| `--sb-space-1` | Alan adı ile değerin arası. Tablo satırlarının arası. |
+| `--sb-space-2` | Uyarı kutusunun iç boşluğu. Düğmelerin ve işlerin arası. |
+| `--sb-space-3` | Alanların arası. Liste öğelerinin arası. Hücrenin iç boşluğu. |
+| `--sb-space-4` | Liste öğesinin ve ayrıntının iç boşluğu. Sayfanın yan boşluğu. |
+| `--sb-space-5` | Ayrıntı parçalarının arası. Alt kök satırının ilk hücre boşluğu. |
+| `--sb-space-6` | Boş rapor cümlesinin üst ve alt boşluğu. |
+| `--sb-radius-card` | Liste öğesinin köşe yuvarlaklığı. |
+| `--sb-radius-inner` | Alt kökün, uyarı kutusunun ve listedeki ayrıntının köşesi. |
+| `--sb-radius-pill` | “Kimse üstlenmedi.” kutusunun köşesi. |
+| `--sb-hit` | Düğmenin ve bağlantının en az dokunma yüksekliği. |
+| `--sb-fs-sm` | Alan adları, tablo hücreleri, düğmeler ve uyarılar. |
+| `--sb-fs-md` | Kök engelin adı, listedeki değerler ve parça başlıkları. |
+| `--sb-fs-xl` | Raporun başlığı. |
+| `--sb-dur` | Zemin tonu ve ayrıntı geçişinin süresi. |
+| `--sb-ease` | Zemin tonu ve ayrıntı geçişinin eğrisi. |
 
 ### 9.2 Yeni tokenlar
 
-Bu tokenlar sayfada henüz yoktur. UX Developer bu tokenları sayfanın kök token listesine ekler.
+Bu tokenlar `frontend/src/shell/tokens.css` dosyasında henüz yoktur. UX Developer bu tokenları bu dosyanın kök token listesine ekler.
 
-İlk dört token ortak tokendır. Başka ekranlar da bu dört tokenı kullanabilir.
+İlk üç token ortak tokendır. Başka ekranlar da bu üç tokenı kullanabilir.
 
 Kalan on token yalnız bu raporun sütunları içindir.
 
 | Token | Ne için kullanılır? | Başlangıç değeri |
 | --- | --- | --- |
-| `--focus-w` | Odak çizgisinin ve odak alt çizgisinin kalınlığı. | Sayfadaki bugünkü odak çizgisinin kalınlığı. |
-| `--fw-medium` | Sütun başlığının yazı kalınlığı. | Sayfadaki bugünkü orta kalınlık. |
-| `--fw-strong` | Başlığın, kök adının ve seçili seçeneğin yazı kalınlığı. | Sayfadaki bugünkü başlık kalınlığı. |
-| `--line-w` | Yapışkan sütunun ayırıcı çizgisinin kalınlığı. | Sayfadaki bugünkü ince çizginin kalınlığı. |
-| `--col-min-root` | “Kök engel” sütununun en küçük genişliği. | 220 CSS px |
-| `--col-min-owner` | “Sahibi” sütununun en küçük genişliği. | 160 CSS px |
-| `--col-min-age` | “Yaşı” sütununun en küçük genişliği. | 96 CSS px |
-| `--col-min-waiting` | “Bekleyen iş” sütununun en küçük genişliği. | 184 CSS px |
-| `--col-min-step` | “Eskalasyon basamağı” sütununun en küçük genişliği. | 200 CSS px |
-| `--col-min-reason` | “Nedeni” sütununun en küçük genişliği. | 240 CSS px |
-| `--col-min-class` | “Sınıfı” sütununun en küçük genişliği. | 168 CSS px |
-| `--col-min-stage` | “Aşaması” sütununun en küçük genişliği. | 136 CSS px |
-| `--col-min-repeat` | “Tekrar” sütununun en küçük genişliği. | 176 CSS px |
-| `--col-min-source` | “Kaynak uyarısı” sütununun en küçük genişliği. | 200 CSS px |
+| `--sb-fw-medium` | Sütun başlığının yazı kalınlığı. | Sayfadaki bugünkü orta kalınlık. |
+| `--sb-fw-strong` | Başlığın, kök adının ve seçili seçeneğin yazı kalınlığı. | Sayfadaki bugünkü başlık kalınlığı. |
+| `--sb-line-w` | Yapışkan sütunun ayırıcı çizgisinin kalınlığı. | Sayfadaki bugünkü ince çizginin kalınlığı. |
+| `--sb-col-min-root` | “Kök engel” sütununun en küçük genişliği. | 220 CSS px |
+| `--sb-col-min-owner` | “Sahibi” sütununun en küçük genişliği. | 160 CSS px |
+| `--sb-col-min-age` | “Yaşı” sütununun en küçük genişliği. | 96 CSS px |
+| `--sb-col-min-waiting` | “Bekleyen iş” sütununun en küçük genişliği. | 184 CSS px |
+| `--sb-col-min-step` | “Eskalasyon basamağı” sütununun en küçük genişliği. | 200 CSS px |
+| `--sb-col-min-reason` | “Nedeni” sütununun en küçük genişliği. | 240 CSS px |
+| `--sb-col-min-class` | “Sınıfı” sütununun en küçük genişliği. | 168 CSS px |
+| `--sb-col-min-stage` | “Aşaması” sütununun en küçük genişliği. | 136 CSS px |
+| `--sb-col-min-repeat` | “Tekrar” sütununun en küçük genişliği. | 176 CSS px |
+| `--sb-col-min-source` | “Kaynak uyarısı” sütununun en küçük genişliği. | 200 CSS px |
 
 Sütun değerleri başlangıç değeridir. UX Developer değerleri gerçek içerikle dener ve gerekirse büyütür.
 
@@ -837,8 +837,8 @@ Sütun değerleri başlangıç değeridir. UX Developer değerleri gerçek içer
 
 - Raporun kodunda sabit renk, sabit boşluk ve sabit yazı boyutu yazmaz.
 - Koyu tema aynı token adlarını kullanır. Rapor koyu tema için ayrı kural yazmaz.
-- Görünen düğme boyutu ile dokunma alanı ayrıdır. Dokunma alanını `--hit` tokenı verir.
-- En küçük yazı boyutu tokenı `--fs-sm` tokenıdır. Rapor bundan küçük yazı kullanmaz.
+- Görünen düğme boyutu ile dokunma alanı ayrıdır. Dokunma alanını `--sb-hit` tokenı verir.
+- En küçük yazı boyutu tokenı `--sb-fs-sm` tokenıdır. Rapor bundan küçük yazı kullanmaz.
 - Renk çiftleri WCAG 2.2 AA karşıtlık ölçüsünü tutar. UX Developer bunu iki temada ölçer.
 
 ## 10. Raporun verdiği süzgeçler
@@ -868,10 +868,10 @@ Rapor ortak kabuğa şu yedi süzgeci verir:
 ## 11. Hareket
 
 - Raporda iki hareket vardır: satır zemininin ton geçişi ve ayrıntının açılması.
-- İki hareketin süresi `--dur`, eğrisi `--ease` olur.
+- İki hareketin süresi `--sb-dur`, eğrisi `--sb-ease` olur.
 - Açılma ve kapanma aynı süreyi kullanır.
 - Düğmenin yazısı ve `aria-expanded` değeri hemen değişir. Bu değişim hareketi beklemez.
-- Kullanıcı az hareket isterse sayfa `--dur` değerini sıfırlar. Bu kural sayfada vardır.
+- Kullanıcı az hareket isterse sayfa `--sb-dur` değerini sıfırlar. Bu kural sayfada vardır.
 - Odak çizgisi geçişsiz, hemen görünür.
 - Veri yenilenince satırlar kayarak yer değiştirmez. Yeni sıra hemen görünür.
 - Sayı değişince sayı sayarak artmaz. Yeni sayı hemen yazar.
@@ -926,7 +926,7 @@ Kaynak tasarım şu konuları açık bırakmıştı. Bu belge bu konularda karar
 9. Sahip insansa satır “İnsan” yazar. Kişinin adı yazmaz.
 10. Başlık satırı yukarıya yapışmaz. Yalnız ilk sütun yapışır.
 11. Okunabilen engel yokken ve veri eksikken ekran “0” ve “Açık engel yok.” yazmaz.
-12. “İlk kez açıldı.” ve “Uyarı yok.” yazılarının rengi `--ink-2` olur. Bu renk iki temada da yeterince koyudur. Karşıtlık her zeminde en az 4,5'e 1 olur.
+12. “İlk kez açıldı.” ve “Uyarı yok.” yazılarının rengi `--sb-ink-2` olur. Bu renk iki temada da yeterince koyudur. Karşıtlık her zeminde en az 4,5'e 1 olur.
 
 Team B PO bu kararları değiştirebilir.
 

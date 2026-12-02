@@ -3,7 +3,7 @@
 The design is a Markdown file. These tests keep its acceptance criteria true:
 nine topics in order, 320 CSS px first, a screen text example for each of the
 ten row fields, no hard-coded colour or spacing value, and every named token
-either exists in the page or is listed as a new token.
+either exists in frontend/src/shell/tokens.css or is listed as a new token.
 """
 import re
 import unittest
@@ -11,7 +11,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 DESIGN = ROOT / "docs" / "design" / "engel-raporu.md"
-PAGE = ROOT / "frontend" / "index.html"
+# The shell keeps the design tokens in this file. Every name starts with "--sb-".
+PAGE = ROOT / "frontend" / "src" / "shell" / "tokens.css"
 
 # The nine topics of the task, in the order the file must tell them.
 SECTIONS = [
@@ -180,7 +181,7 @@ class ColumnAndKeyboardTest(unittest.TestCase):
         tokens = [TOKEN.search(rows[field][1]).group(0) for field in FIELDS]
         self.assertEqual(len(set(tokens)), len(FIELDS))
         for token in tokens:
-            self.assertTrue(token.startswith("--col-min-"), token)
+            self.assertTrue(token.startswith("--sb-col-min-"), token)
 
     def test_headings_do_not_break_inside_a_word(self):
         self.assertIn("kelime ortasından bölünmez", section(read_design(), SECTIONS[6]))
@@ -247,13 +248,19 @@ class TokenTest(unittest.TestCase):
         self.assertTrue(new_tokens)
         self.assertEqual(sorted(new_tokens & page_tokens()), [])
 
+    def test_tokens_come_from_the_shell_file(self):
+        self.assertTrue(PAGE.is_file(), "frontend/src/shell/tokens.css is missing")
+        self.assertIn("--sb-accent", page_tokens())
+        for token in TOKEN.findall(read_design()):
+            self.assertTrue(token.startswith("--sb-"), token)
+
     def test_tokens_section_names_tokens(self):
         tokens = set(TOKEN.findall(section(read_design(), SECTIONS[8])))
         self.assertGreaterEqual(len(tokens), 20)
 
 
 def page_theme_colours():
-    """Returns the hex colours of the light theme and the dark theme of the page."""
+    """Returns the hex colours of the light theme and the dark theme of the token file."""
     page = PAGE.read_text(encoding="utf-8")
     dark_at = page.index("prefers-color-scheme: dark")
     themes = []
@@ -292,24 +299,24 @@ class QuietTextContrastTest(unittest.TestCase):
 
     def test_quiet_texts_use_ink_2(self):
         for heading, phrase in self.QUIET.items():
-            self.assertEqual(self.colour_token(heading, phrase), "--ink-2", heading)
+            self.assertEqual(self.colour_token(heading, phrase), "--sb-ink-2", heading)
 
     def test_quiet_texts_reach_aa_contrast_in_both_themes(self):
         for heading, phrase in self.QUIET.items():
             token = self.colour_token(heading, phrase)
             for theme in page_theme_colours():
-                for surface in ("--surface", "--surface-2"):
+                for surface in ("--sb-surface", "--sb-surface-2"):
                     ratio = contrast(theme[token], theme[surface])
                     self.assertGreaterEqual(ratio, 4.5, f"{phrase} {token} on {surface}: {ratio:.2f}")
 
     def test_token_table_and_decisions_name_the_new_colour(self):
         text = read_design()
-        self.assertNotIn("--muted", text)
+        self.assertNotIn("--sb-muted", text)
         rows = {row[0]: row[1] for row in table_rows(section(text, "### 9.1 Var olan tokenlar"))}
         for phrase in self.QUIET.values():
-            self.assertIn(phrase, rows["`--ink-2`"])
+            self.assertIn(phrase, rows["`--sb-ink-2`"])
         decisions = section(text, "## 13. Bu belgede verilen tasarım kararları")
-        self.assertIn("`--ink-2`", decisions)
+        self.assertIn("`--sb-ink-2`", decisions)
 
 
 class ConsistencyTest(unittest.TestCase):
@@ -322,7 +329,7 @@ class ConsistencyTest(unittest.TestCase):
         for path in re.findall(r"`([\w./-]+\.md)`", new):
             self.assertTrue((ROOT / path).is_file(), path)
         self.assertNotIn("engel-widgetlari.md", new)
-        self.assertIn("İlk dört token", new)
+        self.assertIn("İlk üç token", new)
 
 
 if __name__ == "__main__":
