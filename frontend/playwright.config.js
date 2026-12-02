@@ -1,19 +1,21 @@
-import { defineConfig } from "@playwright/test";
+import { defineConfig } from '@playwright/test';
+
+const baseURL = 'http://127.0.0.1:3197';
 
 export default defineConfig({
-  testDir: "./tests",
+  testDir: './tests',
   use: {
-    baseURL: "http://127.0.0.1:4317",
-    timezoneId: "Europe/Istanbul",
+    baseURL,
+    timezoneId: 'Europe/Istanbul',
     viewport: { width: 320, height: 800 },
-    trace: "retain-on-failure",
+    trace: 'retain-on-failure',
   },
   projects: [
-    { name: "chromium", use: { browserName: "chromium" } },
-    { name: "webkit", use: { browserName: "webkit" } },
+    { name: 'chromium', use: { browserName: 'chromium' } },
+    { name: 'webkit', use: { browserName: 'webkit' } },
   ],
   webServer: {
-    command: "npm run dev -- --port 4317 --strictPort",
-    url: "http://127.0.0.1:4317",
+    command: 'npm run dev -- --port 3197 --strictPort',
+    url: baseURL,
   },
 });
