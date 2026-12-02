@@ -32,14 +32,14 @@ async function expectNoticeVisible(page) {
 
 test('320 px: offline notice is fully visible when the board opens offline', async ({ page }) => {
   await page.addInitScript(() => Object.defineProperty(Navigator.prototype, 'onLine', { get: () => false }));
-  await page.goto('/');
+  await page.goto('/?lang=tr');
   await expect(page.locator('#ago')).not.toHaveText('Yükleniyor');
   await page.waitForTimeout(500);
   await expectNoticeVisible(page);
 });
 
 test('320 px: offline notice is fully visible when the connection drops', async ({ page, context }) => {
-  await page.goto('/');
+  await page.goto('/?lang=tr');
   await expect(page.locator('#ago')).not.toHaveText('Yükleniyor');
   await page.waitForTimeout(500);
   const card = page.locator('main .card').nth(2);
@@ -52,5 +52,19 @@ test('320 px: offline notice is fully visible when the connection drops', async 
   await expect(page.locator('#refresh')).toBeEnabled();
   await page.waitForTimeout(300);
   await expectNoticeVisible(page);
+  await context.setOffline(false);
+});
+
+// The notice follows the board's language, not the browser's (AJA-3196).
+test('offline notice uses the chosen board language', async ({ page, context }) => {
+  await page.goto('/');
+  await expect(page.locator('#ago')).not.toHaveText('Loading');
+  await context.setOffline(true);
+  const notice = page.locator('.offline');
+  await expect(notice).toContainText('You are offline.');
+  await expect(notice).toHaveAttribute('lang', 'en-GB');
+  await page.getByRole('button', { name: 'Türkçe' }).click();
+  await expect(notice).toContainText('Çevrimdışısınız.');
+  await expect(notice).toHaveAttribute('lang', 'tr');
   await context.setOffline(false);
 });

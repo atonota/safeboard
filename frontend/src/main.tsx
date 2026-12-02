@@ -6,13 +6,14 @@ import { installKeyboardFocus } from './shell/focus';
 import { registerServiceWorker } from './shell/pwa';
 import { screens } from './shell/navigation';
 import { Shell } from './shell/Shell';
+import { t } from './i18n';
 
 installKeyboardFocus();
 registerServiceWorker();
 
 function startDashboard() {
   void import('./features/overview/dashboard.js').catch(() => {
-    const message = 'Pano yüklenemedi. Sayfayı yeniden açın.';
+    const message = t('app.loadFailed');
     document.getElementById('ago')!.textContent = message;
     document.getElementById('announce')!.textContent = message;
   });

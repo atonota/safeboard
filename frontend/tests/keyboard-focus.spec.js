@@ -17,7 +17,7 @@ test.beforeEach(async ({ page }) => {
   }));
   await page.route('**/api/burndown?*', (route) =>
     route.fulfill({ json: { error: 'Deneme verisi' } }));
-  await page.goto('/');
+  await page.goto('/?lang=tr');
   for (const [group, label] of [['bd-teams', 'Hepsi'], ['teams', 'Hepsi'], ['sorts', 'Çok iş']]) {
     await expect(page.locator(`#${group} button[aria-pressed="true"]`)).toHaveText(label);
   }
