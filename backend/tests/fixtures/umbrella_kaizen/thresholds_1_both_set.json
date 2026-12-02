@@ -1,0 +1,13 @@
+{
+  "note": "Sahte ayar dosyası. Sayılar yalnız test içindir. Sayılar müşterinin eşiği değildir.",
+  "fake": true,
+  "version": 0,
+  "kaizenRules": {
+    "rules": {
+      "umbrella_overrun": {
+        "runsPerDayOver": 20,
+        "newResultRatePercentUnder": 10
+      }
+    }
+  }
+}

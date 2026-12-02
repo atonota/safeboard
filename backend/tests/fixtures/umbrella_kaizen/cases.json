@@ -1,0 +1,26 @@
+{
+  "cases": [
+    {"id": 1, "title": "Şemsiye iş bir günde 126 kez koşar ve 1 yeni sonuç üretir.", "issues": ["issue-k1"],
+     "days": [{"issueId": "issue-k1", "day": "2026-03-03"}]},
+    {"id": 2, "title": "Koşu sayısı eşiği aşar ama günün oranı eşikten yüksektir.", "issues": ["issue-k2"],
+     "days": [{"issueId": "issue-k2", "day": "2026-03-03"}]},
+    {"id": 3, "title": "Günün oranı eşiğin altındadır ama koşu sayısı eşiği aşmaz.", "issues": ["issue-k3"],
+     "days": [{"issueId": "issue-k3", "day": "2026-03-03"}]},
+    {"id": 4, "title": "Koşu sayısı koşu eşiğine tam eşittir.", "issues": ["issue-k4"],
+     "days": [{"issueId": "issue-k4", "day": "2026-03-04"}]},
+    {"id": 5, "title": "Günün oranı oran eşiğine tam eşittir.", "issues": ["issue-k5"],
+     "days": [{"issueId": "issue-k5", "day": "2026-03-04"}, {"issueId": "issue-k5", "day": "2026-03-05"}]},
+    {"id": 6, "title": "Aynı şemsiye iş iki ayrı bitmiş günde kuralı tutturur.", "issues": ["issue-k6"],
+     "days": [{"issueId": "issue-k6", "day": "2026-03-02"}, {"issueId": "issue-k6", "day": "2026-03-09"}]},
+    {"id": 7, "title": "Şemsiye iş süren günde kuralı tutturur.", "issues": ["issue-k7"],
+     "days": [{"issueId": "issue-k7", "day": "2026-03-10"}]},
+    {"id": 8, "title": "İki ayrı şemsiye iş aynı günde kuralı tutturur.", "issues": ["issue-k8a", "issue-k8b"],
+     "days": [{"issueId": "issue-k8a", "day": "2026-03-05"}, {"issueId": "issue-k8b", "day": "2026-03-05"}]},
+    {"id": 9, "title": "Şemsiye işin hiç koşusu yoktur.", "issues": ["issue-k9"],
+     "days": []},
+    {"id": 10, "title": "Koşular 23:59:59 ve 00:00:00 UTC anlarının iki yanına dağılır.", "issues": ["issue-k10"],
+     "days": [{"issueId": "issue-k10", "day": "2026-03-06"}, {"issueId": "issue-k10", "day": "2026-03-07"}]},
+    {"id": 11, "title": "Okunan ilk gün eksiktir ve günün sayıları kuralı tutturur.", "issues": ["issue-k11"],
+     "days": [{"issueId": "issue-k11", "day": "2026-03-01"}]}
+  ]
+}

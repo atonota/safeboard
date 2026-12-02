@@ -1,0 +1,8 @@
+{
+  "note": "Sahte ayar dosyası. Bu dosyada umbrella_overrun anahtarı yoktur.",
+  "fake": true,
+  "version": 0,
+  "kaizenRules": {
+    "rules": {}
+  }
+}
