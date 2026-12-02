@@ -88,7 +88,7 @@ test("shows one record per cause and opens it with the keyboard", async ({ page 
   await page.keyboard.press("Tab");
   await expect(button).toBeFocused();
   await expect(button).toHaveCSS("outline-style", "none");
-  await expect(button).toHaveCSS("box-shadow", /inset/);
+  await expect(button).toHaveCSS("background-image", /^linear-gradient\(/);
   await page.keyboard.press("Enter");
   await expect(button).toHaveAttribute("aria-expanded", "true");
   const list = await detailsOf(nine);

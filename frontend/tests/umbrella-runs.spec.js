@@ -57,7 +57,7 @@ test("shows the seven measures and opens details with the keyboard", async ({ pa
   await page.keyboard.press("Tab");
   await expect(button).toBeFocused();
   await expect(button).toHaveCSS("outline-style", "none");
-  await expect(button).toHaveCSS("box-shadow", /inset/);
+  await expect(button).toHaveCSS("background-image", /^linear-gradient\(/);
   await page.keyboard.press("Enter");
   await expect(button).toHaveAttribute("aria-expanded", "true");
   const details = page.locator(`#${await button.getAttribute("aria-controls")}`);

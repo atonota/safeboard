@@ -2,6 +2,7 @@
 import datetime as dt
 import json
 import os
+import re
 import threading
 from collections import Counter
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -85,7 +86,18 @@ def run_window(items, runs):
     }
 
 
-STATIC = {"/font.woff2": ("font.woff2", "font/woff2")}
+STATIC = {
+    "/font.woff2": ("font.woff2", "font/woff2"),
+    # PWA files: home screen manifest, icons and the service worker.
+    "/manifest.webmanifest": ("manifest.webmanifest", "application/manifest+json"),
+    "/sw.js": ("sw.js", "text/javascript; charset=utf-8"),
+    "/icons/icon-192.png": ("icons/icon-192.png", "image/png"),
+    "/icons/icon-512.png": ("icons/icon-512.png", "image/png"),
+    "/icons/icon-maskable-512.png": ("icons/icon-maskable-512.png", "image/png"),
+    "/icons/apple-touch-icon.png": ("icons/apple-touch-icon.png", "image/png"),
+}
+ASSET_PATH = re.compile(r"/assets/[A-Za-z0-9_-]+\.(js|css)")
+ASSET_TYPES = {"js": "text/javascript; charset=utf-8", "css": "text/css; charset=utf-8"}
 
 
 class H(BaseHTTPRequestHandler):
@@ -99,11 +111,13 @@ class H(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def file(self, name, ctype):
+    def file(self, name, ctype, *, is_asset=False):
         try:
             with open(config.STATIC_DIR / name, "rb") as f:
                 return self.send(200, f.read(), ctype)
         except FileNotFoundError:
+            if is_asset and (config.STATIC_DIR / "index.html").is_file():
+                return self.send(404, b"not found", "text/plain")
             return self.send(503, "Arayüz derlenmemiş. frontend klasöründe npm run build çalıştırın.".encode(), "text/plain; charset=utf-8")
 
     def do_GET(self):
@@ -111,6 +125,9 @@ class H(BaseHTTPRequestHandler):
             return self.file("index.html", "text/html; charset=utf-8")
         if self.path in STATIC:
             return self.file(*STATIC[self.path])
+        asset = ASSET_PATH.fullmatch(urlparse(self.path).path)
+        if asset:
+            return self.file(asset.group(0)[1:], ASSET_TYPES[asset.group(1)], is_asset=True)
         if self.path == "/api/data":
             data = {"at": dt.datetime.now(dt.timezone.utc).isoformat(), "machine": machine()}
             errors = []
