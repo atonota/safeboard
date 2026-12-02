@@ -1,0 +1,346 @@
+[
+  {
+    "no": 1,
+    "records": [
+      {
+        "errorCode": "adapter_failed",
+        "count": 9,
+        "issues": [
+          {
+            "identifier": "ORN-101",
+            "title": "Örnek iş 101",
+            "stoppedAt": "2026-01-05T10:00:00.000Z"
+          },
+          {
+            "identifier": "ORN-102",
+            "title": "Örnek iş 102",
+            "stoppedAt": "2026-01-05T10:01:00.000Z"
+          },
+          {
+            "identifier": "ORN-103",
+            "title": "Örnek iş 103",
+            "stoppedAt": "2026-01-05T10:02:00.000Z"
+          },
+          {
+            "identifier": "ORN-104",
+            "title": "Örnek iş 104",
+            "stoppedAt": "2026-01-05T10:03:00.000Z"
+          },
+          {
+            "identifier": "ORN-105",
+            "title": "Örnek iş 105",
+            "stoppedAt": "2026-01-05T10:04:00.000Z"
+          },
+          {
+            "identifier": "ORN-106",
+            "title": "Örnek iş 106",
+            "stoppedAt": "2026-01-05T10:05:00.000Z"
+          },
+          {
+            "identifier": "ORN-107",
+            "title": "Örnek iş 107",
+            "stoppedAt": "2026-01-05T10:06:00.000Z"
+          },
+          {
+            "identifier": "ORN-108",
+            "title": "Örnek iş 108",
+            "stoppedAt": "2026-01-05T10:07:00.000Z"
+          },
+          {
+            "identifier": "ORN-109",
+            "title": "Örnek iş 109",
+            "stoppedAt": "2026-01-05T10:08:00.000Z"
+          }
+        ],
+        "firstStoppedAt": "2026-01-05T10:00:00.000Z",
+        "lastStoppedAt": "2026-01-05T10:08:00.000Z"
+      }
+    ]
+  },
+  {
+    "no": 2,
+    "records": [
+      {
+        "errorCode": "provider_quota",
+        "count": 2,
+        "issues": [
+          {
+            "identifier": "ORN-201",
+            "title": "Örnek iş 201",
+            "stoppedAt": "2026-01-05T11:00:00.000Z"
+          },
+          {
+            "identifier": "ORN-202",
+            "title": "Örnek iş 202",
+            "stoppedAt": "2026-01-05T11:10:00.000Z"
+          }
+        ],
+        "firstStoppedAt": "2026-01-05T11:00:00.000Z",
+        "lastStoppedAt": "2026-01-05T11:10:00.000Z"
+      }
+    ]
+  },
+  {
+    "no": 3,
+    "records": [
+      {
+        "errorCode": "provider_limit_wait",
+        "count": 1,
+        "issues": [
+          {
+            "identifier": "ORN-302",
+            "title": "Örnek iş 302",
+            "stoppedAt": "2026-01-05T12:10:01.000Z"
+          }
+        ],
+        "firstStoppedAt": "2026-01-05T12:10:01.000Z",
+        "lastStoppedAt": "2026-01-05T12:10:01.000Z"
+      },
+      {
+        "errorCode": "provider_limit_wait",
+        "count": 1,
+        "issues": [
+          {
+            "identifier": "ORN-301",
+            "title": "Örnek iş 301",
+            "stoppedAt": "2026-01-05T12:00:00.000Z"
+          }
+        ],
+        "firstStoppedAt": "2026-01-05T12:00:00.000Z",
+        "lastStoppedAt": "2026-01-05T12:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "no": 4,
+    "records": [
+      {
+        "errorCode": "adapter_failed",
+        "count": 1,
+        "issues": [
+          {
+            "identifier": "ORN-403",
+            "title": "Örnek iş 403",
+            "stoppedAt": "2026-01-05T13:12:00.000Z"
+          }
+        ],
+        "firstStoppedAt": "2026-01-05T13:12:00.000Z",
+        "lastStoppedAt": "2026-01-05T13:12:00.000Z"
+      },
+      {
+        "errorCode": "adapter_failed",
+        "count": 2,
+        "issues": [
+          {
+            "identifier": "ORN-401",
+            "title": "Örnek iş 401",
+            "stoppedAt": "2026-01-05T13:00:00.000Z"
+          },
+          {
+            "identifier": "ORN-402",
+            "title": "Örnek iş 402",
+            "stoppedAt": "2026-01-05T13:08:00.000Z"
+          }
+        ],
+        "firstStoppedAt": "2026-01-05T13:00:00.000Z",
+        "lastStoppedAt": "2026-01-05T13:08:00.000Z"
+      }
+    ]
+  },
+  {
+    "no": 5,
+    "records": [
+      {
+        "errorCode": "claude_auth_required",
+        "count": 1,
+        "issues": [
+          {
+            "identifier": "ORN-501",
+            "title": "Örnek iş 501",
+            "stoppedAt": "2026-01-05T10:04:30.000Z"
+          }
+        ],
+        "firstStoppedAt": "2026-01-05T10:04:30.000Z",
+        "lastStoppedAt": "2026-01-05T10:04:30.000Z"
+      }
+    ]
+  },
+  {
+    "no": 6,
+    "records": [
+      {
+        "errorCode": null,
+        "count": 1,
+        "issues": [
+          {
+            "identifier": "ORN-602",
+            "title": "Örnek iş 602",
+            "stoppedAt": "2026-01-05T14:00:40.000Z"
+          }
+        ],
+        "firstStoppedAt": "2026-01-05T14:00:40.000Z",
+        "lastStoppedAt": "2026-01-05T14:00:40.000Z"
+      },
+      {
+        "errorCode": null,
+        "count": 1,
+        "issues": [
+          {
+            "identifier": "ORN-601",
+            "title": "Örnek iş 601",
+            "stoppedAt": "2026-01-05T14:00:10.000Z"
+          }
+        ],
+        "firstStoppedAt": "2026-01-05T14:00:10.000Z",
+        "lastStoppedAt": "2026-01-05T14:00:10.000Z"
+      }
+    ]
+  },
+  {
+    "no": 7,
+    "records": [
+      {
+        "errorCode": "",
+        "count": 1,
+        "issues": [
+          {
+            "identifier": "ORN-701",
+            "title": "Örnek iş 701",
+            "stoppedAt": "2026-01-05T14:30:00.000Z"
+          }
+        ],
+        "firstStoppedAt": "2026-01-05T14:30:00.000Z",
+        "lastStoppedAt": "2026-01-05T14:30:00.000Z"
+      }
+    ]
+  },
+  {
+    "no": 8,
+    "records": [
+      {
+        "errorCode": "claude_transient_upstream",
+        "count": 1,
+        "issues": [
+          {
+            "identifier": "ORN-801",
+            "title": "Örnek iş 801",
+            "stoppedAt": "2026-01-05T15:00:00.000Z"
+          }
+        ],
+        "firstStoppedAt": "2026-01-05T15:00:00.000Z",
+        "lastStoppedAt": "2026-01-05T15:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "no": 9,
+    "records": [
+      {
+        "errorCode": "adapter_failed",
+        "count": 1,
+        "issues": [
+          {
+            "identifier": "ORN-901",
+            "title": "Örnek iş 901",
+            "stoppedAt": "2026-01-05T16:00:00.000Z"
+          }
+        ],
+        "firstStoppedAt": "2026-01-05T16:00:00.000Z",
+        "lastStoppedAt": "2026-01-05T16:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "no": 10,
+    "records": []
+  },
+  {
+    "no": 11,
+    "records": []
+  },
+  {
+    "no": 12,
+    "records": []
+  },
+  {
+    "no": 13,
+    "records": []
+  },
+  {
+    "no": 14,
+    "records": [
+      {
+        "errorCode": "adapter_failed",
+        "count": 1,
+        "issues": [
+          {
+            "identifier": "ORN-1401",
+            "title": "Örnek iş 1401",
+            "stoppedAt": "2026-01-05T19:05:00.000Z"
+          }
+        ],
+        "firstStoppedAt": "2026-01-05T19:05:00.000Z",
+        "lastStoppedAt": "2026-01-05T19:05:00.000Z"
+      }
+    ]
+  },
+  {
+    "no": 15,
+    "records": [
+      {
+        "errorCode": "provider_quota",
+        "count": 1,
+        "issues": [
+          {
+            "identifier": "ORN-1501",
+            "title": "Örnek iş 1501",
+            "stoppedAt": "2026-01-05T20:00:00.000Z"
+          }
+        ],
+        "firstStoppedAt": "2026-01-05T20:00:00.000Z",
+        "lastStoppedAt": "2026-01-05T20:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "no": 16,
+    "records": [
+      {
+        "errorCode": "claude_auth_required",
+        "count": 2,
+        "issues": [
+          {
+            "identifier": "ORN-1601",
+            "title": "Örnek iş 1601",
+            "stoppedAt": "2026-01-05T21:00:00.000Z"
+          },
+          {
+            "identifier": "ORN-1602",
+            "title": "Örnek iş 1602",
+            "stoppedAt": "2026-01-05T21:05:00.000Z"
+          }
+        ],
+        "firstStoppedAt": "2026-01-05T21:00:00.000Z",
+        "lastStoppedAt": "2026-01-05T21:05:00.000Z"
+      }
+    ]
+  },
+  {
+    "no": 17,
+    "records": [
+      {
+        "errorCode": "adapter_failed",
+        "count": 1,
+        "issues": [
+          {
+            "identifier": "ORN-1701",
+            "title": "Örnek iş 1701",
+            "stoppedAt": null
+          }
+        ],
+        "firstStoppedAt": null,
+        "lastStoppedAt": null
+      }
+    ]
+  }
+]
