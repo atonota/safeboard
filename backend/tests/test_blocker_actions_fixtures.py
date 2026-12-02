@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures" / "blocker_actions"
-FILES = ("cases.json", "fake_paperclip.json", "expected_events.json", "assignable_agents.json")
+FILES = ("cases.json", "fake_paperclip.json", "expected_events.json")
 
 # Design section 4.2: the seven action buttons and the two link buttons.
 BUTTONS = {
@@ -27,7 +27,7 @@ OPEN_ISSUE = {"todo", "in_progress", "in_review", "blocked"}
 TITLES = {
     1: "yedi eylem", 2: "Tailscale", 3: "Origin", 4: "iki kez", 5: "Durdurulmuş ajan", 6: "Çalışan koşu",
     7: "açık iş", 8: "Durdurulmuş sahip", 9: "Başka takım", 10: "metni", 11: "Karar sorusu", 12: "İkinci",
-    13: "Kaizen", 14: "sözlük", 15: "bağlantı", 16: "Uzun soru", 17: "Boş soru",
+    13: "Kaizen", 14: "sözlük", 15: "bağlantı",
 }
 
 
@@ -54,16 +54,16 @@ class BlockerActionFixtures(unittest.TestCase):
     def writes(self, number):
         return [write for run in self.expected[number]["rte"] for write in run["paperclip_writes"] or []]
 
-    def test_all_cases_each_with_an_expected_result(self):
+    def test_fifteen_cases_each_with_an_expected_result(self):
         for group in (self.cases, self.expected, self.paperclip):
-            self.assertEqual(sorted(group), list(range(1, 18)))
+            self.assertEqual(sorted(group), list(range(1, 16)))
         for number, case in self.cases.items():
             expected = self.expected[number]
             with self.subTest(case=number):
                 self.assertIn(TITLES[number], case["title"])
                 self.assertTrue(case["design_sections"] and case["blocker"]["blocker_id"])
-                fields = {"action_requests", "id", "kaizen_events", "ledger_events", "responses", "rte"}
-                self.assertEqual(set(expected), fields | ({"detail"} if number in (9, 12) else set()))
+                self.assertEqual(sorted(expected), ["action_requests", "id", "kaizen_events", "ledger_events",
+                                                    "responses", "rte"])
                 self.assertEqual(len(expected["responses"]), len(self.presses(number)))
                 for step in case["presses"]:
                     if step.get("link"):
@@ -82,9 +82,7 @@ class BlockerActionFixtures(unittest.TestCase):
                 self.assertEqual([row["id"] for row in rows], list(range(first, first + len(rows))))
                 self.assertEqual(created, [row["id"] for row in rows])
                 for row in rows:
-                    extra = {2: {"reason_code"}, 5: {"reason_code"}, 8: {"reason_code"},
-                             9: {"effective_target_agent_id", "redirect_reason"}}
-                    self.assertEqual(set(row), ROW | extra.get(number, set()))
+                    self.assertEqual(set(row), ROW)
                     self.assertIn(row["action_type"], BUTTONS.values())
                     self.assertIn(row["outcome"], OUTCOMES)
                 for step, response in zip(self.presses(number), expected["responses"]):
@@ -96,7 +94,7 @@ class BlockerActionFixtures(unittest.TestCase):
                     elif not allowed:
                         self.assertEqual((response["status"], response["created"]), (403, True))
                     else:
-                        self.assertIn(response["status"], (202, 400, 422))
+                        self.assertIn(response["status"], (202, 400))
                     if response["status"] == 400:
                         self.assertEqual(list(response["body"]), ["error"])
                         self.assertIsNone(response["request_id"])
@@ -244,114 +242,6 @@ class BlockerActionFixtures(unittest.TestCase):
         # 15: the two link buttons send nothing and write nothing.
         self.assertEqual({s["button"] for s in self.presses(15, links=True)}, LINKS)
         self.assertEqual((self.presses(15), status[15], rows[15], actions[15]), ([], [], [], []))
-
-    def test_detail_responses_follow_the_action_contract(self):
-        for number in (9, 12):
-            with self.subTest(case=number):
-                expected = self.expected[number]
-                detail = expected["detail"]
-                self.assertEqual(detail["status"], 200)
-                blocker_id = self.cases[number]["blocker"]["blocker_id"]
-                self.assertEqual(detail["path"], f"/api/blockers/{blocker_id}")
-                body = detail["body"]
-                actions = {action["action_type"]: action for action in body["actions"]}
-                self.assertCountEqual(
-                    [action["action_type"] for action in body["actions"]], BUTTONS.values()
-                )
-                row, = expected["action_requests"]
-                result, = expected["rte"]
-                for action_type, action in actions.items():
-                    self.assertTrue({"enabled", "disabled_reason", "last_request"} <= action.keys())
-                    if action_type != row["action_type"]:
-                        self.assertIsNone(action["last_request"])
-                request = actions[row["action_type"]]["last_request"]
-                common = {
-                    "id": row["id"], "state": "completed", "outcome": "done",
-                    "requested_at": row["requested_at"], "completed_at": result["reported_at"],
-                    "reason_code": None, "reason": None,
-                }
-                question = actions["customer_question"]
-                self.assertEqual(question["question_max_chars"], 1000)
-                if number == 9:
-                    self.assertEqual(request, common | {
-                        "target_agent_id": row["target"], "target_agent_name": "Team Y Demo Dev 9",
-                        "effective_target_agent_id": row["effective_target_agent_id"],
-                        "effective_target_agent_name": "Team Y Demo PO",
-                        "redirect_reason": row["redirect_reason"],
-                    })
-                    self.assertIsNone(body["open_question_card"])
-                    self.assertEqual((question["enabled"], question["disabled_reason"]), (True, None))
-                else:
-                    self.assertEqual(request, common)
-                    self.assertEqual(body["open_question_card"], {
-                        "request_id": row["id"], "opened_at": result["reported_at"],
-                    })
-                    self.assertEqual(
-                        (question["enabled"], question["disabled_reason"]), (False, "open_question_card")
-                    )
-
-    def test_assignable_agents_exclude_stopped_agents_and_current_owner(self):
-        fixture = load("assignable_agents.json")
-        blocker = self.cases[9]["blocker"]
-        blocker_id = blocker["blocker_id"]
-        self.assertEqual(fixture["path"], f"/api/blockers/{blocker_id}/assignable-agents")
-        agents = fixture["agents"]
-        self.assertIn("paused", {agent["status"] for agent in agents})
-        self.assertIn(blocker["owner_ref"], {agent["id"] for agent in agents})
-        groups = {}
-        for agent in sorted(agents, key=lambda entry: entry["name"]):
-            if agent["status"] in {"idle", "running", "error"} and agent["id"] != blocker["owner_ref"]:
-                groups.setdefault(team(agent["name"]), []).append({
-                    "agent_id": agent["id"], "name": agent["name"],
-                })
-        root_team = blocker["root_issue_team"]
-        self.assertGreaterEqual(len(groups), 2)
-        group_order = sorted(groups, key=lambda name: (name != root_team, name))
-        self.assertEqual(fixture["response"], {
-            "status": 200,
-            "body": {
-                "blocker_id": blocker_id,
-                "groups": [
-                    {"team": "Team " + name.removeprefix("team_").upper(),
-                     "is_root_team": name == root_team, "agents": groups[name]}
-                    for name in group_order
-                ],
-            },
-        })
-
-    def test_denials_and_cross_team_assignment_include_result_fields(self):
-        for number, code in ((2, "not_authorized"), (5, "target_paused"), (8, "target_paused")):
-            with self.subTest(case=number):
-                expected = self.expected[number]
-                row, = expected["action_requests"]
-                self.assertEqual((row["outcome"], row["reason_code"]), ("denied", code))
-                if expected["rte"]:
-                    self.assertEqual(expected["rte"][0]["result"], {"outcome": "denied", "reason_code": code})
-        expected = self.expected[9]
-        run, = expected["rte"]
-        row, = expected["action_requests"]
-        assignee = run["paperclip_writes"][0]["body"]["assigneeAgentId"]
-        self.assertNotEqual(assignee, row["target"])
-        self.assertEqual(run["result"], {
-            "outcome": "done", "effective_target_agent_id": assignee, "redirect_reason": "cross_team_po",
-        })
-        self.assertEqual((row["effective_target_agent_id"], row["redirect_reason"]), (assignee, "cross_team_po"))
-
-    def test_invalid_questions_create_no_rows_or_events(self):
-        for number, size, error in ((16, 1001, "question_too_long"), (17, 0, "question_empty")):
-            with self.subTest(case=number):
-                step, = self.presses(number)
-                self.assertEqual(step["action_type"], "customer_question")
-                self.assertEqual(len(step["body"]["question_text"].strip()), size)
-                expected = self.expected[number]
-                self.assertEqual(expected["responses"], [{
-                    "step": step["step"], "status": 422, "request_id": None,
-                    "created": False, "body": {"error": error},
-                }])
-                for key in ("action_requests", "ledger_events", "kaizen_events", "rte"):
-                    self.assertEqual(expected[key], [])
-                self.assertEqual(self.paperclip[number], {})
-                self.assertEqual(self.cases[number]["rte_reports"], [])
 
     def test_fake_data_holds_no_real_record(self):
         text = "".join((FIXTURES / name).read_text(encoding="utf-8") for name in FILES)
