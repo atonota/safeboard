@@ -65,7 +65,7 @@ Environment variables override the defaults:
 | `SAFEBOARD_COMPANY_ID` | the Paperclip company of the MVP |
 | `SAFEBOARD_PROJECT_ID` | the Paperclip project of the MVP |
 | `SAFEBOARD_RUN_LIMIT` | `1000` recent runs read for the cancellation groups |
-| `SAFEBOARD_REPOS` | `metafrappe/backend,metafrappe/frontend` |
+| `SAFEBOARD_REPOS` | `atonota/corecore,atonota/corecore-web` |
 | `SAFEBOARD_DATA_DIR` | `~/Library/Application Support/safeboard` |
 | `SAFEBOARD_STATIC_DIR` | `frontend/dist` |
 

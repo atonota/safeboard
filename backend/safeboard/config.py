@@ -14,7 +14,7 @@ COMPANY = os.environ.get("SAFEBOARD_COMPANY_ID", "7a5ebc45-2e84-41af-a4ad-8d767b
 PROJECT = os.environ.get("SAFEBOARD_PROJECT_ID", "9610132e-ee0b-4fcc-a038-9490795e9e76")
 # How many recent runs the board reads to count "issue_reassigned" cancellations.
 RUN_LIMIT = int(os.environ.get("SAFEBOARD_RUN_LIMIT") or "1000")
-REPOS = [r.strip() for r in os.environ.get("SAFEBOARD_REPOS", "metafrappe/backend,metafrappe/frontend").split(",") if r.strip()]
+REPOS = [r.strip() for r in os.environ.get("SAFEBOARD_REPOS", "atonota/corecore,atonota/corecore-web").split(",") if r.strip()]
 
 # Data stays outside the repository (architecture decision, question 2).
 DATA_DIR = Path(os.environ.get("SAFEBOARD_DATA_DIR") or Path.home() / "Library" / "Application Support" / "safeboard")
