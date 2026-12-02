@@ -1,0 +1,37 @@
+@font-face { font-family: "Outfit"; src: url("/font.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  color-scheme: light;
+  --sb-space-half: 2px;
+  --sb-font: "Outfit", system-ui, sans-serif;
+  --sb-content-max: 1280px;
+  --sb-control-h: 36px;
+  --sb-focus-width: 3px;
+  --sb-logo-size: 26px;
+  --sb-sidebar-width: 224px;
+  --sb-lh-body: 1.5;
+  --sb-page: #f6f5f1; --sb-surface: #fcfcfb; --sb-surface-2: #efeee9; --sb-surface-3: #e6e4dd; --sb-ring: rgba(11,11,11,.08);
+  --sb-shadow: 0 1px 2px rgba(11,11,11,.04), 0 8px 24px rgba(11,11,11,.05); --sb-bar-bg: rgba(246,245,241,.86);
+  --sb-ink: #0b0b0b; --sb-ink-2: #52514e; --sb-muted: #67655f; --sb-grid: #e7e6df; --sb-axis: #c3c2b7;
+  --sb-series-1: #2a78d6; --sb-series-2: #eb6834; --sb-series-3: #1baf7a; --sb-series-4: #eda100;
+  --sb-good: #006300; --sb-good-bg: #e3f1e3; --sb-warn: #8a5a00; --sb-warn-bg: #fbefd2; --sb-bad: #b42a2a; --sb-bad-bg: #f8e1df;
+  --sb-accent: #2a78d6; --sb-link: #1c5cab;
+  --sb-space-1: 4px; --sb-space-2: 8px; --sb-space-3: 12px; --sb-space-4: 16px; --sb-space-5: 20px; --sb-space-6: 28px; --sb-space-7: 40px;
+  --sb-radius-card: 16px; --sb-radius-inner: 11px; --sb-radius-control: 7px; --sb-radius-pill: 999px; --sb-hit: 44px;
+  --sb-fs-sm: 14px; --sb-fs-md: 16px; --sb-fs-lg: 20px; --sb-fs-xl: 26px; --sb-fs-hero: 40px;
+  --sb-ease: cubic-bezier(.65, 0, .35, 1); --sb-dur: 180ms; --sb-sticky-h: 56px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --sb-page: #0f0f0e; --sb-surface: #1a1a19; --sb-surface-2: #242422; --sb-surface-3: #2e2e2b; --sb-ring: rgba(255,255,255,.08);
+    --sb-shadow: 0 1px 2px rgba(0,0,0,.3); --sb-bar-bg: rgba(15,15,14,.86);
+    --sb-ink: #f0efec; --sb-ink-2: #c3c2b7; --sb-muted: #9a988f; --sb-grid: #2c2c2a; --sb-axis: #383835;
+    --sb-series-1: #3987e5; --sb-series-2: #d95926; --sb-series-3: #199e70; --sb-series-4: #c98500;
+    --sb-good: #5cc45c; --sb-good-bg: #17301a; --sb-warn: #f0b54a; --sb-warn-bg: #33270e; --sb-bad: #f08080; --sb-bad-bg: #3a1a1a;
+    --sb-accent: #3987e5; --sb-link: #86b6ef;
+  }
+}
+@media (any-pointer: coarse) { :root { --sb-hit: 48px; } }
+@media (prefers-reduced-motion: reduce) { :root { --sb-dur: 0ms; } html { scroll-behavior: auto !important; } }
+@media (min-width: 600px) { :root { --sb-fs-hero: 56px; } }
+@media (min-width: 1200px) { :root { --sb-sidebar-width: 256px; } }
