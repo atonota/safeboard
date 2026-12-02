@@ -81,14 +81,14 @@ Layout.rule("flush-deferred-updates", "interaction:end", (c, s) => s.queue.size 
 Layout.rule("mark-section-jump", "nav:start", () => true, (c, s) => { s.navScrolling = true; });
 Layout.rule("end-section-jump", "nav:end", (c, s) => s.navScrolling, (c, s) => { s.navScrolling = false; Layout.fire("interaction:end"); });
 Layout.rule("sticky-bar-offset-follows-bar", "bar:resize", () => true, (c) => { document.documentElement.style.setProperty("--sb-sticky-h", Math.round(c.height) + "px"); });
-// The bar grows when, for example, the offline notice appears. Browsers with scroll anchoring keep the
-// content in place themselves; elsewhere (Safari) the engine scrolls by the change so nothing jumps.
+// OfflineNotice preserves scroll during its own update. The observer only compensates for
+// height changes in the rest of the bar on browsers without native scroll anchoring.
 const nativeAnchoring = CSS.supports("overflow-anchor", "auto");
-Layout.rule("keep-content-when-bar-resizes", "bar:resize", (c, s) => !nativeAnchoring && s.barH != null && scrollY > 0, (c, s) => {
-  const d = c.height - s.barH;
+Layout.rule("keep-content-when-bar-resizes", "bar:resize", (c, s) => !nativeAnchoring && s.controlsHeight != null && scrollY > 0, (c, s) => {
+  const d = c.controlsHeight - s.controlsHeight;
   if (Math.abs(d) > 0.5) window.scrollBy({ top: d, behavior: "instant" });
 });
-Layout.rule("remember-bar-height", "bar:resize", () => true, (c, s) => { s.barH = c.height; });
+Layout.rule("remember-bar-height", "bar:resize", () => true, (c, s) => { s.controlsHeight = c.controlsHeight; });
 
 export function patch(el, html, source = "auto", after) {
   const c = Layout.fire("update:before", { el, html, source, after });
@@ -112,7 +112,14 @@ const offIO = new IntersectionObserver((entries) => entries.forEach((e) => {
   for (const id of Layout.state.locks.keys()) { const el = $(id); if (el && e.target.contains(el)) Layout.fire("region:offscreen", { el, below: e.boundingClientRect.top > 0 }); }
 }));
 document.querySelectorAll("main .card").forEach((c) => offIO.observe(c));
-new ResizeObserver((es) => Layout.fire("bar:resize", { height: es[0].target.getBoundingClientRect().height })).observe(document.querySelector(".bar"));
+const bar = document.querySelector(".bar");
+const barControls = bar.querySelector(".bar-in");
+const barObserver = new ResizeObserver(() => Layout.fire("bar:resize", {
+  height: bar.getBoundingClientRect().height,
+  controlsHeight: barControls.getBoundingClientRect().height,
+}));
+barObserver.observe(bar);
+barObserver.observe(barControls);
 let navTimer;
 function startSectionNavigation() {
   Layout.fire("nav:start");

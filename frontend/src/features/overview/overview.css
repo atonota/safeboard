@@ -104,3 +104,8 @@ main { max-width: var(--sb-content-max); margin: 0 auto; padding: var(--sb-space
 .bd-form label { display: grid; gap: var(--sb-space-1); font-size: var(--sb-fs-sm); color: var(--sb-ink-2); }
 .bd-form input { font: inherit; font-size: var(--sb-fs-md); color: var(--sb-ink); background: var(--sb-surface); border: 0; box-shadow: 0 0 0 1px var(--sb-axis); border-radius: var(--sb-radius-control); min-height: var(--sb-hit); padding: 0 var(--sb-space-3); }
 .bd-form .btn { justify-self: start; min-height: var(--sb-hit); }
+
+.groups { display: grid; gap: var(--sb-space-3); }
+@media (min-width: 640px) { .groups { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+#iptal-not:empty, #iptal-ozet:empty { display: none; }
+.groups .l { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sb-space-1) var(--sb-space-2); }
