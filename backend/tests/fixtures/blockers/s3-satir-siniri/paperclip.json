@@ -1,0 +1,1237 @@
+{
+  "agents": [
+    {
+      "id": "agent-a-dev",
+      "name": "Team A Developer",
+      "team": "Team A"
+    },
+    {
+      "id": "agent-a-po",
+      "name": "Team A PO",
+      "team": "Team A"
+    },
+    {
+      "id": "agent-b-dev",
+      "name": "Team B Developer",
+      "team": "Team B"
+    },
+    {
+      "id": "agent-b-po",
+      "name": "Team B PO",
+      "team": "Team B"
+    },
+    {
+      "id": "agent-safe-pm",
+      "name": "Team SAFe PM",
+      "team": "Team SAFe"
+    },
+    {
+      "id": "agent-safe-rte",
+      "name": "Team SAFe RTE",
+      "team": "Team SAFe"
+    }
+  ],
+  "issues": [
+    {
+      "id": "FIX-301",
+      "identifier": "FIX-301",
+      "status": "in_review",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": []
+    },
+    {
+      "id": "FIX-3110",
+      "identifier": "FIX-3110",
+      "status": "blocked",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [
+        "FIX-301"
+      ]
+    },
+    {
+      "id": "FIX-3111",
+      "identifier": "FIX-3111",
+      "status": "blocked",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [
+        "FIX-301"
+      ]
+    },
+    {
+      "id": "FIX-3112",
+      "identifier": "FIX-3112",
+      "status": "blocked",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [
+        "FIX-301"
+      ]
+    },
+    {
+      "id": "FIX-3113",
+      "identifier": "FIX-3113",
+      "status": "blocked",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [
+        "FIX-301"
+      ]
+    },
+    {
+      "id": "FIX-3114",
+      "identifier": "FIX-3114",
+      "status": "blocked",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [
+        "FIX-301"
+      ]
+    },
+    {
+      "id": "FIX-3115",
+      "identifier": "FIX-3115",
+      "status": "blocked",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [
+        "FIX-301"
+      ]
+    },
+    {
+      "id": "FIX-302",
+      "identifier": "FIX-302",
+      "status": "in_review",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": []
+    },
+    {
+      "id": "FIX-3120",
+      "identifier": "FIX-3120",
+      "status": "blocked",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [
+        "FIX-302"
+      ]
+    },
+    {
+      "id": "FIX-3121",
+      "identifier": "FIX-3121",
+      "status": "blocked",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [
+        "FIX-302"
+      ]
+    },
+    {
+      "id": "FIX-3122",
+      "identifier": "FIX-3122",
+      "status": "blocked",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [
+        "FIX-302"
+      ]
+    },
+    {
+      "id": "FIX-3123",
+      "identifier": "FIX-3123",
+      "status": "blocked",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [
+        "FIX-302"
+      ]
+    },
+    {
+      "id": "FIX-3124",
+      "identifier": "FIX-3124",
+      "status": "blocked",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [
+        "FIX-302"
+      ]
+    },
+    {
+      "id": "FIX-303",
+      "identifier": "FIX-303",
+      "status": "in_review",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": []
+    },
+    {
+      "id": "FIX-3130",
+      "identifier": "FIX-3130",
+      "status": "blocked",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [
+        "FIX-303"
+      ]
+    },
+    {
+      "id": "FIX-3131",
+      "identifier": "FIX-3131",
+      "status": "blocked",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [
+        "FIX-303"
+      ]
+    },
+    {
+      "id": "FIX-3132",
+      "identifier": "FIX-3132",
+      "status": "blocked",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [
+        "FIX-303"
+      ]
+    },
+    {
+      "id": "FIX-3133",
+      "identifier": "FIX-3133",
+      "status": "blocked",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [
+        "FIX-303"
+      ]
+    },
+    {
+      "id": "FIX-304",
+      "identifier": "FIX-304",
+      "status": "in_review",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": []
+    },
+    {
+      "id": "FIX-3140",
+      "identifier": "FIX-3140",
+      "status": "blocked",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [
+        "FIX-304"
+      ]
+    },
+    {
+      "id": "FIX-3141",
+      "identifier": "FIX-3141",
+      "status": "blocked",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [
+        "FIX-304"
+      ]
+    },
+    {
+      "id": "FIX-3142",
+      "identifier": "FIX-3142",
+      "status": "blocked",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [
+        "FIX-304"
+      ]
+    },
+    {
+      "id": "FIX-305",
+      "identifier": "FIX-305",
+      "status": "in_review",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": []
+    },
+    {
+      "id": "FIX-3150",
+      "identifier": "FIX-3150",
+      "status": "blocked",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [
+        "FIX-305"
+      ]
+    },
+    {
+      "id": "FIX-3151",
+      "identifier": "FIX-3151",
+      "status": "blocked",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [
+        "FIX-305"
+      ]
+    },
+    {
+      "id": "FIX-306",
+      "identifier": "FIX-306",
+      "status": "in_review",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": []
+    },
+    {
+      "id": "FIX-3160",
+      "identifier": "FIX-3160",
+      "status": "blocked",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [
+        "FIX-306"
+      ]
+    },
+    {
+      "id": "FIX-3220",
+      "identifier": "FIX-3220",
+      "status": "in_review",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/r1",
+          "number": 1
+        }
+      ]
+    },
+    {
+      "id": "FIX-3221",
+      "identifier": "FIX-3221",
+      "status": "in_review",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/r1",
+          "number": 2
+        }
+      ]
+    },
+    {
+      "id": "FIX-3222",
+      "identifier": "FIX-3222",
+      "status": "in_review",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/r1",
+          "number": 3
+        }
+      ]
+    },
+    {
+      "id": "FIX-3223",
+      "identifier": "FIX-3223",
+      "status": "in_review",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/r1",
+          "number": 4
+        }
+      ]
+    },
+    {
+      "id": "FIX-3224",
+      "identifier": "FIX-3224",
+      "status": "in_review",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/r1",
+          "number": 5
+        }
+      ]
+    },
+    {
+      "id": "FIX-3225",
+      "identifier": "FIX-3225",
+      "status": "in_review",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/r1",
+          "number": 6
+        }
+      ]
+    },
+    {
+      "id": "FIX-3226",
+      "identifier": "FIX-3226",
+      "status": "in_review",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/r1",
+          "number": 7
+        }
+      ]
+    },
+    {
+      "id": "FIX-3227",
+      "identifier": "FIX-3227",
+      "status": "in_review",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/r1",
+          "number": 8
+        }
+      ]
+    },
+    {
+      "id": "FIX-3228",
+      "identifier": "FIX-3228",
+      "status": "in_review",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/r1",
+          "number": 9
+        }
+      ]
+    },
+    {
+      "id": "FIX-3229",
+      "identifier": "FIX-3229",
+      "status": "in_review",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/r1",
+          "number": 10
+        }
+      ]
+    },
+    {
+      "id": "FIX-3230",
+      "identifier": "FIX-3230",
+      "status": "in_review",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/r1",
+          "number": 11
+        }
+      ]
+    },
+    {
+      "id": "FIX-3231",
+      "identifier": "FIX-3231",
+      "status": "in_review",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/r1",
+          "number": 12
+        }
+      ]
+    },
+    {
+      "id": "FIX-3240",
+      "identifier": "FIX-3240",
+      "status": "in_review",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/r2",
+          "number": 1
+        }
+      ]
+    },
+    {
+      "id": "FIX-3241",
+      "identifier": "FIX-3241",
+      "status": "in_review",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/r2",
+          "number": 2
+        }
+      ]
+    },
+    {
+      "id": "FIX-3242",
+      "identifier": "FIX-3242",
+      "status": "in_review",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/r2",
+          "number": 3
+        }
+      ]
+    },
+    {
+      "id": "FIX-3243",
+      "identifier": "FIX-3243",
+      "status": "in_review",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/r2",
+          "number": 4
+        }
+      ]
+    },
+    {
+      "id": "FIX-3244",
+      "identifier": "FIX-3244",
+      "status": "in_review",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/r2",
+          "number": 5
+        }
+      ]
+    },
+    {
+      "id": "FIX-3245",
+      "identifier": "FIX-3245",
+      "status": "in_review",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/r2",
+          "number": 6
+        }
+      ]
+    },
+    {
+      "id": "FIX-3246",
+      "identifier": "FIX-3246",
+      "status": "in_review",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/r2",
+          "number": 7
+        }
+      ]
+    },
+    {
+      "id": "FIX-3247",
+      "identifier": "FIX-3247",
+      "status": "in_review",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/r2",
+          "number": 8
+        }
+      ]
+    },
+    {
+      "id": "FIX-3248",
+      "identifier": "FIX-3248",
+      "status": "in_review",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/r2",
+          "number": 9
+        }
+      ]
+    },
+    {
+      "id": "FIX-3249",
+      "identifier": "FIX-3249",
+      "status": "in_review",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/r2",
+          "number": 10
+        }
+      ]
+    },
+    {
+      "id": "FIX-3250",
+      "identifier": "FIX-3250",
+      "status": "in_review",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/r2",
+          "number": 11
+        }
+      ]
+    },
+    {
+      "id": "FIX-3260",
+      "identifier": "FIX-3260",
+      "status": "in_review",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/r3",
+          "number": 1
+        }
+      ]
+    },
+    {
+      "id": "FIX-3261",
+      "identifier": "FIX-3261",
+      "status": "in_review",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/r3",
+          "number": 2
+        }
+      ]
+    },
+    {
+      "id": "FIX-3262",
+      "identifier": "FIX-3262",
+      "status": "in_review",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/r3",
+          "number": 3
+        }
+      ]
+    },
+    {
+      "id": "FIX-3263",
+      "identifier": "FIX-3263",
+      "status": "in_review",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/r3",
+          "number": 4
+        }
+      ]
+    },
+    {
+      "id": "FIX-3264",
+      "identifier": "FIX-3264",
+      "status": "in_review",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/r3",
+          "number": 5
+        }
+      ]
+    },
+    {
+      "id": "FIX-3265",
+      "identifier": "FIX-3265",
+      "status": "in_review",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/r3",
+          "number": 6
+        }
+      ]
+    },
+    {
+      "id": "FIX-3266",
+      "identifier": "FIX-3266",
+      "status": "in_review",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/r3",
+          "number": 7
+        }
+      ]
+    },
+    {
+      "id": "FIX-3267",
+      "identifier": "FIX-3267",
+      "status": "in_review",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/r3",
+          "number": 8
+        }
+      ]
+    },
+    {
+      "id": "FIX-3268",
+      "identifier": "FIX-3268",
+      "status": "in_review",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/r3",
+          "number": 9
+        }
+      ]
+    },
+    {
+      "id": "FIX-3269",
+      "identifier": "FIX-3269",
+      "status": "in_review",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [],
+      "workProducts": [
+        {
+          "type": "github_pr",
+          "repository": "ornek-org/r3",
+          "number": 10
+        }
+      ]
+    },
+    {
+      "id": "FIX-3320",
+      "identifier": "FIX-3320",
+      "status": "in_progress",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": []
+    },
+    {
+      "id": "FIX-3321",
+      "identifier": "FIX-3321",
+      "status": "in_progress",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": []
+    },
+    {
+      "id": "FIX-3322",
+      "identifier": "FIX-3322",
+      "status": "in_progress",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": []
+    },
+    {
+      "id": "FIX-3323",
+      "identifier": "FIX-3323",
+      "status": "in_progress",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": []
+    },
+    {
+      "id": "FIX-3324",
+      "identifier": "FIX-3324",
+      "status": "in_progress",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": []
+    },
+    {
+      "id": "FIX-3325",
+      "identifier": "FIX-3325",
+      "status": "in_progress",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": []
+    },
+    {
+      "id": "FIX-3326",
+      "identifier": "FIX-3326",
+      "status": "in_progress",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": []
+    },
+    {
+      "id": "FIX-3327",
+      "identifier": "FIX-3327",
+      "status": "in_progress",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": []
+    },
+    {
+      "id": "FIX-3328",
+      "identifier": "FIX-3328",
+      "status": "in_progress",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": []
+    },
+    {
+      "id": "FIX-3340",
+      "identifier": "FIX-3340",
+      "status": "in_progress",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": []
+    },
+    {
+      "id": "FIX-3341",
+      "identifier": "FIX-3341",
+      "status": "in_progress",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": []
+    },
+    {
+      "id": "FIX-3342",
+      "identifier": "FIX-3342",
+      "status": "in_progress",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": []
+    },
+    {
+      "id": "FIX-3343",
+      "identifier": "FIX-3343",
+      "status": "in_progress",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": []
+    },
+    {
+      "id": "FIX-3344",
+      "identifier": "FIX-3344",
+      "status": "in_progress",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": []
+    },
+    {
+      "id": "FIX-3345",
+      "identifier": "FIX-3345",
+      "status": "in_progress",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": []
+    },
+    {
+      "id": "FIX-3346",
+      "identifier": "FIX-3346",
+      "status": "in_progress",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": []
+    },
+    {
+      "id": "FIX-3347",
+      "identifier": "FIX-3347",
+      "status": "in_progress",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": []
+    },
+    {
+      "id": "FIX-3360",
+      "identifier": "FIX-3360",
+      "status": "in_progress",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": []
+    },
+    {
+      "id": "FIX-3361",
+      "identifier": "FIX-3361",
+      "status": "in_progress",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": []
+    },
+    {
+      "id": "FIX-3362",
+      "identifier": "FIX-3362",
+      "status": "in_progress",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": []
+    },
+    {
+      "id": "FIX-3363",
+      "identifier": "FIX-3363",
+      "status": "in_progress",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": []
+    },
+    {
+      "id": "FIX-3364",
+      "identifier": "FIX-3364",
+      "status": "in_progress",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": []
+    },
+    {
+      "id": "FIX-3365",
+      "identifier": "FIX-3365",
+      "status": "in_progress",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": []
+    },
+    {
+      "id": "FIX-3366",
+      "identifier": "FIX-3366",
+      "status": "in_progress",
+      "team": "Team A",
+      "assigneeAgentId": "agent-a-dev",
+      "blockedBy": []
+    }
+  ],
+  "interactions": {
+    "FIX-301": {
+      "status": 200,
+      "body": [
+        {
+          "id": "card-301",
+          "issueId": "FIX-301",
+          "type": "ask_user_questions",
+          "state": "pending",
+          "resolverPolicy": "human_only",
+          "recipientUserId": "user-musteri",
+          "createdAt": "2026-11-28T01:00:00Z"
+        }
+      ]
+    },
+    "FIX-302": {
+      "status": 200,
+      "body": [
+        {
+          "id": "card-302",
+          "issueId": "FIX-302",
+          "type": "ask_user_questions",
+          "state": "pending",
+          "resolverPolicy": "human_only",
+          "recipientUserId": "user-musteri",
+          "createdAt": "2026-11-28T00:00:00Z"
+        }
+      ]
+    },
+    "FIX-303": {
+      "status": 200,
+      "body": [
+        {
+          "id": "card-303",
+          "issueId": "FIX-303",
+          "type": "ask_user_questions",
+          "state": "pending",
+          "resolverPolicy": "human_only",
+          "recipientUserId": "user-musteri",
+          "createdAt": "2026-11-27T23:00:00Z"
+        }
+      ]
+    },
+    "FIX-304": {
+      "status": 200,
+      "body": [
+        {
+          "id": "card-304",
+          "issueId": "FIX-304",
+          "type": "ask_user_questions",
+          "state": "pending",
+          "resolverPolicy": "human_only",
+          "recipientUserId": "user-musteri",
+          "createdAt": "2026-11-27T22:00:00Z"
+        }
+      ]
+    },
+    "FIX-305": {
+      "status": 200,
+      "body": [
+        {
+          "id": "card-305",
+          "issueId": "FIX-305",
+          "type": "ask_user_questions",
+          "state": "pending",
+          "resolverPolicy": "human_only",
+          "recipientUserId": "user-musteri",
+          "createdAt": "2026-11-27T21:00:00Z"
+        }
+      ]
+    },
+    "FIX-306": {
+      "status": 200,
+      "body": [
+        {
+          "id": "card-306",
+          "issueId": "FIX-306",
+          "type": "ask_user_questions",
+          "state": "pending",
+          "resolverPolicy": "human_only",
+          "recipientUserId": "user-musteri",
+          "createdAt": "2026-11-27T20:00:00Z"
+        }
+      ]
+    }
+  },
+  "runs": [
+    {
+      "issueId": "FIX-3320",
+      "status": "failed",
+      "errorCode": "provider_limit_wait",
+      "accountRef": "hesap-01",
+      "finishedAt": "2026-11-27T09:00:00Z"
+    },
+    {
+      "issueId": "FIX-3321",
+      "status": "failed",
+      "errorCode": "provider_limit_wait",
+      "accountRef": "hesap-01",
+      "finishedAt": "2026-11-27T09:00:00Z"
+    },
+    {
+      "issueId": "FIX-3322",
+      "status": "failed",
+      "errorCode": "provider_limit_wait",
+      "accountRef": "hesap-01",
+      "finishedAt": "2026-11-27T09:00:00Z"
+    },
+    {
+      "issueId": "FIX-3323",
+      "status": "failed",
+      "errorCode": "provider_limit_wait",
+      "accountRef": "hesap-01",
+      "finishedAt": "2026-11-27T09:00:00Z"
+    },
+    {
+      "issueId": "FIX-3324",
+      "status": "failed",
+      "errorCode": "provider_limit_wait",
+      "accountRef": "hesap-01",
+      "finishedAt": "2026-11-27T09:00:00Z"
+    },
+    {
+      "issueId": "FIX-3325",
+      "status": "failed",
+      "errorCode": "provider_limit_wait",
+      "accountRef": "hesap-01",
+      "finishedAt": "2026-11-27T09:00:00Z"
+    },
+    {
+      "issueId": "FIX-3326",
+      "status": "failed",
+      "errorCode": "provider_limit_wait",
+      "accountRef": "hesap-01",
+      "finishedAt": "2026-11-27T09:00:00Z"
+    },
+    {
+      "issueId": "FIX-3327",
+      "status": "failed",
+      "errorCode": "provider_limit_wait",
+      "accountRef": "hesap-01",
+      "finishedAt": "2026-11-27T09:00:00Z"
+    },
+    {
+      "issueId": "FIX-3328",
+      "status": "failed",
+      "errorCode": "provider_limit_wait",
+      "accountRef": "hesap-01",
+      "finishedAt": "2026-11-27T09:00:00Z"
+    },
+    {
+      "issueId": "FIX-3340",
+      "status": "failed",
+      "errorCode": "provider_limit_wait",
+      "accountRef": "hesap-02",
+      "finishedAt": "2026-11-27T10:00:00Z"
+    },
+    {
+      "issueId": "FIX-3341",
+      "status": "failed",
+      "errorCode": "provider_limit_wait",
+      "accountRef": "hesap-02",
+      "finishedAt": "2026-11-27T10:00:00Z"
+    },
+    {
+      "issueId": "FIX-3342",
+      "status": "failed",
+      "errorCode": "provider_limit_wait",
+      "accountRef": "hesap-02",
+      "finishedAt": "2026-11-27T10:00:00Z"
+    },
+    {
+      "issueId": "FIX-3343",
+      "status": "failed",
+      "errorCode": "provider_limit_wait",
+      "accountRef": "hesap-02",
+      "finishedAt": "2026-11-27T10:00:00Z"
+    },
+    {
+      "issueId": "FIX-3344",
+      "status": "failed",
+      "errorCode": "provider_limit_wait",
+      "accountRef": "hesap-02",
+      "finishedAt": "2026-11-27T10:00:00Z"
+    },
+    {
+      "issueId": "FIX-3345",
+      "status": "failed",
+      "errorCode": "provider_limit_wait",
+      "accountRef": "hesap-02",
+      "finishedAt": "2026-11-27T10:00:00Z"
+    },
+    {
+      "issueId": "FIX-3346",
+      "status": "failed",
+      "errorCode": "provider_limit_wait",
+      "accountRef": "hesap-02",
+      "finishedAt": "2026-11-27T10:00:00Z"
+    },
+    {
+      "issueId": "FIX-3347",
+      "status": "failed",
+      "errorCode": "provider_limit_wait",
+      "accountRef": "hesap-02",
+      "finishedAt": "2026-11-27T10:00:00Z"
+    },
+    {
+      "issueId": "FIX-3360",
+      "status": "failed",
+      "errorCode": "provider_limit_wait",
+      "accountRef": "hesap-03",
+      "finishedAt": "2026-11-27T11:00:00Z"
+    },
+    {
+      "issueId": "FIX-3361",
+      "status": "failed",
+      "errorCode": "provider_limit_wait",
+      "accountRef": "hesap-03",
+      "finishedAt": "2026-11-27T11:00:00Z"
+    },
+    {
+      "issueId": "FIX-3362",
+      "status": "failed",
+      "errorCode": "provider_limit_wait",
+      "accountRef": "hesap-03",
+      "finishedAt": "2026-11-27T11:00:00Z"
+    },
+    {
+      "issueId": "FIX-3363",
+      "status": "failed",
+      "errorCode": "provider_limit_wait",
+      "accountRef": "hesap-03",
+      "finishedAt": "2026-11-27T11:00:00Z"
+    },
+    {
+      "issueId": "FIX-3364",
+      "status": "failed",
+      "errorCode": "provider_limit_wait",
+      "accountRef": "hesap-03",
+      "finishedAt": "2026-11-27T11:00:00Z"
+    },
+    {
+      "issueId": "FIX-3365",
+      "status": "failed",
+      "errorCode": "provider_limit_wait",
+      "accountRef": "hesap-03",
+      "finishedAt": "2026-11-27T11:00:00Z"
+    },
+    {
+      "issueId": "FIX-3366",
+      "status": "failed",
+      "errorCode": "provider_limit_wait",
+      "accountRef": "hesap-03",
+      "finishedAt": "2026-11-27T11:00:00Z"
+    }
+  ]
+}
