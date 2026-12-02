@@ -10,6 +10,8 @@ from urllib.parse import parse_qs, urlparse
 from safeboard import config
 from safeboard.collect import github as gh_reader
 from safeboard.collect import paperclip as pc
+from safeboard.collect import runs as collect_runs
+from safeboard.collect import service as collector
 from safeboard.flow.board import summary
 from safeboard.flow.burndown import burndown as burndown_calc
 from safeboard.pi import sprint
@@ -71,6 +73,8 @@ class H(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == "/" or self.path.startswith("/?"):
+            # Page opening on localhost starts one blocker collection (design 7.1). No timer does.
+            collector.start("page_open")
             return self.file("index.html", "text/html; charset=utf-8")
         if self.path in STATIC:
             return self.file(*STATIC[self.path])
@@ -97,7 +101,16 @@ class H(BaseHTTPRequestHandler):
             except Exception as e:
                 data = {"error": f"Burndown hesaplanamadı: {e}"}
             return self.send(200, json.dumps(data, ensure_ascii=False).encode(), "application/json")
+        if self.path == "/api/collect-run":
+            return self.send(200, json.dumps(collect_runs.latest(), ensure_ascii=False).encode(), "application/json")
         self.send(404, b"not found", "text/plain")
+
+    def do_POST(self):
+        """The "Yenile" button: start one blocker collection. The page then reads `/api/collect-run`."""
+        if self.path != "/api/collect-run" or self.headers.get("Origin") not in (None, f"http://127.0.0.1:{config.PORT}"):
+            return self.send(403, b"forbidden", "text/plain")
+        started = collector.start("refresh")
+        self.send(202, json.dumps({"started": started}).encode(), "application/json")
 
     def do_PUT(self):
         if self.path != "/api/sprint" or self.headers.get("Origin") not in (None, f"http://127.0.0.1:{config.PORT}"):

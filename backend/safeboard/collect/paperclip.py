@@ -21,3 +21,13 @@ def project_issues(issues):
 
 def all_agents():
     return get(f"/companies/{config.COMPANY}/agents")
+
+
+class BlockerReader:
+    """Reader handed to `collect.blockers`. It reads every project of the company."""
+
+    def issues(self):
+        return all_issues()
+
+    def interactions(self, issue):
+        return get(f"/issues/{issue['id']}/interactions")
