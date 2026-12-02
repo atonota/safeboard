@@ -1,0 +1,178 @@
+{
+  "agents": [
+    {
+      "id": "agent-a-dev",
+      "name": "Team A Developer",
+      "team": "Team A"
+    },
+    {
+      "id": "agent-a-po",
+      "name": "Team A PO",
+      "team": "Team A"
+    },
+    {
+      "id": "agent-b-dev",
+      "name": "Team B Developer",
+      "team": "Team B"
+    },
+    {
+      "id": "agent-b-po",
+      "name": "Team B PO",
+      "team": "Team B"
+    },
+    {
+      "id": "agent-safe-pm",
+      "name": "Team SAFe PM",
+      "team": "Team SAFe"
+    },
+    {
+      "id": "agent-safe-rte",
+      "name": "Team SAFe RTE",
+      "team": "Team SAFe"
+    }
+  ],
+  "issues": [
+    {
+      "id": "FIX-101",
+      "identifier": "FIX-101",
+      "status": "blocked",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [
+        "FIX-102",
+        "FIX-104"
+      ],
+      "blockedAt": "2026-11-28T06:00:00Z"
+    },
+    {
+      "id": "FIX-102",
+      "identifier": "FIX-102",
+      "status": "blocked",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [
+        "FIX-103"
+      ],
+      "blockedAt": "2026-11-28T06:00:00Z"
+    },
+    {
+      "id": "FIX-103",
+      "identifier": "FIX-103",
+      "status": "in_progress",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": []
+    },
+    {
+      "id": "FIX-104",
+      "identifier": "FIX-104",
+      "status": "blocked",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [
+        "FIX-103"
+      ],
+      "blockedAt": "2026-11-28T06:00:00Z"
+    },
+    {
+      "id": "FIX-111",
+      "identifier": "FIX-111",
+      "status": "blocked",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [
+        "FIX-112"
+      ],
+      "blockedAt": "2026-11-27T12:00:00Z"
+    },
+    {
+      "id": "FIX-112",
+      "identifier": "FIX-112",
+      "status": "blocked",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [
+        "FIX-111"
+      ],
+      "blockedAt": "2026-11-27T12:00:00Z"
+    },
+    {
+      "id": "FIX-113",
+      "identifier": "FIX-113",
+      "status": "blocked",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [
+        "FIX-111"
+      ],
+      "blockedAt": "2026-11-27T12:00:00Z"
+    },
+    {
+      "id": "FIX-121",
+      "identifier": "FIX-121",
+      "status": "blocked",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [],
+      "reviewAttention": {
+        "state": "none"
+      }
+    },
+    {
+      "id": "FIX-131",
+      "identifier": "FIX-131",
+      "status": "backlog",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": []
+    },
+    {
+      "id": "FIX-132",
+      "identifier": "FIX-132",
+      "status": "blocked",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [
+        "FIX-131"
+      ],
+      "blockedAt": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "FIX-133",
+      "identifier": "FIX-133",
+      "status": "backlog",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [
+        "FIX-131"
+      ]
+    },
+    {
+      "id": "FIX-134",
+      "identifier": "FIX-134",
+      "status": "backlog",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": [
+        "FIX-133"
+      ]
+    },
+    {
+      "id": "FIX-135",
+      "identifier": "FIX-135",
+      "status": "backlog",
+      "team": "Team B",
+      "assigneeAgentId": "agent-b-dev",
+      "blockedBy": []
+    }
+  ],
+  "interactions": {
+    "FIX-121": {
+      "status": 500,
+      "body": {
+        "message": "Internal Server Error"
+      }
+    }
+  },
+  "runs": []
+}
