@@ -1,0 +1,351 @@
+[
+  {
+    "id": "run-034",
+    "issueId": "issue-1701",
+    "agentId": "agent-ornek-1",
+    "status": "failed",
+    "errorCode": "adapter_failed",
+    "createdAt": "2026-01-05T22:00:00.000Z",
+    "startedAt": "2026-01-05T22:00:00.000Z",
+    "finishedAt": null
+  },
+  {
+    "id": "run-033",
+    "issueId": "issue-1602",
+    "agentId": "agent-ornek-1",
+    "status": "failed",
+    "errorCode": "claude_auth_required",
+    "createdAt": "2026-01-06T00:01:00.000+03:00",
+    "startedAt": "2026-01-06T00:01:00.000+03:00",
+    "finishedAt": "2026-01-06T00:05:00.000+03:00"
+  },
+  {
+    "id": "run-032",
+    "issueId": "issue-1601",
+    "agentId": "agent-ornek-3",
+    "status": "failed",
+    "errorCode": "claude_auth_required",
+    "createdAt": "2026-01-05T20:55:00.000Z",
+    "startedAt": "2026-01-05T20:55:00.000Z",
+    "finishedAt": "2026-01-05T21:00:00.000Z"
+  },
+  {
+    "id": "run-031",
+    "issueId": "issue-1501",
+    "agentId": "agent-ornek-2",
+    "status": "running",
+    "errorCode": null,
+    "createdAt": "2026-01-05T20:02:00.000Z",
+    "startedAt": "2026-01-05T20:02:00.000Z",
+    "finishedAt": null
+  },
+  {
+    "id": "run-030",
+    "issueId": "issue-1501",
+    "agentId": "agent-ornek-2",
+    "status": "failed",
+    "errorCode": "provider_quota",
+    "createdAt": "2026-01-05T19:55:00.000Z",
+    "startedAt": "2026-01-05T19:55:00.000Z",
+    "finishedAt": "2026-01-05T20:00:00.000Z"
+  },
+  {
+    "id": "run-029",
+    "issueId": "issue-1401",
+    "agentId": "agent-ornek-1",
+    "status": "failed",
+    "errorCode": "adapter_failed",
+    "createdAt": "2026-01-05T19:01:00.000Z",
+    "startedAt": "2026-01-05T19:01:00.000Z",
+    "finishedAt": "2026-01-05T19:05:00.000Z"
+  },
+  {
+    "id": "run-028",
+    "issueId": "issue-1401",
+    "agentId": "agent-ornek-1",
+    "status": "failed",
+    "errorCode": "adapter_failed",
+    "createdAt": "2026-01-05T18:55:00.000Z",
+    "startedAt": "2026-01-05T18:55:00.000Z",
+    "finishedAt": "2026-01-05T19:00:00.000Z"
+  },
+  {
+    "id": "run-035",
+    "issueId": "issue-1202",
+    "agentId": "agent-ornek-3",
+    "status": "failed",
+    "errorCode": "adapter_failed",
+    "createdAt": "2026-01-05T18:10:00.000Z",
+    "startedAt": "2026-01-05T18:10:00.000Z",
+    "finishedAt": "2026-01-05T18:15:00.000Z"
+  },
+  {
+    "id": "run-027",
+    "issueId": "issue-1201",
+    "agentId": "agent-ornek-2",
+    "status": "failed",
+    "errorCode": "adapter_failed",
+    "createdAt": "2026-01-05T17:55:00.000Z",
+    "startedAt": "2026-01-05T17:55:00.000Z",
+    "finishedAt": "2026-01-05T18:00:00.000Z"
+  },
+  {
+    "id": "run-026",
+    "issueId": "issue-1101",
+    "agentId": "agent-ornek-1",
+    "status": "cancelled",
+    "errorCode": "issue_reassigned",
+    "createdAt": "2026-01-05T17:25:00.000Z",
+    "startedAt": "2026-01-05T17:25:00.000Z",
+    "finishedAt": "2026-01-05T17:30:00.000Z"
+  },
+  {
+    "id": "run-025",
+    "issueId": "issue-1101",
+    "agentId": "agent-ornek-1",
+    "status": "failed",
+    "errorCode": "adapter_failed",
+    "createdAt": "2026-01-05T17:15:00.000Z",
+    "startedAt": "2026-01-05T17:15:00.000Z",
+    "finishedAt": "2026-01-05T17:20:00.000Z"
+  },
+  {
+    "id": "run-024",
+    "issueId": "issue-1001",
+    "agentId": "agent-ornek-3",
+    "status": "succeeded",
+    "errorCode": null,
+    "createdAt": "2026-01-05T17:01:00.000Z",
+    "startedAt": "2026-01-05T17:01:00.000Z",
+    "finishedAt": "2026-01-05T17:05:00.000Z"
+  },
+  {
+    "id": "run-023",
+    "issueId": "issue-1001",
+    "agentId": "agent-ornek-3",
+    "status": "failed",
+    "errorCode": "adapter_failed",
+    "createdAt": "2026-01-05T16:55:00.000Z",
+    "startedAt": "2026-01-05T16:55:00.000Z",
+    "finishedAt": "2026-01-05T17:00:00.000Z"
+  },
+  {
+    "id": "run-022",
+    "issueId": "issue-901",
+    "agentId": "agent-ornek-2",
+    "status": "timed_out",
+    "errorCode": "adapter_failed",
+    "createdAt": "2026-01-05T15:30:00.000Z",
+    "startedAt": "2026-01-05T15:30:00.000Z",
+    "finishedAt": "2026-01-05T16:00:00.000Z"
+  },
+  {
+    "id": "run-021",
+    "issueId": "issue-801",
+    "agentId": "agent-ornek-1",
+    "status": "failed",
+    "errorCode": "claude_transient_upstream",
+    "createdAt": "2026-01-05T14:55:00.000Z",
+    "startedAt": "2026-01-05T14:55:00.000Z",
+    "finishedAt": "2026-01-05T15:00:00.000Z"
+  },
+  {
+    "id": "run-020",
+    "issueId": "issue-701",
+    "agentId": "agent-ornek-3",
+    "status": "failed",
+    "errorCode": "",
+    "createdAt": "2026-01-05T14:25:00.000Z",
+    "startedAt": "2026-01-05T14:25:00.000Z",
+    "finishedAt": "2026-01-05T14:30:00.000Z"
+  },
+  {
+    "id": "run-019",
+    "issueId": "issue-602",
+    "agentId": "agent-ornek-3",
+    "status": "failed",
+    "createdAt": "2026-01-05T13:59:00.000Z",
+    "startedAt": "2026-01-05T13:59:00.000Z",
+    "finishedAt": "2026-01-05T14:00:40.000Z"
+  },
+  {
+    "id": "run-018",
+    "issueId": "issue-601",
+    "agentId": "agent-ornek-2",
+    "status": "failed",
+    "errorCode": null,
+    "createdAt": "2026-01-05T13:58:00.000Z",
+    "startedAt": "2026-01-05T13:58:00.000Z",
+    "finishedAt": "2026-01-05T14:00:10.000Z"
+  },
+  {
+    "id": "run-016",
+    "issueId": "issue-403",
+    "agentId": "agent-ornek-2",
+    "status": "failed",
+    "errorCode": "adapter_failed",
+    "createdAt": "2026-01-05T13:07:00.000Z",
+    "startedAt": "2026-01-05T13:07:00.000Z",
+    "finishedAt": "2026-01-05T13:12:00.000Z"
+  },
+  {
+    "id": "run-015",
+    "issueId": "issue-402",
+    "agentId": "agent-ornek-1",
+    "status": "failed",
+    "errorCode": "adapter_failed",
+    "createdAt": "2026-01-05T13:03:00.000Z",
+    "startedAt": "2026-01-05T13:03:00.000Z",
+    "finishedAt": "2026-01-05T13:08:00.000Z"
+  },
+  {
+    "id": "run-014",
+    "issueId": "issue-401",
+    "agentId": "agent-ornek-3",
+    "status": "failed",
+    "errorCode": "adapter_failed",
+    "createdAt": "2026-01-05T12:55:00.000Z",
+    "startedAt": "2026-01-05T12:55:00.000Z",
+    "finishedAt": "2026-01-05T13:00:00.000Z"
+  },
+  {
+    "id": "run-013",
+    "issueId": "issue-302",
+    "agentId": "agent-ornek-3",
+    "status": "failed",
+    "errorCode": "provider_limit_wait",
+    "createdAt": "2026-01-05T12:05:00.000Z",
+    "startedAt": "2026-01-05T12:05:00.000Z",
+    "finishedAt": "2026-01-05T12:10:01.000Z"
+  },
+  {
+    "id": "run-012",
+    "issueId": "issue-301",
+    "agentId": "agent-ornek-2",
+    "status": "failed",
+    "errorCode": "provider_limit_wait",
+    "createdAt": "2026-01-05T11:55:00.000Z",
+    "startedAt": "2026-01-05T11:55:00.000Z",
+    "finishedAt": "2026-01-05T12:00:00.000Z"
+  },
+  {
+    "id": "run-011",
+    "issueId": "issue-202",
+    "agentId": "agent-ornek-2",
+    "status": "failed",
+    "errorCode": "provider_quota",
+    "createdAt": "2026-01-05T11:05:00.000Z",
+    "startedAt": "2026-01-05T11:05:00.000Z",
+    "finishedAt": "2026-01-05T11:10:00.000Z"
+  },
+  {
+    "id": "run-010",
+    "issueId": "issue-201",
+    "agentId": "agent-ornek-1",
+    "status": "failed",
+    "errorCode": "provider_quota",
+    "createdAt": "2026-01-05T10:55:00.000Z",
+    "startedAt": "2026-01-05T10:55:00.000Z",
+    "finishedAt": "2026-01-05T11:00:00.000Z"
+  },
+  {
+    "id": "run-017",
+    "issueId": "issue-501",
+    "agentId": "agent-ornek-1",
+    "status": "failed",
+    "errorCode": "claude_auth_required",
+    "createdAt": "2026-01-05T10:00:30.000Z",
+    "startedAt": "2026-01-05T10:00:30.000Z",
+    "finishedAt": "2026-01-05T10:04:30.000Z"
+  },
+  {
+    "id": "run-009",
+    "issueId": "issue-109",
+    "agentId": "agent-ornek-2",
+    "status": "failed",
+    "errorCode": "adapter_failed",
+    "createdAt": "2026-01-05T09:58:00.000Z",
+    "startedAt": "2026-01-05T09:58:00.000Z",
+    "finishedAt": "2026-01-05T10:08:00.000Z"
+  },
+  {
+    "id": "run-008",
+    "issueId": "issue-108",
+    "agentId": "agent-ornek-1",
+    "status": "failed",
+    "errorCode": "adapter_failed",
+    "createdAt": "2026-01-05T09:57:00.000Z",
+    "startedAt": "2026-01-05T09:57:00.000Z",
+    "finishedAt": "2026-01-05T10:07:00.000Z"
+  },
+  {
+    "id": "run-007",
+    "issueId": "issue-107",
+    "agentId": "agent-ornek-3",
+    "status": "failed",
+    "errorCode": "adapter_failed",
+    "createdAt": "2026-01-05T09:56:00.000Z",
+    "startedAt": "2026-01-05T09:56:00.000Z",
+    "finishedAt": "2026-01-05T10:06:00.000Z"
+  },
+  {
+    "id": "run-006",
+    "issueId": "issue-106",
+    "agentId": "agent-ornek-2",
+    "status": "failed",
+    "errorCode": "adapter_failed",
+    "createdAt": "2026-01-05T09:55:00.000Z",
+    "startedAt": "2026-01-05T09:55:00.000Z",
+    "finishedAt": "2026-01-05T10:05:00.000Z"
+  },
+  {
+    "id": "run-005",
+    "issueId": "issue-105",
+    "agentId": "agent-ornek-1",
+    "status": "failed",
+    "errorCode": "adapter_failed",
+    "createdAt": "2026-01-05T09:54:00.000Z",
+    "startedAt": "2026-01-05T09:54:00.000Z",
+    "finishedAt": "2026-01-05T10:04:00.000Z"
+  },
+  {
+    "id": "run-004",
+    "issueId": "issue-104",
+    "agentId": "agent-ornek-3",
+    "status": "failed",
+    "errorCode": "adapter_failed",
+    "createdAt": "2026-01-05T09:53:00.000Z",
+    "startedAt": "2026-01-05T09:53:00.000Z",
+    "finishedAt": "2026-01-05T10:03:00.000Z"
+  },
+  {
+    "id": "run-003",
+    "issueId": "issue-103",
+    "agentId": "agent-ornek-2",
+    "status": "failed",
+    "errorCode": "adapter_failed",
+    "createdAt": "2026-01-05T09:52:00.000Z",
+    "startedAt": "2026-01-05T09:52:00.000Z",
+    "finishedAt": "2026-01-05T10:02:00.000Z"
+  },
+  {
+    "id": "run-002",
+    "issueId": "issue-102",
+    "agentId": "agent-ornek-1",
+    "status": "failed",
+    "errorCode": "adapter_failed",
+    "createdAt": "2026-01-05T09:51:00.000Z",
+    "startedAt": "2026-01-05T09:51:00.000Z",
+    "finishedAt": "2026-01-05T10:01:00.000Z"
+  },
+  {
+    "id": "run-001",
+    "issueId": "issue-101",
+    "agentId": "agent-ornek-3",
+    "status": "failed",
+    "errorCode": "adapter_failed",
+    "createdAt": "2026-01-05T09:50:00.000Z",
+    "startedAt": "2026-01-05T09:50:00.000Z",
+    "finishedAt": "2026-01-05T10:00:00.000Z"
+  }
+]

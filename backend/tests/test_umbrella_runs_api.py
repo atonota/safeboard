@@ -280,7 +280,7 @@ class UmbrellaRunsApiTest(unittest.TestCase):
     @patch("safeboard.web.server.sprint.sprint_conf")
     @patch("safeboard.collect.paperclip.urllib.request.urlopen")
     def test_shared_issue_reader_feeds_board_and_burndown(self, urlopen, sprint_conf, github):
-        for prefix in ("pc", "gh", "bd:", "raw:"):
+        for prefix in ("pc", "gh", "bd:", "raw:", "runs"):
             self.addCleanup(drop, prefix)
 
         sprint_conf.return_value = {"name": "Test", "start": "2020-01-02", "end": "2020-01-03"}
@@ -293,6 +293,8 @@ class UmbrellaRunsApiTest(unittest.TestCase):
                 if "&afterId=a" in url:
                     return paperclip_page([second])
                 return paperclip_page([first], next_id="a")
+            if "/heartbeat-runs?" in url:
+                return paperclip_page([])
             self.assertTrue(url.endswith("/agents"))
             return paperclip_page([])
 

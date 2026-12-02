@@ -1,5 +1,8 @@
 import { expect, test } from '@playwright/test';
 
+// The fake API responses must reach page.route before the dashboard renders.
+test.use({ serviceWorkers: 'block' });
+
 test.beforeEach(async ({ page }) => {
   await page.route('**/api/data', (route) => route.fulfill({
     json: {
