@@ -7,6 +7,7 @@ export const sections = [
   { id: 'pr', label: 'PR’lar' },
   { id: 'engeller', label: 'Engeller' },
   { id: 'yuk', label: 'İş yükü' },
+  { id: 'stopped', label: 'Duran işler' },
 ];
 
 export function Overview() {

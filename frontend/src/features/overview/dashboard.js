@@ -183,6 +183,7 @@ function readSnap() { try { return JSON.parse(sessionStorage.getItem(SNAP) || lo
 function writeSnap(v) { const t = JSON.stringify(v); try { sessionStorage.setItem(SNAP, t); } catch {} try { localStorage.setItem("safeboard." + SNAP, t); } catch {} }
 async function load(manual = false) {
   $("refresh").disabled = true;
+  const stopped = loadStoppedGroups();
   try {
     const [main, bd] = await Promise.all([
       fetch("/api/data", { cache: "no-store" }).then((r) => r.json()),
@@ -194,7 +195,7 @@ async function load(manual = false) {
     if (manual) $("announce").textContent = "Pano yenilendi.";
   } catch {
     $("live").classList.add("stale"); $("ago").textContent = "Sunucuya ulaşılamadı";
-  } finally { $("refresh").disabled = false; tickAgo(); }
+  } finally { await stopped; $("refresh").disabled = false; tickAgo(); }
 }
 function schedule() { clearInterval(timer); if (!paused) timer = setInterval(() => { if (!document.hidden) load(); }, REFRESH_MS); }
 $("refresh").addEventListener("click", () => load(true));
@@ -346,6 +347,121 @@ $("bd-form").addEventListener("submit", async (e) => {
   if (r.ok) loadBurndown("user");
 });
 new ResizeObserver(() => { if (bdData && !bdData.error) { shown.delete("bd-chart"); bdChart($("bd-chart"), bdModel(bdData), "resize"); } }).observe($("bd-chart"));
+
+// Dates are written in UTC: "28 Kasım 2026 Cumartesi, 19:40 UTC".
+const stoppedDate = new Intl.DateTimeFormat("tr-TR", {
+  timeZone: "UTC", day: "numeric", month: "long", year: "numeric", weekday: "long",
+});
+const stoppedClock = new Intl.DateTimeFormat("tr-TR", {
+  timeZone: "UTC", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+});
+
+function stoppedDateText(value) {
+  const parts = Object.fromEntries(stoppedDate.formatToParts(new Date(value)).map(({ type, value }) => [type, value]));
+  return `${parts.day} ${parts.month} ${parts.year} ${parts.weekday}`;
+}
+
+// Issues stopped by a shared cause. The section only reads; it changes nothing.
+const stoppedOpen = new Set();
+let stoppedData = null;
+let stoppedRequest = 0;
+
+function stoppedTimeText(value) {
+  if (!value) return "Kayıtlı değil";
+  return `${stoppedDateText(value)}, ${stoppedClock.format(new Date(value))} UTC`;
+}
+
+const stoppedKey = (record) => [record.errorCode ?? "", record.firstStoppedAt ?? "", record.issues[0].identifier].join("|");
+
+function stoppedRow(record, index) {
+  const key = stoppedKey(record);
+  const open = stoppedOpen.has(key);
+  const detailId = `stopped-detail-${index}`;
+  const measures = [
+    ["Duran iş sayısı", record.count], ["İlk durma", stoppedTimeText(record.firstStoppedAt)],
+    ["Son durma", stoppedTimeText(record.lastStoppedAt)],
+  ].map(([label, value]) => `<div><dt>${label}</dt><dd class="num">${esc(value)}</dd></div>`).join("");
+  const issues = record.issues.map((issue) => `<li><span class="identifier">${esc(issue.identifier)}</span>
+    <span class="issue-title">${esc(issue.title)}</span>
+    <span class="sub">Durma anı: <span class="num">${esc(stoppedTimeText(issue.stoppedAt))}</span></span></li>`).join("");
+  return `<li><button type="button" class="stopped-toggle" data-stopped-key="${esc(key)}"
+      aria-controls="${detailId}" aria-describedby="${detailId}-measures" aria-expanded="${open}">
+      <span class="stopped-code-box"><span class="sub">Hata kodu</span>
+        <span class="stopped-code">${esc(record.errorCode || "Hata kodu yok")}</span></span>
+      <span class="stopped-chevron" aria-hidden="true">⌄</span></button>
+    <dl class="stopped-measures" id="${detailId}-measures">${measures}</dl>
+    <div class="stopped-details" id="${detailId}" ${open ? "" : "hidden"}>
+      <ul class="stopped-issues" role="list">${issues}</ul></div></li>`;
+}
+
+function renderStoppedGroups() {
+  const container = $("stopped-results");
+  const period = $("stopped-period");
+  period.hidden = !stoppedData;
+  period.textContent = "";
+  if (stoppedData) {
+    const { firstRunAt, lastRunAt } = stoppedData;
+    period.textContent = firstRunAt && lastRunAt
+      ? `Okunan dönem ${stoppedTimeText(firstRunAt)} ile ${stoppedTimeText(lastRunAt)} arasıdır.`
+      : "Okunan dönemde koşu kaydı yok.";
+  }
+  if (!stoppedData?.items.length) {
+    container.replaceChildren();
+    return;
+  }
+  const focusedKey = container.contains(document.activeElement) ? document.activeElement.dataset.stoppedKey : null;
+  const rows = stoppedData.items.map(stoppedRow).join("");
+  container.innerHTML = `<ul class="stopped-list" role="list">${rows}</ul>`;
+  if (focusedKey) {
+    const button = [...container.querySelectorAll("[data-stopped-key]")].find((element) => element.dataset.stoppedKey === focusedKey);
+    (button ?? container.querySelector("[data-stopped-key]")).focus({ preventScroll: true });
+  }
+}
+
+$("stopped-results").addEventListener("click", (event) => {
+  const button = event.target.closest("[data-stopped-key]");
+  if (!button) return;
+  const key = button.dataset.stoppedKey;
+  const open = !stoppedOpen.has(key);
+  if (open) stoppedOpen.add(key);
+  else stoppedOpen.delete(key);
+  button.setAttribute("aria-expanded", String(open));
+  $(button.getAttribute("aria-controls")).hidden = !open;
+});
+
+// A long error code scrolls inside the button. The arrow keys move it for keyboard users.
+$("stopped-results").addEventListener("keydown", (event) => {
+  const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+  const code = event.target.closest("[data-stopped-key]")?.querySelector(".stopped-code");
+  if (!step || !code || code.scrollWidth <= code.clientWidth) return;
+  event.preventDefault();
+  code.scrollLeft += step * code.clientWidth / 2;
+});
+
+const isStoppedRecord = (record) => Number.isInteger(record?.count) && Array.isArray(record.issues) && record.issues.length > 0
+  && record.issues.every((issue) => typeof issue?.identifier === "string" && typeof issue.title === "string");
+
+async function loadStoppedGroups() {
+  const request = ++stoppedRequest;
+  const status = $("stopped-status");
+  try {
+    const response = await fetch("/api/stopped-groups", { cache: "no-store" });
+    if (!response.ok) throw new Error("Stopped groups request failed");
+    const data = await response.json();
+    if (request !== stoppedRequest) return;
+    if (!Array.isArray(data.items) || !data.items.every(isStoppedRecord)) throw new Error("Invalid stopped groups response");
+    stoppedData = data;
+    renderStoppedGroups();
+    status.hidden = Boolean(data.items.length);
+    status.textContent = "Duran iş yok.";
+  } catch {
+    if (request !== stoppedRequest) return;
+    stoppedData = null;
+    renderStoppedGroups();
+    status.hidden = false;
+    status.textContent = "Pano duran işleri okuyamadı. Bu yüzden liste boş görünür.";
+  }
+}
 
 // Show the last known data at once, then replace it with fresh data.
 const snap = readSnap();

@@ -104,3 +104,23 @@ main { max-width: var(--sb-content-max); margin: 0 auto; padding: var(--sb-space
 .bd-form label { display: grid; gap: var(--sb-space-1); font-size: var(--sb-fs-sm); color: var(--sb-ink-2); }
 .bd-form input { font: inherit; font-size: var(--sb-fs-md); color: var(--sb-ink); background: var(--sb-surface); border: 0; box-shadow: 0 0 0 1px var(--sb-axis); border-radius: var(--sb-radius-control); min-height: var(--sb-hit); padding: 0 var(--sb-space-3); }
 .bd-form .btn { justify-self: start; min-height: var(--sb-hit); }
+
+/* Issues stopped by a shared cause */
+#stopped { grid-template-columns: minmax(0, 1fr); }
+.stopped-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sb-space-3); }
+.stopped-list > li + li { border-block-start: 1px solid var(--sb-grid); padding-block-start: var(--sb-space-3); }
+.stopped-toggle { width: 100%; min-height: var(--sb-hit); padding: var(--sb-space-2); display: flex; align-items: center; gap: var(--sb-space-2); text-align: start; border: 0; border-radius: var(--sb-radius-control); color: var(--sb-ink); background: var(--sb-surface-2); font: inherit; cursor: pointer; }
+.stopped-toggle:hover, .stopped-toggle[aria-expanded="true"] { background: var(--sb-surface-3); }
+.stopped-chevron { margin-inline-start: auto; flex: none; transition: transform var(--sb-dur) var(--sb-ease); }
+.stopped-toggle[aria-expanded="true"] .stopped-chevron { transform: rotate(180deg); }
+.stopped-code-box { display: grid; gap: var(--sb-space-1); min-width: 0; }
+.stopped-code { overflow-x: auto; white-space: nowrap; font-weight: var(--sb-stopped-fw); }
+.stopped-measures { display: grid; gap: var(--sb-space-2) var(--sb-space-3); margin: var(--sb-space-2) 0 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sb-stopped-measure-min)), 1fr)); }
+.stopped-measures dt { color: var(--sb-ink-2); font-size: var(--sb-fs-sm); }
+.stopped-measures dd { margin: 0; }
+.stopped-details { padding: var(--sb-space-3) var(--sb-space-2); }
+.stopped-details[hidden] { display: none; }
+.stopped-issues { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sb-space-3) var(--sb-space-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--sb-stopped-issue-min)), 1fr)); }
+.stopped-issues li { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sb-space-1); min-width: 0; }
+.stopped-issues .identifier { white-space: nowrap; font-weight: var(--sb-stopped-fw); }
+.stopped-issues .issue-title { overflow-x: auto; }

@@ -19,6 +19,7 @@
   --sb-radius-card: 16px; --sb-radius-inner: 11px; --sb-radius-control: 7px; --sb-radius-pill: 999px; --sb-hit: 44px;
   --sb-fs-sm: 14px; --sb-fs-md: 16px; --sb-fs-lg: 20px; --sb-fs-xl: 26px; --sb-fs-hero: 40px;
   --sb-ease: cubic-bezier(.65, 0, .35, 1); --sb-dur: 180ms; --sb-sticky-h: 56px;
+  --sb-stopped-fw: 650; --sb-stopped-measure-min: 14ch; --sb-stopped-issue-min: 30ch;
 }
 @media (prefers-color-scheme: dark) {
   :root {
