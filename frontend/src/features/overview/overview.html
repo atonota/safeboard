@@ -1,0 +1,87 @@
+  <div id="errors"></div>
+
+  <div class="grid g-hero" id="genel">
+    <section class="card" aria-labelledby="h-open">
+      <div class="card-head"><div><h2 id="h-open">Bitmemiş iş</h2><p class="sub">İşlerin şu an hangi durumda olduğunu gösterir.</p></div>
+        <a class="btn ghost" href="http://127.0.0.1:3100/AJA/issues" target="_blank" rel="noopener">Paperclip'te aç</a></div>
+      <div class="hero-line"><span class="hero-num num" id="open">–</span><span id="delta"></span></div>
+      <div class="stack" id="stack" role="img"></div>
+      <div class="legend" id="legend"></div>
+    </section>
+    <section class="card" aria-labelledby="h-kpi">
+      <div class="card-head"><div><h2 id="h-kpi">Bugün</h2><p class="sub">Takımların bugünkü hızı ve bilgisayarın durumu.</p></div></div>
+      <div class="kpis" id="kpis"></div>
+    </section>
+  </div>
+
+  <section class="card bd" aria-labelledby="h-bd" id="akis">
+    <div class="card-head">
+      <div><h2 id="h-bd">Sprint burndown</h2><p class="sub" id="bd-when">Sprint yükleniyor.</p></div>
+      <div class="seg" role="group" aria-label="Burndown takımı" id="bd-teams"></div>
+    </div>
+    <div class="bd-stats" id="bd-stats"></div>
+    <div class="series-key">
+      <span><i class="ln" style="background:var(--sb-series-1)"></i>Kalan iş</span>
+      <span><i class="ln dash"></i>İdeal çizgi, bugünkü kapsama göre</span>
+      <span><i class="ln" style="background:var(--sb-muted)"></i>Sprint kapsamı</span>
+      <span><i style="background:var(--sb-series-3)"></i>O gün biten</span>
+      <span><i style="background:var(--sb-series-2)"></i>O gün eklenen</span>
+    </div>
+    <div class="chart bd-chart" id="bd-chart"></div>
+    <p class="bd-verdict" id="bd-verdict"></p>
+    <details class="bd-more">
+      <summary>Günlük tablo ve sprint takvimi</summary>
+      <div class="bd-more-in">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Burndown günlük tablo"><table class="bd-table"><thead><tr><th>Gün</th><th class="n">Kapsam</th><th class="n">Kalan</th><th class="n">İdeal</th><th class="n">Biten</th><th class="n">Eklenen</th><th class="n">Çıkarılan</th></tr></thead><tbody id="bd-rows"></tbody></table></div>
+        <form class="bd-form" id="bd-form">
+          <p class="sub">Paperclip'te sprint kaydı yok. Takvimi PO ya da RTE buradan belirler. Burndown bu takvimle hesaplanır.</p>
+          <label>Sprint adı<input name="name" required maxlength="60"></label>
+          <label>Başlangıç günü<input name="start" type="date" required></label>
+          <label>Bitiş günü<input name="end" type="date" required></label>
+          <button class="btn" type="submit">Takvimi kaydet</button>
+          <p class="sub" id="bd-form-msg" role="status"></p>
+        </form>
+      </div>
+    </details>
+  </section>
+
+  <section aria-labelledby="h-pr" class="grid" style="gap:var(--sb-space-3)" id="pr">
+    <h2 id="h-pr">PR akışı</h2>
+    <div class="grid g-2" id="repos"></div>
+  </section>
+
+  <div class="grid g-wide" id="engeller">
+    <section class="card" aria-labelledby="h-block">
+      <div class="card-head"><div><h2 id="h-block">Engel kökleri</h2><p class="sub">Sağdaki sayı, o işi bekleyen iş sayısıdır. İşin adına tıklayınca Paperclip'te açılır.</p></div></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Engel kökleri listesi"><div class="rows" id="blocked"></div></div>
+    </section>
+    <section class="card" aria-labelledby="h-recent">
+      <div class="card-head"><div><h2 id="h-recent">Son biten işler</h2></div></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Son biten işler listesi"><ol class="timeline" id="recent"></ol></div>
+    </section>
+  </div>
+
+  <section class="card" aria-labelledby="h-load" id="yuk">
+    <div class="card-head"><div><h2 id="h-load">İş yükü</h2><p class="sub">Her ajanın elindeki bitmemiş iş. Nokta, ajanın şu anki durumunu gösterir.</p></div></div>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Takım seçimi" id="teams"></div>
+      <div class="seg" role="group" aria-label="Sıralama" id="sorts"></div>
+      <label class="sr" for="q">Ajan ara</label>
+      <input class="search" id="q" type="search" placeholder="Ajan ara" autocomplete="off">
+    </div>
+    <div class="series-key" id="load-key"></div>
+    <div class="scroll" tabindex="0" role="region" aria-label="İş yükü listesi"><div class="rows" id="load"></div></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-umbrella" id="umbrella">
+    <div>
+      <div class="card-head"><h2 id="h-umbrella">Şemsiye işlerin koşuları</h2></div>
+      <div id="umbrella-warning" role="status"></div>
+    </div>
+    <p class="sub" id="umbrella-status" role="status">Pano koşu bilgilerini okuyor.</p>
+    <div id="umbrella-results"></div>
+    <footer class="sub">
+      <p id="umbrella-period" hidden></p>
+      <p>Gün sınırı UTC saatine göredir.</p>
+    </footer>
+  </section>
