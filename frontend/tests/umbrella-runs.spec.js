@@ -45,15 +45,24 @@ test("shows the seven measures and opens details with the keyboard", async ({ pa
   const { section } = await openBoard(page);
   await expect(section.getByText("yüzde 18", { exact: true })).toBeVisible();
   await expect(section.getByText("Koşu yok", { exact: true })).toBeVisible();
-  for (const [label, value] of [
+  const { width } = page.viewportSize();
+  const metrics = [
     ["Bugünkü koşu", "42"], ["Toplam koşu", "665"], ["Bağlı iş durdu uyarısı", "61"],
     ["Yeni sonuç üretti", "118"], ["Yalnız yorum yazdı", "500"], ["Koşu bitmedi", "47"],
     ["Yeni sonuç oranı", "yüzde 18"],
-  ]) {
-    const measure = section.locator("dl > div").filter({ has: page.getByText(label, { exact: true }) }).first();
-    await expect(measure.locator("dd")).toHaveText(value);
+  ];
+  const issueButton = page.getByRole("button", { name: /AJA-1234/ });
+  const button = section.locator(issueButton);
+  if (width >= 768) {
+    const table = section.getByRole("table");
+    const row = table.getByRole("row").filter({ has: issueButton });
+    await expect(table.getByRole("columnheader")).toHaveText(["Şemsiye iş", ...metrics.map(([label]) => label)]);
+    await expect(row.getByRole("cell")).toHaveText(metrics.map(([, value]) => value));
+  } else {
+    const row = section.getByRole("listitem").filter({ has: issueButton });
+    await expect(row.locator("dt")).toHaveText(metrics.map(([label]) => label));
+    await expect(row.locator("dd")).toHaveText(metrics.map(([, value]) => value));
   }
-  const button = section.getByRole("button", { name: /AJA-1234/ });
   await button.focus();
   await page.keyboard.press("Shift+Tab");
   await page.keyboard.press("Tab");
@@ -72,7 +81,6 @@ test("shows the seven measures and opens details with the keyboard", async ({ pa
   await expect(section.getByText("Gün sınırı UTC saatine göredir.")).toBeVisible();
   await expect(section.locator("footer")).toContainText("28 Kasım 2026 Cumartesi");
   await expect(section.locator("footer")).toContainText("23:59");
-  const { width } = page.viewportSize();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   await expectReadable(section);
   await section.screenshot({ path: info.outputPath(`umbrella-runs-${width}.png`) });
