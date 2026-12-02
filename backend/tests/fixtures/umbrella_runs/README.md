@@ -15,12 +15,12 @@ Bu klasörde hesap kodu yoktur. Hesap kodunu sonraki iş yazar ve bu veriyle den
 | `issues.json` | Sahte işler. Alt iş, üst işini `parentId` alanında tutar. |
 | `runs.json` | Sahte koşular. |
 | `activity.json` | Koşuların ve bir kullanıcının bıraktığı izler. |
-| `cases.json` | On üç durumun hangi kayıtları kullandığını gösterir. |
+| `cases.json` | On yedi durumun hangi kayıtları kullandığını gösterir. |
 | `expected.json` | Beklenen sonuçlar. |
 
 Testi `backend/tests/test_umbrella_runs_fixtures.py` dosyası koşar.
 
-## On üç durum
+## On yedi durum
 
 | No | Durum neyi dener? | Beklenen sonuç |
 | --- | --- | --- |
@@ -28,7 +28,7 @@ Testi `backend/tests/test_umbrella_runs_fixtures.py` dosyası koşar.
 | 2 | Koşunun başlama anı `+03:00` saat farkıyla yazılmıştır. | Koşu yazılı güne değil, bir önceki UTC gününe sayılır. |
 | 3 | Koşu hiç başlamadan iptal olmuştur. | Gün kaydın açılma anından bulunur. Grup "Koşu bitmedi" olur. |
 | 4 | Koşuların nedeni farklıdır, iki koşunun nedeni kayıtlı değildir. | Her neden ayrı sayılır. Nedensiz koşu `noReason` sayısına girer. |
-| 5 | Koşular yeni alt iş açar, işin durumunu değiştirir ve belge yazar. | Beş koşunun hepsi "Yeni sonuç üretti" grubuna girer. |
+| 5 | Koşular yeni alt iş açar, işin durumunu değiştirir ve belge yazar. | Dört koşunun hepsi "Yeni sonuç üretti" grubuna girer. |
 | 6 | Bir koşu yalnız yorum yazar, bir koşu hiç iz bırakmaz. | İki koşu da "Yalnız yorum yazdı" grubuna girer. |
 | 7 | Bir koşu hata verir, bir koşu iptal olur, bir koşu zaman aşımına uğrar. | Üç koşu da "Koşu bitmedi" grubuna girer. |
 | 8 | Hata veren koşu yeni alt iş açmıştır. | Koşu yine "Koşu bitmedi" grubuna girer. |
@@ -37,20 +37,24 @@ Testi `backend/tests/test_umbrella_runs_fixtures.py` dosyası koşar.
 | 11 | İşin alt işi yoktur ama koşusu vardır. | İş listeye girmez. Koşu sayılmaz. |
 | 12 | Kullanıcı, koşuyla aynı dakikada işin durumunu değiştirir. | İz koşuya sayılmaz. Koşu "Yalnız yorum yazdı" grubunda kalır. |
 | 13 | Alt işin kendi koşusu alt işin durumunu değiştirir. | Koşu şemsiye işe sayılmaz. |
+| 14 | Koşu işi alır ve iş in_progress durumunda kalır. | Koşu yeni sonuç üretmiş sayılmaz. |
+| 15 | Paperclip işi iz bırakmadan in_progress yapar. Koşu işi blocked durumuna döndürür. | Koşu yeni sonuç üretmiş sayılmaz. |
+| 16 | Paperclip işi alırken iz yazar. Koşu işi blocked durumuna döndürür. | Koşu yeni sonuç üretmiş sayılmaz. |
+| 17 | Koşu işi done durumuna geçirir. İz yalnız details.status alanını taşır. | Koşu yeni sonuç üretmiş sayılır. |
 
 ## Sahte işler
 
 | İş | Ne için var? | Beklenen sonuç |
 | --- | --- | --- |
 | `issue-u1` | Gün kurallarını dener. | 4 koşu, 0 yeni sonuç, oran yüzde 0. |
-| `issue-u2` | Nedenleri ve izleri dener. | 8 koşu, 5 yeni sonuç, oran yüzde 63. |
-| `issue-u3` | Bitmeyen ve bekleyen koşuları dener. | 5 koşu, 1 yeni sonuç, oran yüzde 20. |
+| `issue-u2` | Nedenleri ve izleri dener. | 8 koşu, 4 yeni sonuç, oran yüzde 50. |
+| `issue-u3` | Bitmeyen ve bekleyen koşuları dener. | 8 koşu, 2 yeni sonuç, oran yüzde 25. |
 | `issue-u4` | Hiç koşusu olmayan şemsiye iştir. | 0 koşu, oran boş değer. |
 | `issue-n1` | Alt işi olmayan iştir. | Listeye girmez. |
 
 `issue-u4` işinin tek alt işi iptal olmuştur. İş yine şemsiye iştir. Alt işin durumu önemli değildir.
 
-`issue-u2` işinde oran 5 bölü 8, yani yüzde 62,5 çıkar. Yarım değer yukarı yuvarlanır ve yüzde 63 olur. Python'un `round()` işlevi bu değeri 62 yapar. Hesap kodu `round()` kullanırsa bu veri hatayı yakalar.
+Oran örneklerinde 5 bölü 8, yüzde 62,5 eder. Hesap yarım değeri yukarı yuvarlar. Sonuç yüzde 63 olur.
 
 ## Kayıt alanları
 
@@ -72,13 +76,17 @@ Nedeni kayıtlı olmayan iki koşu vardır. `run-u2-noreason` koşusunda `wakeRe
 - `entityId` alanı izin bağlı olduğu işi verir.
 - `action` alanı izin türüdür.
 
-Üç iz türü yeni sonuç sayılır.
+Aşağıdaki izler yeni sonuç bulmak için kullanılır.
 
 | `action` değeri | Hangi koşulda yeni sonuçtur? |
 | --- | --- |
 | `issue.created` | Açılan işin `parentId` alanı şemsiye işi gösterirse. |
-| `issue.updated` | İz şemsiye işe bağlıysa ve `details.changes.status` alanı varsa. |
-| `issue.document_created` | İz şemsiye işe bağlıysa. |
+| `issue.updated` | Koşunun bıraktığı son durum, koşudan önceki durumdan farklıysa. Son durum `in_progress` ise iz sonuç sayılmaz. |
+| `issue.document_created` veya `issue.document_updated` | İz şemsiye işe bağlıysa. |
+| `issue.checked_out` | İz durum geçmişine girer. Koşu sonunda işin durumu değişmişse sonuç sayılır. |
+
+`missingPriorStatusCount` alanı, önceki durumu bulunamayan başarılı koşuları sayar.
+Koşu belge yazmış veya alt iş açmış olsa da bu sayıya girer.
 
 `issue.comment_added` izi yeni sonuç sayılmaz.
 

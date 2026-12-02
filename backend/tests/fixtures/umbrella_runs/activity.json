@@ -259,11 +259,11 @@
     "runId": "run-u3-ok",
     "details": {
       "identifier": "ORN-300",
-      "status": "in_progress",
+      "status": "done",
       "changes": {
         "status": {
           "from": "todo",
-          "to": "in_progress"
+          "to": "done"
         }
       },
       "_previous": {
@@ -287,5 +287,160 @@
       "bodySnippet": "Örnek yorum."
     },
     "createdAt": "2026-01-22T09:03:00.000Z"
+  },
+  {
+    "id": "act-issue-u1-created",
+    "actorType": "agent",
+    "actorId": "agent-ornek-1",
+    "action": "issue.created",
+    "entityType": "issue",
+    "entityId": "issue-u1",
+    "agentId": "agent-ornek-1",
+    "runId": null,
+    "details": {
+      "status": "todo"
+    },
+    "createdAt": "2026-01-09T08:00:00.000Z"
+  },
+  {
+    "id": "act-issue-u2-created",
+    "actorType": "agent",
+    "actorId": "agent-ornek-1",
+    "action": "issue.created",
+    "entityType": "issue",
+    "entityId": "issue-u2",
+    "agentId": "agent-ornek-1",
+    "runId": null,
+    "details": {
+      "status": "blocked"
+    },
+    "createdAt": "2026-01-14T08:00:00.000Z"
+  },
+  {
+    "id": "act-issue-u3-created",
+    "actorType": "agent",
+    "actorId": "agent-ornek-1",
+    "action": "issue.created",
+    "entityType": "issue",
+    "entityId": "issue-u3",
+    "agentId": "agent-ornek-1",
+    "runId": null,
+    "details": {
+      "status": "todo"
+    },
+    "createdAt": "2026-01-19T08:00:00.000Z"
+  },
+  {
+    "id": "act-u3-return-before",
+    "actorType": "agent",
+    "actorId": "agent-ornek-1",
+    "action": "issue.updated",
+    "entityType": "issue",
+    "entityId": "issue-u3",
+    "agentId": "agent-ornek-1",
+    "runId": null,
+    "details": {
+      "status": "blocked"
+    },
+    "createdAt": "2026-01-22T14:59:00.000Z"
+  },
+  {
+    "id": "act-u3-return-after",
+    "actorType": "agent",
+    "actorId": "agent-ornek-1",
+    "action": "issue.updated",
+    "entityType": "issue",
+    "entityId": "issue-u3",
+    "agentId": "agent-ornek-1",
+    "runId": "run-u3-return",
+    "details": {
+      "status": "blocked",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "blocked"
+        }
+      }
+    },
+    "createdAt": "2026-01-22T15:02:00.000Z"
+  },
+  {
+    "id": "act-u3-same-before",
+    "actorType": "agent",
+    "actorId": "agent-ornek-1",
+    "action": "issue.updated",
+    "entityType": "issue",
+    "entityId": "issue-u3",
+    "agentId": "agent-ornek-1",
+    "runId": null,
+    "details": {
+      "status": "blocked"
+    },
+    "createdAt": "2026-01-22T15:59:00.000Z"
+  },
+  {
+    "id": "act-u3-same-checkout",
+    "actorType": "agent",
+    "actorId": "agent-ornek-1",
+    "action": "issue.checked_out",
+    "entityType": "issue",
+    "entityId": "issue-u3",
+    "agentId": "agent-ornek-1",
+    "runId": "run-u3-same",
+    "details": {
+      "status": "in_progress",
+      "_previous": {
+        "status": "blocked"
+      }
+    },
+    "createdAt": "2026-01-22T16:01:00.000Z"
+  },
+  {
+    "id": "act-u3-same-after",
+    "actorType": "agent",
+    "actorId": "agent-ornek-1",
+    "action": "issue.updated",
+    "entityType": "issue",
+    "entityId": "issue-u3",
+    "agentId": "agent-ornek-1",
+    "runId": "run-u3-same",
+    "details": {
+      "status": "blocked",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "blocked"
+        }
+      }
+    },
+    "createdAt": "2026-01-22T16:02:00.000Z"
+  },
+  {
+    "id": "act-u3-done-before",
+    "actorType": "agent",
+    "actorId": "agent-ornek-1",
+    "action": "issue.updated",
+    "entityType": "issue",
+    "entityId": "issue-u3",
+    "agentId": "agent-ornek-1",
+    "runId": null,
+    "details": {
+      "status": "in_progress"
+    },
+    "createdAt": "2026-01-22T16:59:00.000Z"
+  },
+  {
+    "id": "act-u3-done-after",
+    "actorType": "agent",
+    "actorId": "agent-ornek-1",
+    "action": "issue.updated",
+    "entityType": "issue",
+    "entityId": "issue-u3",
+    "agentId": "agent-ornek-1",
+    "runId": "run-u3-done",
+    "details": {
+      "status": "done"
+    },
+    "createdAt": "2026-01-22T17:02:00.000Z"
   }
 ]
