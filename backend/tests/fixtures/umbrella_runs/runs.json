@@ -1,0 +1,385 @@
+[
+  {
+    "id": "run-u1-2359",
+    "agentId": "agent-ornek-1",
+    "issueId": "issue-u1",
+    "invocationSource": "assignment",
+    "status": "succeeded",
+    "errorCode": null,
+    "createdAt": "2026-01-10T23:59:50.000Z",
+    "startedAt": "2026-01-10T23:59:59.000Z",
+    "finishedAt": "2026-01-11T00:04:00.000Z",
+    "updatedAt": "2026-01-11T00:04:00.000Z",
+    "contextSnapshot": {
+      "issueId": "issue-u1",
+      "wakeReason": "issue_assigned"
+    }
+  },
+  {
+    "id": "run-u1-0000",
+    "agentId": "agent-ornek-1",
+    "issueId": "issue-u1",
+    "invocationSource": "automation",
+    "status": "succeeded",
+    "errorCode": null,
+    "createdAt": "2026-01-10T23:59:58.000Z",
+    "startedAt": "2026-01-11T00:00:00.000Z",
+    "finishedAt": "2026-01-11T00:05:00.000Z",
+    "updatedAt": "2026-01-11T00:05:00.000Z",
+    "contextSnapshot": {
+      "issueId": "issue-u1",
+      "wakeReason": "issue_commented"
+    }
+  },
+  {
+    "id": "run-u1-offset",
+    "agentId": "agent-ornek-1",
+    "issueId": "issue-u1",
+    "invocationSource": "automation",
+    "status": "succeeded",
+    "errorCode": null,
+    "createdAt": "2026-01-12T01:29:50.000+03:00",
+    "startedAt": "2026-01-12T01:30:00.000+03:00",
+    "finishedAt": "2026-01-12T01:35:00.000+03:00",
+    "updatedAt": "2026-01-12T01:35:00.000+03:00",
+    "contextSnapshot": {
+      "issueId": "issue-u1",
+      "wakeReason": "issue_commented"
+    }
+  },
+  {
+    "id": "run-u1-never",
+    "agentId": "agent-ornek-1",
+    "issueId": "issue-u1",
+    "invocationSource": "assignment",
+    "status": "cancelled",
+    "errorCode": "issue_reassigned",
+    "createdAt": "2026-01-12T08:00:00.000Z",
+    "startedAt": null,
+    "finishedAt": "2026-01-12T08:00:01.000Z",
+    "updatedAt": "2026-01-12T08:00:01.000Z",
+    "contextSnapshot": {
+      "issueId": "issue-u1",
+      "wakeReason": "issue_assigned"
+    }
+  },
+  {
+    "id": "run-u2-newchild",
+    "agentId": "agent-ornek-1",
+    "issueId": "issue-u2",
+    "invocationSource": "automation",
+    "status": "succeeded",
+    "errorCode": null,
+    "createdAt": "2026-01-15T09:00:00.000Z",
+    "startedAt": "2026-01-15T09:00:05.000Z",
+    "finishedAt": "2026-01-15T09:05:00.000Z",
+    "updatedAt": "2026-01-15T09:05:00.000Z",
+    "contextSnapshot": {
+      "issueId": "issue-u2",
+      "wakeReason": "issue_blocker_stalled"
+    }
+  },
+  {
+    "id": "run-u2-status",
+    "agentId": "agent-ornek-1",
+    "issueId": "issue-u2",
+    "invocationSource": "automation",
+    "status": "succeeded",
+    "errorCode": null,
+    "createdAt": "2026-01-15T10:00:00.000Z",
+    "startedAt": "2026-01-15T10:00:05.000Z",
+    "finishedAt": "2026-01-15T10:05:00.000Z",
+    "updatedAt": "2026-01-15T10:05:00.000Z",
+    "contextSnapshot": {
+      "issueId": "issue-u2",
+      "wakeReason": "issue_blocker_stalled"
+    }
+  },
+  {
+    "id": "run-u2-doc",
+    "agentId": "agent-ornek-1",
+    "issueId": "issue-u2",
+    "invocationSource": "assignment",
+    "status": "succeeded",
+    "errorCode": null,
+    "createdAt": "2026-01-15T11:00:00.000Z",
+    "startedAt": "2026-01-15T11:00:05.000Z",
+    "finishedAt": "2026-01-15T11:05:00.000Z",
+    "updatedAt": "2026-01-15T11:05:00.000Z",
+    "contextSnapshot": {
+      "issueId": "issue-u2",
+      "wakeReason": "issue_assigned"
+    }
+  },
+  {
+    "id": "run-u2-newchild-2",
+    "agentId": "agent-ornek-1",
+    "issueId": "issue-u2",
+    "invocationSource": "assignment",
+    "status": "succeeded",
+    "errorCode": null,
+    "createdAt": "2026-01-15T12:00:00.000Z",
+    "startedAt": "2026-01-15T12:00:05.000Z",
+    "finishedAt": "2026-01-15T12:05:00.000Z",
+    "updatedAt": "2026-01-15T12:05:00.000Z",
+    "contextSnapshot": {
+      "issueId": "issue-u2",
+      "wakeReason": "issue_assigned"
+    }
+  },
+  {
+    "id": "run-u2-status-2",
+    "agentId": "agent-ornek-1",
+    "issueId": "issue-u2",
+    "invocationSource": "automation",
+    "status": "succeeded",
+    "errorCode": null,
+    "createdAt": "2026-01-16T08:00:00.000Z",
+    "startedAt": "2026-01-16T08:00:05.000Z",
+    "finishedAt": "2026-01-16T08:05:00.000Z",
+    "updatedAt": "2026-01-16T08:05:00.000Z",
+    "contextSnapshot": {
+      "issueId": "issue-u2",
+      "wakeReason": "issue_commented"
+    }
+  },
+  {
+    "id": "run-u2-comment",
+    "agentId": "agent-ornek-1",
+    "issueId": "issue-u2",
+    "invocationSource": "automation",
+    "status": "succeeded",
+    "errorCode": null,
+    "createdAt": "2026-01-16T09:02:00.000Z",
+    "startedAt": "2026-01-16T09:02:05.000Z",
+    "finishedAt": "2026-01-16T09:07:00.000Z",
+    "updatedAt": "2026-01-16T09:07:00.000Z",
+    "contextSnapshot": {
+      "issueId": "issue-u2",
+      "wakeReason": "issue_commented"
+    }
+  },
+  {
+    "id": "run-u2-c1-own",
+    "agentId": "agent-ornek-2",
+    "issueId": "issue-u2-c1",
+    "invocationSource": "assignment",
+    "status": "succeeded",
+    "errorCode": null,
+    "createdAt": "2026-01-16T09:02:00.000Z",
+    "startedAt": "2026-01-16T09:02:10.000Z",
+    "finishedAt": "2026-01-16T09:06:00.000Z",
+    "updatedAt": "2026-01-16T09:06:00.000Z",
+    "contextSnapshot": {
+      "issueId": "issue-u2-c1",
+      "wakeReason": "issue_assigned"
+    }
+  },
+  {
+    "id": "run-u2-silent",
+    "agentId": "agent-ornek-1",
+    "issueId": "issue-u2",
+    "invocationSource": "automation",
+    "status": "succeeded",
+    "errorCode": null,
+    "createdAt": "2026-01-16T10:00:00.000Z",
+    "startedAt": "2026-01-16T10:00:05.000Z",
+    "finishedAt": "2026-01-16T10:05:00.000Z",
+    "updatedAt": "2026-01-16T10:05:00.000Z",
+    "contextSnapshot": {
+      "issueId": "issue-u2",
+      "wakeReason": "issue_blocker_stalled"
+    }
+  },
+  {
+    "id": "run-u2-noreason",
+    "agentId": "agent-ornek-1",
+    "issueId": "issue-u2",
+    "invocationSource": "on_demand",
+    "status": "succeeded",
+    "errorCode": null,
+    "createdAt": "2026-01-16T11:00:00.000Z",
+    "startedAt": "2026-01-16T11:00:05.000Z",
+    "finishedAt": "2026-01-16T11:05:00.000Z",
+    "updatedAt": "2026-01-16T11:05:00.000Z",
+    "contextSnapshot": {
+      "issueId": "issue-u2"
+    }
+  },
+  {
+    "id": "run-u3-failed",
+    "agentId": "agent-ornek-1",
+    "issueId": "issue-u3",
+    "invocationSource": "automation",
+    "status": "failed",
+    "errorCode": "adapter_failed",
+    "createdAt": "2026-01-20T09:00:00.000Z",
+    "startedAt": "2026-01-20T09:00:05.000Z",
+    "finishedAt": "2026-01-20T09:01:00.000Z",
+    "updatedAt": "2026-01-20T09:01:00.000Z",
+    "contextSnapshot": {
+      "issueId": "issue-u3",
+      "wakeReason": "transient_failure_retry"
+    }
+  },
+  {
+    "id": "run-u3-cancelled",
+    "agentId": "agent-ornek-1",
+    "issueId": "issue-u3",
+    "invocationSource": "automation",
+    "status": "cancelled",
+    "errorCode": "issue_reassigned",
+    "createdAt": "2026-01-20T10:00:00.000Z",
+    "startedAt": "2026-01-20T10:00:05.000Z",
+    "finishedAt": "2026-01-20T10:02:00.000Z",
+    "updatedAt": "2026-01-20T10:02:00.000Z",
+    "contextSnapshot": {
+      "issueId": "issue-u3",
+      "wakeReason": "issue_commented"
+    }
+  },
+  {
+    "id": "run-u3-timeout",
+    "agentId": "agent-ornek-1",
+    "issueId": "issue-u3",
+    "invocationSource": "automation",
+    "status": "timed_out",
+    "errorCode": null,
+    "createdAt": "2026-01-20T11:00:00.000Z",
+    "startedAt": "2026-01-20T11:00:05.000Z",
+    "finishedAt": "2026-01-20T11:30:05.000Z",
+    "updatedAt": "2026-01-20T11:30:05.000Z",
+    "contextSnapshot": {
+      "issueId": "issue-u3",
+      "wakeReason": "issue_blocker_stalled"
+    }
+  },
+  {
+    "id": "run-u3-failed-child",
+    "agentId": "agent-ornek-1",
+    "issueId": "issue-u3",
+    "invocationSource": "on_demand",
+    "status": "failed",
+    "errorCode": "adapter_failed",
+    "createdAt": "2026-01-20T12:00:00.000Z",
+    "startedAt": "2026-01-20T12:00:05.000Z",
+    "finishedAt": "2026-01-20T12:04:00.000Z",
+    "updatedAt": "2026-01-20T12:04:00.000Z",
+    "contextSnapshot": {
+      "issueId": "issue-u3",
+      "wakeReason": null
+    }
+  },
+  {
+    "id": "run-u3-ok",
+    "agentId": "agent-ornek-1",
+    "issueId": "issue-u3",
+    "invocationSource": "assignment",
+    "status": "succeeded",
+    "errorCode": null,
+    "createdAt": "2026-01-21T09:00:00.000Z",
+    "startedAt": "2026-01-21T09:00:05.000Z",
+    "finishedAt": "2026-01-21T09:05:00.000Z",
+    "updatedAt": "2026-01-21T09:05:00.000Z",
+    "contextSnapshot": {
+      "issueId": "issue-u3",
+      "wakeReason": "issue_assigned"
+    }
+  },
+  {
+    "id": "run-u3-queued",
+    "agentId": "agent-ornek-1",
+    "issueId": "issue-u3",
+    "invocationSource": "assignment",
+    "status": "queued",
+    "errorCode": null,
+    "createdAt": "2026-01-21T10:00:00.000Z",
+    "startedAt": null,
+    "finishedAt": null,
+    "updatedAt": "2026-01-21T10:00:00.000Z",
+    "contextSnapshot": {
+      "issueId": "issue-u3",
+      "wakeReason": "issue_assigned"
+    }
+  },
+  {
+    "id": "run-u3-running",
+    "agentId": "agent-ornek-1",
+    "issueId": "issue-u3",
+    "invocationSource": "assignment",
+    "status": "running",
+    "errorCode": null,
+    "createdAt": "2026-01-21T10:10:00.000Z",
+    "startedAt": "2026-01-21T10:10:05.000Z",
+    "finishedAt": null,
+    "updatedAt": "2026-01-21T10:10:05.000Z",
+    "contextSnapshot": {
+      "issueId": "issue-u3",
+      "wakeReason": "issue_assigned"
+    }
+  },
+  {
+    "id": "run-n1-own",
+    "agentId": "agent-ornek-1",
+    "issueId": "issue-n1",
+    "invocationSource": "assignment",
+    "status": "succeeded",
+    "errorCode": null,
+    "createdAt": "2026-01-22T09:00:00.000Z",
+    "startedAt": "2026-01-22T09:00:05.000Z",
+    "finishedAt": "2026-01-22T09:05:00.000Z",
+    "updatedAt": "2026-01-22T09:05:00.000Z",
+    "contextSnapshot": {
+      "issueId": "issue-n1",
+      "wakeReason": "issue_assigned"
+    }
+  },
+  {
+    "id": "run-u3-return",
+    "agentId": "agent-ornek-1",
+    "issueId": "issue-u3",
+    "invocationSource": "assignment",
+    "status": "succeeded",
+    "errorCode": null,
+    "createdAt": "2026-01-22T15:00:00.000Z",
+    "startedAt": "2026-01-22T15:00:00.000Z",
+    "finishedAt": "2026-01-22T15:10:00.000Z",
+    "updatedAt": "2026-01-22T15:10:00.000Z",
+    "contextSnapshot": {
+      "issueId": "issue-u3",
+      "wakeReason": "issue_assigned"
+    }
+  },
+  {
+    "id": "run-u3-same",
+    "agentId": "agent-ornek-1",
+    "issueId": "issue-u3",
+    "invocationSource": "assignment",
+    "status": "succeeded",
+    "errorCode": null,
+    "createdAt": "2026-01-22T16:00:00.000Z",
+    "startedAt": "2026-01-22T16:00:00.000Z",
+    "finishedAt": "2026-01-22T16:10:00.000Z",
+    "updatedAt": "2026-01-22T16:10:00.000Z",
+    "contextSnapshot": {
+      "issueId": "issue-u3",
+      "wakeReason": "issue_assigned"
+    }
+  },
+  {
+    "id": "run-u3-done",
+    "agentId": "agent-ornek-1",
+    "issueId": "issue-u3",
+    "invocationSource": "assignment",
+    "status": "succeeded",
+    "errorCode": null,
+    "createdAt": "2026-01-22T17:00:00.000Z",
+    "startedAt": "2026-01-22T17:00:00.000Z",
+    "finishedAt": "2026-01-22T17:10:00.000Z",
+    "updatedAt": "2026-01-22T17:10:00.000Z",
+    "contextSnapshot": {
+      "issueId": "issue-u3",
+      "wakeReason": "issue_assigned"
+    }
+  }
+]

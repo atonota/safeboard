@@ -1,0 +1,383 @@
+{
+  "umbrellas": [
+    {
+      "issueId": "issue-u1",
+      "identifier": "ORN-100",
+      "days": {
+        "2026-01-10": 1,
+        "2026-01-11": 2,
+        "2026-01-12": 1
+      },
+      "reasons": {
+        "issue_assigned": 2,
+        "issue_commented": 2
+      },
+      "noReason": 0,
+      "groups": {
+        "notFinished": 1,
+        "newResult": 0,
+        "commentOnly": 3
+      },
+      "total": 4,
+      "ratePercent": 0,
+      "missingPriorStatusCount": 0
+    },
+    {
+      "issueId": "issue-u2",
+      "identifier": "ORN-200",
+      "days": {
+        "2026-01-15": 4,
+        "2026-01-16": 4
+      },
+      "reasons": {
+        "issue_blocker_stalled": 3,
+        "issue_assigned": 2,
+        "issue_commented": 2
+      },
+      "noReason": 1,
+      "groups": {
+        "notFinished": 0,
+        "newResult": 4,
+        "commentOnly": 4
+      },
+      "total": 8,
+      "ratePercent": 50,
+      "missingPriorStatusCount": 0
+    },
+    {
+      "issueId": "issue-u3",
+      "identifier": "ORN-300",
+      "days": {
+        "2026-01-20": 4,
+        "2026-01-21": 1,
+        "2026-01-22": 3
+      },
+      "reasons": {
+        "transient_failure_retry": 1,
+        "issue_commented": 1,
+        "issue_blocker_stalled": 1,
+        "issue_assigned": 4
+      },
+      "noReason": 1,
+      "groups": {
+        "notFinished": 4,
+        "newResult": 2,
+        "commentOnly": 2
+      },
+      "total": 8,
+      "ratePercent": 25,
+      "missingPriorStatusCount": 0
+    },
+    {
+      "issueId": "issue-u4",
+      "identifier": "ORN-400",
+      "days": {},
+      "reasons": {},
+      "noReason": 0,
+      "groups": {
+        "notFinished": 0,
+        "newResult": 0,
+        "commentOnly": 0
+      },
+      "total": 0,
+      "ratePercent": null,
+      "missingPriorStatusCount": 0
+    }
+  ],
+  "notUmbrella": [
+    "issue-u1-c1",
+    "issue-u2-c1",
+    "issue-u2-c2",
+    "issue-u2-c3",
+    "issue-u3-c1",
+    "issue-u3-c2",
+    "issue-u4-c1",
+    "issue-n1"
+  ],
+  "runs": [
+    {
+      "id": "run-u1-2359",
+      "issueId": "issue-u1",
+      "counted": true,
+      "why": null,
+      "day": "2026-01-10",
+      "reason": "issue_assigned",
+      "group": "commentOnly",
+      "traces": []
+    },
+    {
+      "id": "run-u1-0000",
+      "issueId": "issue-u1",
+      "counted": true,
+      "why": null,
+      "day": "2026-01-11",
+      "reason": "issue_commented",
+      "group": "commentOnly",
+      "traces": []
+    },
+    {
+      "id": "run-u1-offset",
+      "issueId": "issue-u1",
+      "counted": true,
+      "why": null,
+      "day": "2026-01-11",
+      "reason": "issue_commented",
+      "group": "commentOnly",
+      "traces": []
+    },
+    {
+      "id": "run-u1-never",
+      "issueId": "issue-u1",
+      "counted": true,
+      "why": null,
+      "day": "2026-01-12",
+      "reason": "issue_assigned",
+      "group": "notFinished",
+      "traces": []
+    },
+    {
+      "id": "run-u2-newchild",
+      "issueId": "issue-u2",
+      "counted": true,
+      "why": null,
+      "day": "2026-01-15",
+      "reason": "issue_blocker_stalled",
+      "group": "newResult",
+      "traces": [
+        "act-u2-newchild-created"
+      ]
+    },
+    {
+      "id": "run-u2-status",
+      "issueId": "issue-u2",
+      "counted": true,
+      "why": null,
+      "day": "2026-01-15",
+      "reason": "issue_blocker_stalled",
+      "group": "commentOnly",
+      "traces": []
+    },
+    {
+      "id": "run-u2-doc",
+      "issueId": "issue-u2",
+      "counted": true,
+      "why": null,
+      "day": "2026-01-15",
+      "reason": "issue_assigned",
+      "group": "newResult",
+      "traces": [
+        "act-u2-doc-written"
+      ]
+    },
+    {
+      "id": "run-u2-newchild-2",
+      "issueId": "issue-u2",
+      "counted": true,
+      "why": null,
+      "day": "2026-01-15",
+      "reason": "issue_assigned",
+      "group": "newResult",
+      "traces": [
+        "act-u2-newchild-2-created"
+      ]
+    },
+    {
+      "id": "run-u2-status-2",
+      "issueId": "issue-u2",
+      "counted": true,
+      "why": null,
+      "day": "2026-01-16",
+      "reason": "issue_commented",
+      "group": "newResult",
+      "traces": [
+        "act-u2-status-2-changed"
+      ]
+    },
+    {
+      "id": "run-u2-comment",
+      "issueId": "issue-u2",
+      "counted": true,
+      "why": null,
+      "day": "2026-01-16",
+      "reason": "issue_commented",
+      "group": "commentOnly",
+      "traces": []
+    },
+    {
+      "id": "run-u2-c1-own",
+      "issueId": "issue-u2-c1",
+      "counted": false,
+      "why": "issue_not_umbrella",
+      "day": "2026-01-16",
+      "reason": "issue_assigned",
+      "group": null,
+      "traces": []
+    },
+    {
+      "id": "run-u2-silent",
+      "issueId": "issue-u2",
+      "counted": true,
+      "why": null,
+      "day": "2026-01-16",
+      "reason": "issue_blocker_stalled",
+      "group": "commentOnly",
+      "traces": []
+    },
+    {
+      "id": "run-u2-noreason",
+      "issueId": "issue-u2",
+      "counted": true,
+      "why": null,
+      "day": "2026-01-16",
+      "reason": null,
+      "group": "commentOnly",
+      "traces": []
+    },
+    {
+      "id": "run-u3-failed",
+      "issueId": "issue-u3",
+      "counted": true,
+      "why": null,
+      "day": "2026-01-20",
+      "reason": "transient_failure_retry",
+      "group": "notFinished",
+      "traces": []
+    },
+    {
+      "id": "run-u3-cancelled",
+      "issueId": "issue-u3",
+      "counted": true,
+      "why": null,
+      "day": "2026-01-20",
+      "reason": "issue_commented",
+      "group": "notFinished",
+      "traces": []
+    },
+    {
+      "id": "run-u3-timeout",
+      "issueId": "issue-u3",
+      "counted": true,
+      "why": null,
+      "day": "2026-01-20",
+      "reason": "issue_blocker_stalled",
+      "group": "notFinished",
+      "traces": []
+    },
+    {
+      "id": "run-u3-failed-child",
+      "issueId": "issue-u3",
+      "counted": true,
+      "why": null,
+      "day": "2026-01-20",
+      "reason": null,
+      "group": "notFinished",
+      "traces": []
+    },
+    {
+      "id": "run-u3-ok",
+      "issueId": "issue-u3",
+      "counted": true,
+      "why": null,
+      "day": "2026-01-21",
+      "reason": "issue_assigned",
+      "group": "newResult",
+      "traces": [
+        "act-u3-ok-status"
+      ]
+    },
+    {
+      "id": "run-u3-queued",
+      "issueId": "issue-u3",
+      "counted": false,
+      "why": "run_not_finished",
+      "day": "2026-01-21",
+      "reason": "issue_assigned",
+      "group": null,
+      "traces": []
+    },
+    {
+      "id": "run-u3-running",
+      "issueId": "issue-u3",
+      "counted": false,
+      "why": "run_not_finished",
+      "day": "2026-01-21",
+      "reason": "issue_assigned",
+      "group": null,
+      "traces": []
+    },
+    {
+      "id": "run-n1-own",
+      "issueId": "issue-n1",
+      "counted": false,
+      "why": "issue_not_umbrella",
+      "day": "2026-01-22",
+      "reason": "issue_assigned",
+      "group": null,
+      "traces": []
+    },
+    {
+      "id": "run-u3-return",
+      "issueId": "issue-u3",
+      "counted": true,
+      "why": null,
+      "day": "2026-01-22",
+      "reason": "issue_assigned",
+      "group": "commentOnly",
+      "traces": []
+    },
+    {
+      "id": "run-u3-same",
+      "issueId": "issue-u3",
+      "counted": true,
+      "why": null,
+      "day": "2026-01-22",
+      "reason": "issue_assigned",
+      "group": "commentOnly",
+      "traces": []
+    },
+    {
+      "id": "run-u3-done",
+      "issueId": "issue-u3",
+      "counted": true,
+      "why": null,
+      "day": "2026-01-22",
+      "reason": "issue_assigned",
+      "group": "newResult",
+      "traces": [
+        "act-u3-done-after"
+      ]
+    }
+  ],
+  "rateExamples": [
+    {
+      "newResult": 118,
+      "total": 665,
+      "ratePercent": 18
+    },
+    {
+      "newResult": 1,
+      "total": 8,
+      "ratePercent": 13
+    },
+    {
+      "newResult": 5,
+      "total": 8,
+      "ratePercent": 63
+    },
+    {
+      "newResult": 0,
+      "total": 5,
+      "ratePercent": 0
+    },
+    {
+      "newResult": 5,
+      "total": 5,
+      "ratePercent": 100
+    },
+    {
+      "newResult": 0,
+      "total": 0,
+      "ratePercent": null
+    }
+  ]
+}

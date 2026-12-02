@@ -1,6 +1,7 @@
 @font-face { font-family: "Outfit"; src: url("/font.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 :root {
   color-scheme: light;
+  --sb-run-issue-min: 16ch; --sb-run-measure-min: 12ch;
   --sb-space-half: 2px;
   --sb-font: "Outfit", system-ui, sans-serif;
   --sb-content-max: 1280px;
