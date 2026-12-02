@@ -125,11 +125,33 @@ onSeg("teams", (v) => { team = v; store.set("team", v); });
 onSeg("sorts", (v) => { sort = v; store.set("sort", v); });
 $("q").addEventListener("input", (e) => { query = e.target.value.trim(); renderLoad("user"); });
 
+// "issue_reassigned" cancellations in three groups. Only the interrupted group is lost work.
+const GROUPS = [
+  { key: "handoff", label: "Normal devir", text: "Ajan işi kendi çalışmasında devretti." },
+  { key: "interrupted", label: "Kesilen çalışma", text: "Çalışma sürerken iş başkasına verildi.", loss: true },
+  { key: "idleWake", label: "Boş uyanma", text: "Çalışma başlamadan iptal oldu." },
+];
+function renderReassign(ra, source) {
+  const unknown = Number(ra?.unknownActor) || 0;
+  patch($("iptal-not"), unknown ? `${unknown} çalışmada devri yapan bulunamadı. Pano bu çalışmaları kesilen çalışma saydı.` : "", source);
+  if (!ra) {
+    patch($("iptal-ozet"), "", source);
+    patch($("iptal-gruplari"), `<p class="empty">Çalışma kayıtları okunamadı.</p>`, source);
+    return;
+  }
+  patch($("iptal-ozet"), `Pano son ${Number(ra.runs) || 0} çalışmaya baktı.${ra.since ? ` En eski çalışma ${esc(fmtTip.format(new Date(ra.since)))} tarihlidir.` : ""}`, source);
+  patch($("iptal-gruplari"), GROUPS.map((g) => {
+    const n = Number(ra[g.key]) || 0;
+    return `<div class="kpi"${g.loss ? ` data-loss="true"` : ""}><span class="v num${g.loss && n ? " bad" : ""}">${n}</span><span class="l"><span>${g.label}</span>${g.loss ? `<span class="pill bad">Kayıp</span>` : ""}</span><span class="sub">${g.text}</span></div>`;
+  }).join(""), source);
+}
+
 function render(d, source = "auto") {
   // Offline, the service worker returns the last data read; its age comes from the data itself.
   last = d; lastAt = Date.parse(d.at) || Date.now();
   $("live").classList.remove("stale");
   patch($("errors"), (d.errors || []).map((e) => `<p class="err">${esc(e)}</p>`).join(""));
+  renderReassign(d.reassign, source);
   const pc = d.paperclip, gh = d.github || [];
   if (pc) {
     const s = pc.status, open = ST.reduce((a, x) => a + (s[x.key] || 0), 0) + (s.backlog || 0);
