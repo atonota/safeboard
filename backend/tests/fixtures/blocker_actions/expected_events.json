@@ -773,8 +773,7 @@
      "outcome": "denied",
      "listed_in_due": false,
      "dedupe": null,
-     "interaction_id": null,
-     "reason_code": "not_authorized"
+     "interaction_id": null
     }
    ],
    "rte": [],
@@ -983,8 +982,7 @@
       "target": "agent-demo-dev-5",
       "step": null
      },
-     "interaction_id": null,
-     "reason_code": "target_paused"
+     "interaction_id": null
     }
    ],
    "rte": [
@@ -993,8 +991,7 @@
      "reported_at": "2026-03-06T09:10:00Z",
      "outcome": "denied",
      "result": {
-      "outcome": "denied",
-      "reason_code": "target_paused"
+      "outcome": "denied"
      },
      "paperclip_writes": []
     }
@@ -1306,8 +1303,7 @@
       "target": "agent-demo-dev-8",
       "step": null
      },
-     "interaction_id": null,
-     "reason_code": "target_paused"
+     "interaction_id": null
     }
    ],
    "rte": [
@@ -1316,8 +1312,7 @@
      "reported_at": "2026-03-09T09:10:00Z",
      "outcome": "denied",
      "result": {
-      "outcome": "denied",
-      "reason_code": "target_paused"
+      "outcome": "denied"
      },
      "paperclip_writes": []
     }
@@ -1415,9 +1410,7 @@
       "target": "agent-demo-dev-9",
       "step": null
      },
-     "interaction_id": null,
-     "effective_target_agent_id": "agent-demo-po-y",
-     "redirect_reason": "cross_team_po"
+     "interaction_id": null
     }
    ],
    "rte": [
@@ -1426,9 +1419,7 @@
      "reported_at": "2026-03-10T09:10:00Z",
      "outcome": "done",
      "result": {
-      "outcome": "done",
-      "effective_target_agent_id": "agent-demo-po-y",
-      "redirect_reason": "cross_team_po"
+      "outcome": "done"
      },
      "paperclip_writes": [
       {
@@ -1501,72 +1492,7 @@
      ]
     }
    ],
-   "kaizen_events": [],
-   "detail": {
-    "path": "/api/blockers/issue:DEMO-901@2026-03-10T08:00:00Z",
-    "status": 200,
-    "body": {
-     "actions": [
-      {
-       "action_type": "escalate_next",
-       "enabled": true,
-       "disabled_reason": null,
-       "last_request": null
-      },
-      {
-       "action_type": "assign_owner",
-       "enabled": true,
-       "disabled_reason": null,
-       "last_request": null
-      },
-      {
-       "action_type": "assign_agent",
-       "enabled": true,
-       "disabled_reason": null,
-       "last_request": {
-        "id": 901,
-        "state": "completed",
-        "outcome": "done",
-        "requested_at": "2026-03-10T09:00:00Z",
-        "completed_at": "2026-03-10T09:10:00Z",
-        "reason_code": null,
-        "reason": null,
-        "target_agent_id": "agent-demo-dev-9",
-        "target_agent_name": "Team Y Demo Dev 9",
-        "effective_target_agent_name": "Team Y Demo PO",
-        "effective_target_agent_id": "agent-demo-po-y",
-        "redirect_reason": "cross_team_po"
-       }
-      },
-      {
-       "action_type": "wake_agent",
-       "enabled": true,
-       "disabled_reason": null,
-       "last_request": null
-      },
-      {
-       "action_type": "customer_question",
-       "enabled": true,
-       "disabled_reason": null,
-       "last_request": null,
-       "question_max_chars": 1000
-      },
-      {
-       "action_type": "kaizen_candidate",
-       "enabled": true,
-       "disabled_reason": null,
-       "last_request": null
-      },
-      {
-       "action_type": "root_cause_record",
-       "enabled": true,
-       "disabled_reason": null,
-       "last_request": null
-      }
-     ],
-     "open_question_card": null
-    }
-   }
+   "kaizen_events": []
   },
   {
    "id": 10,
@@ -1945,70 +1871,7 @@
      ]
     }
    ],
-   "kaizen_events": [],
-   "detail": {
-    "path": "/api/blockers/issue:DEMO-1201@2026-03-13T08:00:00Z",
-    "status": 200,
-    "body": {
-     "actions": [
-      {
-       "action_type": "escalate_next",
-       "enabled": true,
-       "disabled_reason": null,
-       "last_request": null
-      },
-      {
-       "action_type": "assign_owner",
-       "enabled": true,
-       "disabled_reason": null,
-       "last_request": null
-      },
-      {
-       "action_type": "assign_agent",
-       "enabled": true,
-       "disabled_reason": null,
-       "last_request": null
-      },
-      {
-       "action_type": "wake_agent",
-       "enabled": true,
-       "disabled_reason": null,
-       "last_request": null
-      },
-      {
-       "action_type": "customer_question",
-       "enabled": false,
-       "disabled_reason": "open_question_card",
-       "last_request": {
-        "id": 1201,
-        "state": "completed",
-        "outcome": "done",
-        "requested_at": "2026-03-13T09:00:00Z",
-        "completed_at": "2026-03-13T09:10:00Z",
-        "reason_code": null,
-        "reason": null
-       },
-       "question_max_chars": 1000
-      },
-      {
-       "action_type": "kaizen_candidate",
-       "enabled": true,
-       "disabled_reason": null,
-       "last_request": null
-      },
-      {
-       "action_type": "root_cause_record",
-       "enabled": true,
-       "disabled_reason": null,
-       "last_request": null
-      }
-     ],
-     "open_question_card": {
-      "request_id": 1201,
-      "opened_at": "2026-03-13T09:10:00Z"
-     }
-    }
-   }
+   "kaizen_events": []
   },
   {
    "id": 13,
@@ -2160,42 +2023,6 @@
    "rte": [],
    "ledger_events": [],
    "kaizen_events": []
-  },
-  {
-   "id": 16,
-   "responses": [
-    {
-     "step": 1,
-     "status": 422,
-     "request_id": null,
-     "created": false,
-     "body": {
-      "error": "question_too_long"
-     }
-    }
-   ],
-   "action_requests": [],
-   "rte": [],
-   "kaizen_events": [],
-   "ledger_events": []
-  },
-  {
-   "id": 17,
-   "responses": [
-    {
-     "step": 1,
-     "status": 422,
-     "request_id": null,
-     "created": false,
-     "body": {
-      "error": "question_empty"
-     }
-    }
-   ],
-   "action_requests": [],
-   "rte": [],
-   "kaizen_events": [],
-   "ledger_events": []
   }
  ]
 }
