@@ -6,7 +6,7 @@ import re
 import threading
 import urllib.error
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import urlparse
 
 from safeboard import config
 from safeboard.collect import github as gh_reader
@@ -15,7 +15,9 @@ from safeboard.flow.board import summary
 from safeboard.flow.burndown import burndown as burndown_calc
 from safeboard.flow.reassign import counts as reassign_counts
 from safeboard.pi import sprint
+from safeboard.timeutil import team_of
 from safeboard.web.cache import cached, drop
+from safeboard.web.filters import Filters, parse_filters
 
 LOCAL = dt.datetime.now().astimezone().tzinfo
 
@@ -25,10 +27,18 @@ def machine():
     return {"load": round(la[0]), "cpus": os.cpu_count()}
 
 
-def paperclip():
-    issues = pc.project_issues(pc.all_issues())
-    agents = {a["id"]: a for a in pc.all_agents()}
-    return summary(issues, agents, dt.datetime.now(dt.timezone.utc))
+def paperclip(filters=Filters()):
+    issues = pc.project_issues(cached("raw:issues", 20, pc.all_issues))
+    agents = {a["id"]: a for a in cached("raw:agents", 60, pc.all_agents)}
+    now = dt.datetime.now(dt.timezone.utc)
+    selected = filters.select(issues, agents, LOCAL, now.astimezone(LOCAL).date())
+    data = summary(selected, agents, now, blocker_sources=issues)
+    data["filterAgents"] = [
+        {"value": a["id"], "label": a["name"], "team": team_of(a["name"])}
+        for a in agents.values()
+    ]
+    data["matchingIssues"] = len(selected)
+    return data
 
 
 def reassign():
@@ -85,18 +95,22 @@ class H(BaseHTTPRequestHandler):
             return self.send(503, "Arayüz derlenmemiş. frontend klasöründe npm run build çalıştırın.".encode(), "text/plain; charset=utf-8")
 
     def do_GET(self):
-        if self.path == "/" or self.path.startswith("/?"):
+        url = urlparse(self.path)
+        if url.path == "/":
             return self.file("index.html", "text/html; charset=utf-8")
         if self.path in STATIC:
             return self.file(*STATIC[self.path])
-        asset = ASSET_PATH.fullmatch(urlparse(self.path).path)
+        asset = ASSET_PATH.fullmatch(url.path)
         if asset:
             return self.file(asset.group(0)[1:], ASSET_TYPES[asset.group(1)], is_asset=True)
-        if self.path == "/api/data":
+        if url.path == "/api/data":
+            filters = parse_filters(url.query)
             data = {"at": dt.datetime.now(dt.timezone.utc).isoformat(), "machine": machine()}
             errors = []
             try:
-                data["paperclip"] = cached("pc", 25, paperclip)
+                data["paperclip"] = (
+                    cached("pc", 25, paperclip) if filters == Filters() else paperclip(filters)
+                )
             except Exception as e:  # report the failure on the page instead of a blank board
                 errors.append(f"Paperclip okunamadı: {e}")
             try:
@@ -109,8 +123,8 @@ class H(BaseHTTPRequestHandler):
                 errors.append(f"GitHub okunamadı: {e}")
             data["errors"] = errors
             return self.send(200, json.dumps(data, ensure_ascii=False).encode(), "application/json")
-        if self.path.startswith("/api/burndown"):
-            team = parse_qs(urlparse(self.path).query).get("team", ["Hepsi"])[0]
+        if url.path == "/api/burndown":
+            team = parse_filters(url.query).team
             try:
                 data = cached("bd:" + team, 25, lambda: burndown(team))
             except Exception as e:
