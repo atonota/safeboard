@@ -46,6 +46,15 @@ Paperclip cancels the run on an issue when the issue goes to another assignee. I
 
 A started run with no known reassigner counts as "Kesilen çalışma". The page says how many such runs there are.
 
+## Real and false "claude_auth_required" alarms
+
+Paperclip sometimes stops a finished run with the code `claude_auth_required`. The board reads the record of each such run and puts it in one group:
+
+- "Yanlış alarm": the record holds a Claude `success` result. A SIGTERM at the end does not change this.
+- If there is no `success` result, the board runs `claude auth status` with the agent's account folder (`CLAUDE_CONFIG_DIR` in the agent settings). An auth error text such as "Not logged in" or a closed session makes the alarm "Gerçek alarm". An open session with no auth error text makes it "Yanlış alarm". An agent with no known account folder stays "Gerçek alarm".
+
+The board keeps only "açık" or "kapalı" from `claude auth status`. The command output is never stored or shown. The board never logs in, never logs out and never writes to the account folder. The session is checked when the board reads the runs, once per account folder.
+
 ## Tests
 
 Tests use fake data. They never read Paperclip or GitHub.

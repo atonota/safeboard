@@ -1,0 +1,5 @@
+{"ts":"2026-11-27T21:04:10.120Z","stream":"system","chunk":"[paperclip] starting claude for agent-ornek-1\n"}
+{"ts":"2026-11-27T21:04:11.004Z","stream":"stdout","chunk":"{\"type\":\"system\",\"subtype\":\"init\",\"session_id\":\"sess-ornek-1\",\"model\":\"claude-ornek\"}\n"}
+{"ts":"2026-11-27T21:09:40.551Z","stream":"stdout","chunk":"{\"type\":\"assistant\",\"message\":{\"content\":[{\"type\":\"text\",\"text\":\"ORN-101 bitti. PR açıldı.\"}]}}\n"}
+{"ts":"2026-11-27T21:09:41.002Z","stream":"stdout","chunk":"{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":329998,\"num_turns\":41,\"result\":\"ORN-101 bitti. PR açıldı.\",\"session_id\":\"sess-ornek-1\"}\n"}
+{"ts":"2026-11-27T21:09:51.300Z","stream":"system","chunk":"[paperclip] process exited: code=null signal=SIGTERM\n"}

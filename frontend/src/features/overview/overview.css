@@ -109,3 +109,9 @@ main { max-width: var(--sb-content-max); margin: 0 auto; padding: var(--sb-space
 @media (min-width: 640px) { .groups { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 #iptal-not:empty, #iptal-ozet:empty { display: none; }
 .groups .l { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sb-space-1) var(--sb-space-2); }
+@media (min-width: 640px) { .groups.g-two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+#oturum-ozet:empty, #oturum-liste:empty { display: none; }
+.alarm-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sb-space-2); }
+.alarm-list li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sb-space-1) var(--sb-space-3); padding: var(--sb-space-2) 0; border-bottom: 1px solid var(--sb-grid); min-width: 0; }
+.alarm-list li.empty { display: block; border-bottom: 0; }
+.alarm-body { flex: 1 1 14rem; min-width: 0; overflow-wrap: anywhere; }

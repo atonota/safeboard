@@ -11,6 +11,7 @@ from urllib.parse import parse_qs, urlparse
 from safeboard import config
 from safeboard.collect import github as gh_reader
 from safeboard.collect import paperclip as pc
+from safeboard.flow import auth_alarm
 from safeboard.flow.board import summary
 from safeboard.flow.burndown import burndown as burndown_calc
 from safeboard.flow.reassign import counts as reassign_counts
@@ -42,6 +43,26 @@ def reassign():
             raise
 
     return reassign_counts(pc.heartbeat_runs(config.RUN_LIMIT), activity_of)
+
+
+def auth_alarms():
+    """"claude_auth_required" alarms in the recent runs, split into real and false."""
+    agents = {a["id"]: a for a in pc.all_agents()}
+
+    def log_of(run):
+        try:
+            return pc.run_log(run["id"])
+        except urllib.error.HTTPError as e:
+            if e.code == 404:  # no log kept; the run's own fields are still read
+                return ""
+            raise
+
+    return auth_alarm.summarize(
+        pc.heartbeat_runs(config.RUN_LIMIT),
+        log_of,
+        folder_of=lambda r: auth_alarm.account_dir(agents.get(r.get("agentId"))),
+        name_of=lambda r: (agents.get(r.get("agentId")) or {}).get("name") or r.get("agentId"),
+    )
 
 
 def burndown(team="Hepsi"):
@@ -104,6 +125,10 @@ class H(BaseHTTPRequestHandler):
             except Exception as e:
                 errors.append(f"Çalışma kayıtları okunamadı: {e}")
             try:
+                data["authAlarms"] = cached("auth", 300, auth_alarms)
+            except Exception as e:
+                errors.append(f"Oturum alarmları okunamadı: {e}")
+            try:
                 data["github"] = cached("gh", 90, gh_reader.github)
             except Exception as e:
                 errors.append(f"GitHub okunamadı: {e}")
@@ -132,7 +157,7 @@ class H(BaseHTTPRequestHandler):
 
 
 def warm():
-    for key, ttl, fn in (("pc", 25, paperclip), ("runs", 120, reassign), ("gh", 90, gh_reader.github), ("bd:Hepsi", 25, lambda: burndown("Hepsi"))):
+    for key, ttl, fn in (("pc", 25, paperclip), ("runs", 120, reassign), ("auth", 300, auth_alarms), ("gh", 90, gh_reader.github), ("bd:Hepsi", 25, lambda: burndown("Hepsi"))):
         threading.Thread(target=lambda k=key, t=ttl, f=fn: cached(k, t, f), daemon=True).start()
 
 
