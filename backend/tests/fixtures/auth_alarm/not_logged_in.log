@@ -1,0 +1,4 @@
+{"ts":"2026-11-27T22:00:01.100Z","stream":"system","chunk":"[paperclip] starting claude for agent-ornek-2\n"}
+{"ts":"2026-11-27T22:00:02.420Z","stream":"stdout","chunk":"{\"type\":\"result\",\"subtype\":\"error_during_execution\",\"is_error\":true,\"result\":\"Not logged in · Please run /login\"}\n"}
+{"ts":"2026-11-27T22:00:02.500Z","stream":"stderr","chunk":"Not logged in · Please run /login\n"}
+{"ts":"2026-11-27T22:00:02.610Z","stream":"system","chunk":"[paperclip] process exited: code=1 signal=null\n"}

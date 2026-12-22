@@ -17,6 +17,16 @@
     "recent": [{ "id": "SAHTE-2", "title": "Sahte biten iş", "at": "2026-01-05T11:00:00.000Z" }]
   },
   "reassign": { "handoff": 120, "interrupted": 6, "idleWake": 21, "unknownActor": 0, "runs": 1000, "since": "2026-01-05T06:00:00.000Z" },
+  "authAlarms": {
+    "real": 1,
+    "false": 2,
+    "runs": 1000,
+    "alarms": [
+      { "id": "run-ornek-1", "agent": "Ajan ornek-1", "verdict": "false", "reason": "success", "session": null, "signal": "SIGTERM", "finishedAt": "2026-01-05T11:50:00.000Z" },
+      { "id": "run-ornek-2", "agent": "Ajan ornek-2", "verdict": "real", "reason": "authError", "session": "kapalı", "signal": null, "finishedAt": "2026-01-05T11:40:00.000Z" },
+      { "id": "run-ornek-3", "agent": "Ajan ornek-3", "verdict": "false", "reason": "sessionOpen", "session": "açık", "signal": "SIGTERM", "finishedAt": "2026-01-05T11:30:00.000Z" }
+    ]
+  },
   "github": [],
   "errors": []
 }
