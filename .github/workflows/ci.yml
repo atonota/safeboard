@@ -4,6 +4,9 @@ on:
   pull_request:
   push:
     branches: [main]
+  # AJA-3227: GitHub merge queue runs the same required checks.
+  merge_group:
+    types: [checks_requested]
 
 permissions:
   contents: read
