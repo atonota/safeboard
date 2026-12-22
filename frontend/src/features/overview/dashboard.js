@@ -146,12 +146,47 @@ function renderReassign(ra, source) {
   }).join(""), source);
 }
 
+// "claude_auth_required" alarms, real and false. Only the real group needs a login.
+const ALARMS = [
+  { key: "real", label: "Gerçek alarm", text: "Ajanın Claude oturumu kapalı.", real: true },
+  { key: "false", label: "Yanlış alarm", text: "Çalışma bitmişti ya da oturum açık." },
+];
+const ALARM_REASON = {
+  success: "Kayıtta başarılı sonuç var.",
+  authError: "Kayıtta oturum hatası yazıyor.",
+  sessionOpen: "Kayıtta sonuç yok. Ajanın oturumu açık.",
+  sessionClosed: "Kayıtta sonuç yok. Ajanın oturumu kapalı.",
+  noAccount: "Ajanın hesap klasörü bilinmiyor.",
+};
+const SESSION_TR = { "açık": "Oturum açık", "kapalı": "Oturum kapalı" };
+function renderAuthAlarms(aa, source) {
+  if (!aa) {
+    patch($("oturum-ozet"), "", source);
+    patch($("oturum-gruplari"), `<p class="empty">Oturum alarmları okunamadı.</p>`, source);
+    patch($("oturum-liste"), "", source);
+    return;
+  }
+  patch($("oturum-ozet"), `Pano son ${Number(aa.runs) || 0} çalışmaya baktı.`, source);
+  patch($("oturum-gruplari"), ALARMS.map((g) => {
+    const n = Number(aa[g.key]) || 0;
+    return `<div class="kpi"${g.real ? ` data-real="true"` : ""}><span class="v num${g.real && n ? " bad" : ""}">${n}</span><span class="l"><span>${g.label}</span>${g.real ? `<span class="pill bad">Oturum gerekli</span>` : ""}</span><span class="sub">${g.text}</span></div>`;
+  }).join(""), source);
+  const rows = (aa.alarms || []).map((a) => {
+    const real = a.verdict === "real";
+    const facts = [ALARM_REASON[a.reason] || "", SESSION_TR[a.session] || "", a.signal ? `İşlem ${a.signal} ile kapandı.` : ""].filter(Boolean).join(" ");
+    const when = a.finishedAt ? `<time datetime="${esc(a.finishedAt)}">${esc(fmtTip.format(new Date(a.finishedAt)))}</time>` : "";
+    return `<li><span class="pill ${real ? "bad" : "good"}">${real ? "Gerçek alarm" : "Yanlış alarm"}</span><span class="alarm-body"><b>${esc(a.agent || "Bilinmeyen ajan")}</b> <span class="sub">${esc(facts)}</span></span>${when ? `<span class="sub">${when}</span>` : ""}</li>`;
+  });
+  patch($("oturum-liste"), rows.join("") || `<li class="empty">Son çalışmalarda oturum alarmı yok.</li>`, source);
+}
+
 function render(d, source = "auto") {
   // Offline, the service worker returns the last data read; its age comes from the data itself.
   last = d; lastAt = Date.parse(d.at) || Date.now();
   $("live").classList.remove("stale");
   patch($("errors"), (d.errors || []).map((e) => `<p class="err">${esc(e)}</p>`).join(""));
   renderReassign(d.reassign, source);
+  renderAuthAlarms(d.authAlarms, source);
   const pc = d.paperclip, gh = d.github || [];
   if (pc) {
     const s = pc.status, open = ST.reduce((a, x) => a + (s[x.key] || 0), 0) + (s.backlog || 0);
